@@ -12,7 +12,7 @@ A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind 
 
 [Interactive LED instrument studio](instruments.html) · [Hosted demo if Pages is enabled](https://forsalebyplus.github.io/Ben-And-Wicks-Design-System/instruments.html) · [Developer specification](docs/INSTRUMENTS.md)
 
-Original seven-segment geometry, smoked glass, five metal housings, six optical colors, independently controlled brightness and power. Use for scores, time, tokens and numeric instrumentation. The existing Mechanical Studio now has independently configurable concealed plate, revealed plate and bezel: 245 panel material combinations.
+Original seven-segment geometry, smoked glass, five metal housings, six optical colors, independently controlled brightness and power. Use for scores, time, tokens and numeric instrumentation. The existing Mechanical Studio now has independently configurable concealed plate, revealed plate and bezel: 405 panel material combinations, including porcelain white with black text and piano black with white text.
 
 ```js
 import { createLedDisplay } from './web/led.js';

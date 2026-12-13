@@ -1,7 +1,7 @@
 /** No runtime dependencies. Visual controls only; game state belongs to the caller. */
 const FACES=new Set(['ruby','sapphire','emerald','violet','gold']);
 const BEZELS=new Set(['gold','rose','chrome','bronze','nickel']);
-const PANEL_FACES=new Set(["burgundy","gold","ruby","emerald","sapphire","violet","graphite"]);
+const PANEL_FACES=new Set(["burgundy","gold","ruby","emerald","sapphire","violet","graphite","white","black"]);
 const STATES=new Set(['idle','ready','pending','won','locked']);
 function make(tag,cls){const e=document.createElement(tag);e.className=cls;return e}
 function decoration(cls){const e=make('span',cls);e.setAttribute('aria-hidden','true');return e}

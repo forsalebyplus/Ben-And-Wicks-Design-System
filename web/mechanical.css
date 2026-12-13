@@ -66,3 +66,9 @@
 .bw-answer[data-concealed-face=graphite] .bw-answer-front{background:linear-gradient(165deg,#8e929b 0%,#424752 34%,#171a21 88%,#30343e 100%);color:#fff1d7}
 .bw-answer[data-revealed-face=graphite] .bw-answer-back{background:linear-gradient(165deg,#8e929b 0%,#424752 34%,#171a21 88%,#30343e 100%);color:#fff1d7}
 .bw-answer .bw-answer-points{border-left:1px solid currentColor;border-color:color-mix(in srgb,currentColor 32%,transparent)}
+
+/* Neutral enamel plates: high contrast, independent of the metal housing. */
+.bw-answer[data-concealed-face=white] .bw-answer-front{background:linear-gradient(165deg,#ffffff 0%,#f9fafb 34%,#dce1e6 88%,#f2f4f6 100%);color:#101216}
+.bw-answer[data-revealed-face=white] .bw-answer-back{background:linear-gradient(165deg,#ffffff 0%,#f9fafb 34%,#dce1e6 88%,#f2f4f6 100%);color:#101216}
+.bw-answer[data-concealed-face=black] .bw-answer-front{background:linear-gradient(165deg,#26272b 0%,#101114 34%,#030405 88%,#16171a 100%);color:#ffffff}
+.bw-answer[data-revealed-face=black] .bw-answer-back{background:linear-gradient(165deg,#26272b 0%,#101114 34%,#030405 88%,#16171a 100%);color:#ffffff}

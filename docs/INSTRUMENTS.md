@@ -2,7 +2,7 @@
 
 ## Answer panel
 `createAnswerPanel({bezel:'chrome', concealedFace:'sapphire', revealedFace:'emerald', rank:1})`
-Five metal finishes (gold, rose, chrome, bronze, nickel), seven plate colors (burgundy, gold, ruby, emerald, sapphire, violet, graphite), independent front/back: 245 combinations. Gold/burgundy/gold remains the previous default. Text color follows plate color. The frame never moves; the 520 ms flip and concealment data contract are unchanged. Keep answer text out of the client before authorized reveal.
+Five metal finishes (gold, rose, chrome, bronze, nickel), nine plate colors (burgundy, gold, ruby, emerald, sapphire, violet, graphite, white, black), independent front/back: 405 combinations. Gold/burgundy/gold remains the previous default. Text color follows plate color. Porcelain white uses near-black ink; piano black uses pure white ink. Both are separate from graphite and gold, with only subtle surface reflections. The frame never moves; the 520 ms flip and concealment data contract are unchanged. Keep answer text out of the client before authorized reveal.
 
 ## LED instrument
 ```js

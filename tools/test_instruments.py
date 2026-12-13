@@ -12,6 +12,11 @@ with sync_playwright() as pw:
  assert panel.get_attribute('data-bezel')=='nickel' and panel.get_attribute('data-concealed-face')=='sapphire' and panel.get_attribute('data-revealed-face')=='emerald'
  p.locator('#reveal').click(); p.wait_for_timeout(600); assert panel.bounding_box()==box
  p.locator('#reveal').click();assert panel.locator('.bw-answer-text').inner_text()==''
+ p.select_option('#frontFace','white');p.select_option('#backFace','black')
+ assert panel.locator('.bw-answer-front').evaluate('(e)=>getComputedStyle(e).color')=='rgb(16, 18, 22)'
+ assert panel.locator('.bw-answer-back').evaluate('(e)=>getComputedStyle(e).color')=='rgb(255, 255, 255)'
+ p.select_option('#frontFace','black');p.select_option('#backFace','white')
+ assert panel.get_attribute('data-concealed-face')=='black' and panel.get_attribute('data-revealed-face')=='white'
  p.set_content((root/'instruments.html').read_text());d=p.locator('#mount .bw-instrument')
  p.locator('#value').fill('8888');assert d.locator('.bw-seg.on').count()==28
  p.locator('#value').fill('00:24');assert d.locator('svg g').count()==5

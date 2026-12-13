@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2 candidate — neutral plates
+- Added independent porcelain white and piano black answer faces with contrasting type, expanding to 405 combinations. Original defaults preserved.
+
 ## 1.2 candidate
 - Independent seven-color front/rear plates and five bezels for answer panels.
 - Smoked-glass seven-segment LED instruments and configurable standalone gallery.
