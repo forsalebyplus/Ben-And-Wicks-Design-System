@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16 candidate
+- Game-independent cue director, four profiles, readiness gate, continuous and one-shot cues, pause/resume, cancellation and silent sampling.
+- Studio, source, documentation and fake-clock test script; actual platform synchronization pending.
+
 ## 1.15 candidate
 - Screen production director with detached preparation, image readiness, deadline, latest-request queue, layered dissolve and per-element builds.
 - Reduced-motion and focus handoff, failure retention, generic non-stage studio, docs and test script.

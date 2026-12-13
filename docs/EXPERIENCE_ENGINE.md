@@ -34,3 +34,6 @@ Architecture review rule: would a shared component remain useful if Mind The Roo
 
 
 **A screen should be produced, not merely rendered.** Prepare off-air, retain the current composition until critical assets are ready, choreograph independent build-ins and build-outs, settle cleanly and release the previous screen. Avoid flashes, unprepared cuts and layout shifts; never impose theatrical choreography on routine or urgent interactions. Game-specific composition and cue timing remain game-owned. See [Screen production](SCREEN_PRODUCTION.md).
+
+
+Production profiles: Utility, Polished, Broadcast and Showtime are presentation policies, not game themes. High production value is not the same as high production complexity. Readiness, clean handoffs and intentional timing take priority over gratuitous animation. See [Production Cue Director](CUE_DIRECTOR.md).

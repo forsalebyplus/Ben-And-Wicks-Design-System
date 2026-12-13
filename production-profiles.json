@@ -1,0 +1,33 @@
+{
+  "version": "1.16-candidate",
+  "profiles": {
+    "utility": {
+      "motion": 0,
+      "stagger": 0,
+      "lighting": false,
+      "audio": false,
+      "haptics": false
+    },
+    "polished": {
+      "motion": 0.65,
+      "stagger": 0.65,
+      "lighting": false,
+      "audio": true,
+      "haptics": true
+    },
+    "broadcast": {
+      "motion": 1,
+      "stagger": 1,
+      "lighting": true,
+      "audio": true,
+      "haptics": true
+    },
+    "showtime": {
+      "motion": 1.35,
+      "stagger": 1.25,
+      "lighting": true,
+      "audio": true,
+      "haptics": true
+    }
+  }
+}
