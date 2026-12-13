@@ -1,6 +1,6 @@
 # Ben&Wicks Design System
 
-**Mechanical UI • v1.5 candidate (approved button v1.0.0 preserved)**
+**Mechanical UI • v1.6 candidate (approved button v1.0.0 preserved)**
 
 A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind The Room is the first consumer. The signature gold control is modeled after a physical illuminated casino button: a fixed metallic bezel, recessed housing, independently moving cap, and slow, feathered light.
 
@@ -8,7 +8,13 @@ A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind 
 
 **Digital entertainment. Physical craftsmanship.** · [Design philosophy](docs/EXPERIENCE_ENGINE.md)
 
-## New: Refined Audio Monitor (v1.5 candidate)
+## New: Extended forms and flipboards (v1.6 candidate)
+
+[Extended Form Studio](pickers.html) · [Flipboard Studio](flipboards.html) · [Developer specification](docs/PICKERS_AND_FLIPBOARDS.md)
+
+Custom calendar and clock, file drop zone, photo carousel and single-input code cards. Split-flap clocks, scoreboards and alphanumeric boards plus full-card flips. Shared material scope with five bezels and nine faces. Browser, native and accessibility verification remain pending.
+
+## Refined Audio Monitor (v1.5 candidate)
 
 [Audio monitor studio](audio-monitor.html) · [Developer specification](docs/AUDIO_MONITOR.md) · [Studio inventory](docs/STUDIOS.md)
 

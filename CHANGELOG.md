@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6 candidate
+- Custom date and time pickers, local file drop, photo selection and configurable code cards.
+- Split-flap display and full-card motion with shared material tokens.
+- Standalone demos and developer contract; validation pending.
+
 ## 1.5 candidate
 - Canonical restrained audio monitor module and standalone simulation studio.
 - Explicit studio inventory, outstanding work and deployment caveats.
