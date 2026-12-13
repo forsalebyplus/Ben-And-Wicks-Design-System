@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4 candidate
+- Form studio and reusable scoped form material styles.
+- Inclusive multisensory design contract and proposed semantic audio cue registry.
+- No existing private assets imported; audio playback, accessibility verification and native integration pending.
+
 ## 1.3 candidate
 - Interactive typography profiles on shared button and panel components.
 - Opt-in scoped typography styles, semantic role tokens and candidate OFL font manifest.

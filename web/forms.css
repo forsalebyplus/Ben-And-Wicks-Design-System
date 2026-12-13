@@ -1,0 +1,36 @@
+/* Opt-in, native HTML form semantics; no runtime dependencies. */
+.bw-form{--field-metal:linear-gradient(180deg,#fff4bc 0%,#ca8c25 12%,#714005 24%,#e9bb53 84%,#ffdf8c 92%,#885007 100%);--field-ink:#fff4dc;--field-bg:#130d12;--field-label:#f3dfbf;--field-help:#c8bba9;--field-focus:#ffe2a1;--field-error:#ffb9c2;--field-success:#a1efb4;--field-accent:#e9bd73;color:var(--field-ink);font-family:var(--bw-font-utility,system-ui,sans-serif);line-height:1.5}
+.bw-form[data-bezel=rose]{--field-metal:linear-gradient(180deg,#ffe1d1 0%,#c98572 12%,#723b30 24%,#e8a793 84%,#ffceba 92%,#864a3a 100%)}
+.bw-form[data-bezel=chrome]{--field-metal:linear-gradient(180deg,#ffffff 0%,#9aabb9 12%,#3a424a 24%,#c5d0d9 84%,#f0f6fc 92%,#616e79 100%)}
+.bw-form[data-bezel=bronze]{--field-metal:linear-gradient(180deg,#ebc28c 0%,#966339 12%,#46301b 24%,#bd8a52 84%,#e0ae76 92%,#654225 100%)}
+.bw-form[data-bezel=nickel]{--field-metal:linear-gradient(180deg,#aeb7c4 0%,#535c69 12%,#181b22 24%,#717a88 84%,#aeb8c4 92%,#323843 100%)}
+.bw-form[data-surface=porcelain]{--field-ink:#15171b;--field-bg:#f9fafb;--field-label:#f3dfbf;--field-help:#c8bba9;--field-accent:#744b17}
+.bw-form *{box-sizing:border-box}
+.bw-field{display:grid;gap:6px;min-width:0;margin:0 0 16px}
+.bw-field label,.bw-form legend{color:var(--field-label);font-size:14px;font-weight:650}
+.bw-field .bw-help,.bw-form .bw-help{font-size:12px;color:var(--field-help);margin:0}
+.bw-field .bw-error{color:var(--field-error);font-size:13px;margin:0}
+.bw-field .bw-ok{color:var(--field-success);font-size:13px;margin:0}
+.bw-field .bw-field-shell{display:flex;align-items:stretch;position:relative;min-width:0;padding:3px;background:var(--field-metal);border-radius:12px;box-shadow:0 3px 6px #0008}
+.bw-field-shell>input,.bw-field-shell>select,.bw-field-shell>textarea{font:inherit;font-size:16px;min-width:0;min-height:48px;width:100%;border:1px solid #817263;border-radius:9px;padding:10px 12px;background:var(--field-bg);color:var(--field-ink);box-shadow:inset 0 3px 6px #0005;outline-offset:4px}
+.bw-field-shell>textarea{min-height:96px;resize:vertical}
+.bw-field-shell>input::placeholder,.bw-field-shell>textarea::placeholder{color:var(--field-ink);opacity:.65}
+.bw-field-shell>input[type=date],.bw-field-shell>input[type=time]{color-scheme:dark}
+.bw-form[data-surface=porcelain] .bw-field-shell>input{color-scheme:light}
+.bw-form :is(input,textarea,select,button):focus-visible{outline:3px solid var(--field-focus);outline-offset:4px}
+.bw-field-shell:focus-within{box-shadow:0 0 0 2px #ffe2a166,0 0 18px #f5c56a33}
+.bw-field-shell:has([aria-invalid=true]){background:#e49aa4}
+.bw-field-shell>input:disabled,.bw-field-shell>select:disabled,.bw-field-shell>textarea:disabled{opacity:.65;cursor:not-allowed}
+.bw-form .bw-choice{display:flex;align-items:center;gap:10px;min-height:48px;color:var(--field-label);font-size:14px;cursor:pointer}
+.bw-form .bw-choice input{accent-color:#d6ab5d;width:22px;height:22px;flex:none}
+.bw-form .bw-toggle input{appearance:none;width:54px;height:30px;border:2px solid #c3a579;border-radius:24px;background:#191419;position:relative;box-shadow:inset 0 3px 5px #0009;cursor:pointer}
+.bw-form .bw-toggle input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:linear-gradient(#f3e2b9,#ba9256);box-shadow:0 2px 4px #0009;transition:transform 145ms}
+.bw-form .bw-toggle input:checked{background:#255e40}
+.bw-form .bw-toggle input:checked::after{transform:translateX(24px)}
+.bw-form input[type=range]{width:100%;min-height:44px;accent-color:#e9bd73}
+.bw-form fieldset{min-width:0;border:1px solid #ae8f5c80;border-radius:9px;padding:8px 12px;margin:0 0 16px}
+.bw-form .bw-utility{font:inherit;font-weight:650;min-height:48px;background:#44291f;color:#ffe7b2;border:1px solid #d1ae72;border-radius:8px;padding:8px 13px;cursor:pointer}
+.bw-form .bw-file{max-width:100%;color:var(--field-label);font-size:14px;min-height:48px}
+.bw-form .bw-file::file-selector-button{font:inherit;background:#44291f;color:#ffe7b2;border:1px solid #d1ae72;border-radius:8px;padding:10px;margin-right:8px;min-height:44px}
+@media(prefers-reduced-motion:reduce){.bw-form .bw-toggle input::after{transition:none}}
+@media(forced-colors:active){.bw-field-shell{background:Canvas;outline:1px solid ButtonText}.bw-form .bw-toggle input{appearance:auto;width:22px;height:22px}.bw-form .bw-toggle input::after{display:none}.bw-form :is(input,textarea,select,button):focus-visible{outline-color:Highlight}}

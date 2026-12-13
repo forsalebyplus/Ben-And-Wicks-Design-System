@@ -1,0 +1,121 @@
+{
+  "version": "0.1-candidate",
+  "status": "semantic cue IDs only; no MTR audio imported or redistributed",
+  "categories": [
+    "brand",
+    "stinger",
+    "bed",
+    "effect",
+    "voice",
+    "ambient",
+    "accessibility"
+  ],
+  "buses": [
+    "master",
+    "music",
+    "effects",
+    "speech",
+    "ambient"
+  ],
+  "cues": [
+    {
+      "id": "answer.correct",
+      "category": "effect",
+      "bus": "effects",
+      "visual": "Correct answer and awarded points",
+      "announcement": "Correct answer",
+      "haptic": "success",
+      "asset": null
+    },
+    {
+      "id": "answer.incorrect",
+      "category": "effect",
+      "bus": "effects",
+      "visual": "Incorrect answer and strike count",
+      "announcement": "Incorrect answer",
+      "haptic": "warning",
+      "asset": null
+    },
+    {
+      "id": "buzzer.armed",
+      "category": "effect",
+      "bus": "effects",
+      "visual": "Ready label",
+      "announcement": "Buzzers ready",
+      "haptic": "none",
+      "asset": null
+    },
+    {
+      "id": "buzzer.accepted",
+      "category": "effect",
+      "bus": "effects",
+      "visual": "Buzz accepted",
+      "announcement": "Your buzz was accepted",
+      "haptic": "selection",
+      "asset": null
+    },
+    {
+      "id": "buzzer.locked",
+      "category": "effect",
+      "bus": "effects",
+      "visual": "Locked out label",
+      "announcement": "Buzzers locked",
+      "haptic": "none",
+      "asset": null
+    },
+    {
+      "id": "round.intro",
+      "category": "stinger",
+      "bus": "music",
+      "visual": "Round title",
+      "announcement": "Round started",
+      "haptic": "none",
+      "asset": null
+    },
+    {
+      "id": "round.bed",
+      "category": "bed",
+      "bus": "music",
+      "visual": null,
+      "announcement": null,
+      "haptic": "none",
+      "asset": null
+    },
+    {
+      "id": "timer.expired",
+      "category": "effect",
+      "bus": "effects",
+      "visual": "Time expired",
+      "announcement": "Time expired",
+      "haptic": "warning",
+      "asset": null
+    },
+    {
+      "id": "game.win",
+      "category": "stinger",
+      "bus": "music",
+      "visual": "Winner and final score",
+      "announcement": "Game winner",
+      "haptic": "success",
+      "asset": null
+    }
+  ],
+  "assetFields": [
+    "assetId",
+    "path",
+    "sha256",
+    "durationMs",
+    "format",
+    "sampleRate",
+    "channels",
+    "integratedLUFS",
+    "truePeakDbTP",
+    "loopStartMs",
+    "loopEndMs",
+    "source",
+    "creator",
+    "license",
+    "rightsStatus",
+    "distributionScope"
+  ]
+}

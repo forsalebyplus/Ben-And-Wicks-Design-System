@@ -13,3 +13,7 @@ Three pillars:
 The approved gold button is the quality benchmark. Fixed housings stay fixed; moving parts have distinct materials and realistic motion. Illumination is soft and meaningful, never a substitute for accessible state. Use procedural original geometry and owned or cleared artwork; avoid introducing runtime libraries merely for styling. Respect the original approved art and game-specific identity. A candidate is not approved production art until reviewed visually and tested on target devices.
 
 Each component ships with original source, reusable tokens, configurable props, working examples, documentation, provenance and test coverage. The private game engine, scoring, arbitration, monetary state and server events remain outside this public library. Integrate via pinned versions with regression testing.
+
+**Engage every available sense. Depend exclusively on none.**
+
+See [Inclusive multisensory design contract](ACCESSIBILITY.md) and [Sonic identity](SONIC_IDENTITY.md). Accessibility is a release gate, not a theme or a certification.
