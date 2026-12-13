@@ -37,3 +37,6 @@ Architecture review rule: would a shared component remain useful if Mind The Roo
 
 
 Production profiles: Utility, Polished, Broadcast and Showtime are presentation policies, not game themes. High production value is not the same as high production complexity. Readiness, clean handoffs and intentional timing take priority over gratuitous animation. See [Production Cue Director](CUE_DIRECTOR.md).
+
+
+Delivery contract: every implemented shared component ships with a full working demo, reusable source, copy-ready integration example, configuration and state documentation, and regression coverage. A visual mock or proposed API alone does not count as complete. Audit previously published collections for missing examples before final handoff.

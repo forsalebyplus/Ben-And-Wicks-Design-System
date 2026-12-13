@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.17 candidate
+- Six data presentation components: score, player card, leaderboard, stat, sortable table and bar chart.
+- Working data studio with simulated rank updates, empty/reset states, appearance options and six copyable integration examples.
+- No game state or ranking logic in reusable components; browser and native testing pending.
+
 ## 1.16 candidate
 - Game-independent cue director, four profiles, readiness gate, continuous and one-shot cues, pause/resume, cancellation and silent sampling.
 - Studio, source, documentation and fake-clock test script; actual platform synchronization pending.
