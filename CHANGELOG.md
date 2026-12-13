@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12 candidate
+- Original configurable arcade tokens and illustrative stacks.
+- Wallet balance, activity history, reward state and achievement components with explicit local simulation.
+- Standalone studio, documentation and test script; no real ledger, purchase, transfer or NFC logic.
+
 ## 1.11 candidate
 - Configurable fader caps (metal, transparent, solid button) and six solid faces.
 - Navigation and feedback studio with tabs, confirmation dialogs, action popovers, notifications, progress and three scoped appearances.
