@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.14 candidate
+- Game-independent browser audio adapter and local asset audition studio.
+- Independent buses, ducking, bounded voices, loop controls, peak/RMS and semantic cue dispatch.
+- No game audio published; native and browser validation pending.
+
 ## 1.13.1 candidate
 - Removed rejected generic curtain effect, controls and preset state from scene studio and shared engine.
 - Curtain choreography is optional, game-owned, and outside the shared lighting engine.

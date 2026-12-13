@@ -8,6 +8,6 @@ Audio engine requirements: independent music/effects/speech/ambient/master buses
 
 Digital metering: separate peak and RMS/average from calibrated VU behavior; label units (dBFS for digital full scale). Waveform is time-domain data; spectrum analyzer is measured frequency magnitude; graphic EQ controls change gain per band and must not be confused with visualization. Include simulated-data studio mode and explicitly distinguish it from actual audio input. A meter needs accessible summarized level, clipping status and no per-frame announcements. No microphone permission or recording without explicit action.
 
-The design system does not yet contain imported audio or a playback/mixing engine. This is the interface and intake contract.
+The v1.14 browser candidate provides an initial playback/mixing adapter and local-only audio audition; see [Sonic engine](SONIC_ENGINE.md). No game audio is bundled. Native playback, durable cue semantics, complete orchestration and validation remain pending.
 
-See [Audio monitor](AUDIO_MONITOR.md) for the published restrained visual instrument and simulation. The existing MTR pack is awaiting private asset intake; do not publish audio binaries here.
+See [Audio monitor](AUDIO_MONITOR.md) for the published restrained visual instrument and simulation. MTR audio is game-owned; private intake stays outside this public repo. Do not publish audio binaries here.

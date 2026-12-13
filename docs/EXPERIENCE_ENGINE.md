@@ -28,3 +28,6 @@ Marquees are the intentional theatrical exception to visual restraint. Give stag
 Theatrical scope refinement: generic curtain effects are not a shared design-system requirement. Each game may independently choose whether it uses curtains or curtain choreography. Shared lighting and cue interpolation must remain independent of those assets and transitions.
 
 MTR-specific clarification: static curtain scenery with occasional dissolve/fade to a fully closed curtain scene. Preserve game-owned presentation; only generic transition primitives belong in the shared motion library.
+
+
+Architecture review rule: would a shared component remain useful if Mind The Room did not exist? If not, keep it game-owned. The library is not a stage kit; scene, sound and motion adapters accept game-defined assets and geometry.
