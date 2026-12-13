@@ -21,3 +21,5 @@ Use dedicated wrappers with data-bw-build=fade|rise|drop|left|right|scale. Optio
 Current web candidate uses WAAPI, grid stacking and image decode. It has no native implementation, video first-frame barrier, asset cache/budget, true router integration, persistent keyed shared elements, cross-modal timeline or actual audio/haptic scheduling. Preserve existing native screen builds; add adapters only after audit. Browser/AT/performance tests required. Test on slow devices, memory pressure, rapid navigation, background/resume, timeout, failed decode and reduced motion. No claim of glitch-free rendering on target devices.
 
 Run tools/test_screen_production.py with Playwright Chromium. Test script supplied; execution pending.
+
+Outgoing build animations retain their final hidden pose until the previous layer is released. Use opaque incoming backgrounds or explicitly design overlapping transparency; reserve the deck's layout dimensions to avoid reflow when scene heights differ.

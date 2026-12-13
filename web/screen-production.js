@@ -24,10 +24,10 @@ export function createScreenDirector({mount,initial=null,reducedMotion=false,pre
  function finishMotion(){for(const a of animations)try{a.finish()}catch{}}
  function preference(){if(motionOff())finishMotion()}
  media?.addEventListener?.('change',preference);
- function animate(el,frames,options){
+ function animate(el,frames,options,hold=false){
   if(motionOff()||!el.animate||!options.duration)return Promise.resolve();
   const a=el.animate(frames,{...options,fill:'both'});animations.add(a);
-  return a.finished.catch(()=>{}).finally(()=>{animations.delete(a);a.cancel()})
+  return a.finished.catch(()=>{}).finally(()=>{if(!hold){animations.delete(a);a.cancel()}})
  }
  function build(root,enter,opts){
   const parts=[...root.querySelectorAll('[data-bw-build]')];
@@ -37,7 +37,7 @@ export function createScreenDirector({mount,initial=null,reducedMotion=false,pre
    const pose=Object.hasOwn(BUILD_PRESETS,name)?BUILD_PRESETS[name]:BUILD_PRESETS.fade;
    const duration=bound(enter?el.dataset.bwDuration:el.dataset.bwExitDuration,0,1500,enter?opts.enterMs:opts.exitMs);
    const delay=bound(enter?el.dataset.bwDelay:el.dataset.bwExitDelay,0,2000,i*opts.staggerMs);
-   return animate(el,enter?[pose,final]:[final,pose],{duration,delay,easing:enter?'cubic-bezier(.18,.78,.25,1)':'cubic-bezier(.55,0,.8,.45)'});
+   return animate(el,enter?[pose,final]:[final,pose],{duration,delay,easing:enter?'cubic-bezier(.18,.78,.25,1)':'cubic-bezier(.55,0,.8,.45)'},!enter);
   }))
  }
  // Preparation can be superseded. Once on-air transition begins, finish it before taking the latest queued request.
@@ -77,7 +77,7 @@ export function createScreenDirector({mount,initial=null,reducedMotion=false,pre
     abort.abort();if(next&&!committed)next.remove();if(current&&!disposed){current.inert=false;current.removeAttribute('aria-hidden')}
     const cancelled=disposed||e?.name==='AbortError';status(cancelled?'cancelled':'failed',req.id);if(!cancelled)try{onError(e,req.id)}catch{}
     req.resolve({status:cancelled?'superseded':'failed',id:req.id,error:cancelled?undefined:String(e)});
-   }finally{active=null}
+   }finally{for(const a of animations)a.cancel();animations.clear();active=null}
   }running=false
  }
  return{take,setReducedMotion(v){reduce=Boolean(v);preference()},getCurrent:()=>current,dispose(){disposed=true;active?.abort.abort();if(queued){queued.resolve({status:'disposed',id:queued.id});queued=null}finishMotion();media?.removeEventListener?.('change',preference);if(current)current.inert=false}};
