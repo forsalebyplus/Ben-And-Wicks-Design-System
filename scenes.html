@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ben&amp;Wicks Scene Studio</title><style>.bw-scene-studio{--scene-wash:#713746;--scene-wash-level:.25;--scene-beam:#ffdfaa;--scene-beam-level:.1;--scene-angle:0;--scene-bulbs:.52;--scene-curtain:0;--scene-blackout:0;position:relative;overflow:hidden;isolation:isolate;border-radius:14px;background:#100c12;aspect-ratio:16/9}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ben&amp;Wicks Scene Studio</title><style>.bw-scene-studio{--scene-wash:#713746;--scene-wash-level:.25;--scene-beam:#ffdfaa;--scene-beam-level:.1;--scene-angle:0;--scene-bulbs:.52;--scene-blackout:0;position:relative;overflow:hidden;isolation:isolate;border-radius:14px;background:#100c12;aspect-ratio:16/9}
 .bw-scene-studio svg{width:100%;height:100%;display:block}
 .bw-scene-studio .wash{fill:var(--scene-wash);opacity:var(--scene-wash-level)}
 .bw-scene-studio .beam{fill:var(--scene-beam);opacity:calc(var(--scene-beam-level)*.40)}
@@ -6,13 +6,11 @@
 .bw-scene-studio .right-beam{transform-origin:470px 30px;transform:rotate(calc(var(--scene-angle)*-1deg))}
 .bw-scene-studio .lamp{opacity:var(--scene-bulbs)}
 .bw-scene-studio[data-chase=true] .lamp{animation:bw-soft-chase 8s ease-in-out infinite;animation-delay:var(--delay)}
-.bw-scene-studio .curtain-left{transform:translateX(calc(var(--scene-curtain)*-290px))}
-.bw-scene-studio .curtain-right{transform:translateX(calc(var(--scene-curtain)*290px))}
 .bw-scene-studio .blackout{opacity:var(--scene-blackout)}
 @keyframes bw-soft-chase{0%,100%{opacity:calc(var(--scene-bulbs)*.50)}50%{opacity:var(--scene-bulbs)}}
 @media(prefers-reduced-motion:reduce){.bw-scene-studio .lamp{animation:none!important}}
 
-*{box-sizing:border-box}body{margin:0;background:#181116;color:#ede1cc;font:14px/1.5 system-ui}main{max-width:1000px;margin:auto;padding:22px}h1,h2{font-family:Georgia;color:#efd9b1;margin:5px 0 12px}h1{font-size:36px}small{letter-spacing:2px;color:#c6a779}a{color:#e4c695}section{background:#241b20;border:1px solid #80694d;border-radius:14px;padding:16px;margin:16px 0}.presets{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button,select{background:#30252a;color:#eee0c9;border:1px solid #a98f65;border-radius:8px;padding:10px 13px;min-height:44px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#d4b276;color:#281c10;font-weight:700}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:4px;font-size:12px;color:#d1c0a5}input[type=range]{width:100%;accent-color:#d4b276;min-height:44px}input[type=color]{width:100%;height:44px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffe4ad;outline-offset:3px}pre{white-space:pre-wrap;background:#171116;padding:10px;border-radius:8px;font-size:11px}.note{font-size:12px;color:#c6b7a1}@media(max-width:480px){main{padding:12px}section{padding:10px}}</style></head><body><main><small>BEN&amp;WICKS / THEATRICAL EXPERIENCE</small><h1>Scene &amp; Lighting Studio</h1><p>Generic demonstration scenery, not a mandated game template.</p><a href="marquees.html">Marquees</a> · <a href="production.html">Production</a><section><div class="bw-scene-studio" id="stage"><svg viewBox="0 0 640 360" aria-hidden="true"><defs><radialGradient id="wall"><stop stop-color="#43232e"/><stop offset="1" stop-color="#150d14"/></radialGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#33212a"/><stop offset="1" stop-color="#100b10"/></linearGradient><linearGradient id="velvet"><stop stop-color="#280b15"/><stop offset=".2" stop-color="#6b2034"/><stop offset=".45" stop-color="#390e20"/><stop offset=".7" stop-color="#83263c"/><stop offset="1" stop-color="#2c0b17"/></linearGradient><linearGradient id="trim" x2="0" y2="1"><stop stop-color="#e5c990"/><stop offset=".45" stop-color="#79532c"/><stop offset="1" stop-color="#bd985b"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="6"/></filter></defs><rect width="640" height="360" fill="url(#wall)"/><ellipse cx="320" cy="185" rx="250" ry="150" class="wash" filter="url(#soft)"/><path d="M0 290L640 290V360H0Z" fill="url(#floor)"/><ellipse cx="320" cy="316" rx="215" ry="29" class="wash" filter="url(#soft)"/><path class="beam left-beam" d="M170 30L110 315Q210 340 345 315Z" filter="url(#soft)"/><path class="beam right-beam" d="M470 30L295 315Q430 340 530 315Z" filter="url(#soft)"/><g><rect x="151" y="15" width="38" height="18" rx="5" fill="#28262a" stroke="#817467"/><rect x="451" y="15" width="38" height="18" rx="5" fill="#28262a" stroke="#817467"/></g><rect x="184" y="106" width="272" height="104" rx="35" fill="#24131d" stroke="url(#trim)" stroke-width="10"/><g id="lamps"></g><text x="320" y="152" fill="#f3dfb7" text-anchor="middle" font-family="Georgia" font-size="26" font-weight="bold">YOUR GAME</text><text x="320" y="180" fill="#d9c6a7" text-anchor="middle" font-size="12" letter-spacing="3">ARTWORK SLOT</text><rect x="225" y="244" width="190" height="47" rx="9" fill="#24181f" stroke="#a28453" stroke-width="2"/><text id="sceneLabel" x="320" y="273" fill="#efdfbf" font-size="14" text-anchor="middle">STANDBY</text><g class="curtain-left"><rect width="320" height="309" fill="url(#velvet)"/><g id="foldLeft"></g></g><g class="curtain-right"><rect x="320" width="320" height="309" fill="url(#velvet)"/><g id="foldRight"></g></g><rect width="640" height="360" fill="#080609" class="blackout"/></svg></div><p id="active" role="status">Standby cue selected</p><div class="presets" id="presets"></div><div class="fields"><label>Transition duration (ms)<input id="duration" type="range" min="0" max="4000" step="100" value="1400"><output id="durationText">1400</output></label><label>Wash color<input type="color" id="wash" value="#713746"></label><label>Wash intensity<input type="range" id="washLevel" min="0" max="1" step=".05" value=".25"></label><label>Beam intensity<input type="range" id="beamLevel" min="0" max="1" step=".05" value=".1"></label><label>Beam angle<input type="range" id="angle" min="-35" max="35" step="1" value="0"></label><label>Marquee intensity<input type="range" id="bulbs" min="0" max="1" step=".05" value=".52"></label><label>Curtain opening<input type="range" id="curtain" min="0" max="1" step=".01" value="0"></label><label>Blackout opacity<input type="range" id="blackout" min="0" max="1" step=".05" value="0"></label></div><p><label style="display:inline-flex;align-items:center"><input type="checkbox" id="reduced"> Reduce motion</label> <button id="settle">Finish transition</button></p><p class="note">Manual controls cancel the current transition. Blackout covers scenery only; cue labels and controls stay readable. No real light fixtures or audio are controlled.</p><pre id="state"></pre></section></main><script>// The engine owns normalized cue state, never game-owned scene assets or authoritative game state.
+*{box-sizing:border-box}body{margin:0;background:#181116;color:#ede1cc;font:14px/1.5 system-ui}main{max-width:1000px;margin:auto;padding:22px}h1,h2{font-family:Georgia;color:#efd9b1;margin:5px 0 12px}h1{font-size:36px}small{letter-spacing:2px;color:#c6a779}a{color:#e4c695}section{background:#241b20;border:1px solid #80694d;border-radius:14px;padding:16px;margin:16px 0}.presets{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button,select{background:#30252a;color:#eee0c9;border:1px solid #a98f65;border-radius:8px;padding:10px 13px;min-height:44px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#d4b276;color:#281c10;font-weight:700}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:4px;font-size:12px;color:#d1c0a5}input[type=range]{width:100%;accent-color:#d4b276;min-height:44px}input[type=color]{width:100%;height:44px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffe4ad;outline-offset:3px}pre{white-space:pre-wrap;background:#171116;padding:10px;border-radius:8px;font-size:11px}.note{font-size:12px;color:#c6b7a1}@media(max-width:480px){main{padding:12px}section{padding:10px}}</style></head><body><main><small>BEN&amp;WICKS / THEATRICAL EXPERIENCE</small><h1>Scene &amp; Lighting Studio</h1><p>Generic demonstration scenery, not a mandated game template.</p><a href="marquees.html">Marquees</a> · <a href="production.html">Production</a><section><div class="bw-scene-studio" id="stage"><svg viewBox="0 0 640 360" aria-hidden="true"><defs><radialGradient id="wall"><stop stop-color="#43232e"/><stop offset="1" stop-color="#150d14"/></radialGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#33212a"/><stop offset="1" stop-color="#100b10"/></linearGradient><linearGradient id="trim" x2="0" y2="1"><stop stop-color="#e5c990"/><stop offset=".45" stop-color="#79532c"/><stop offset="1" stop-color="#bd985b"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="6"/></filter></defs><rect width="640" height="360" fill="url(#wall)"/><ellipse cx="320" cy="185" rx="250" ry="150" class="wash" filter="url(#soft)"/><path d="M0 290L640 290V360H0Z" fill="url(#floor)"/><ellipse cx="320" cy="316" rx="215" ry="29" class="wash" filter="url(#soft)"/><path class="beam left-beam" d="M170 30L110 315Q210 340 345 315Z" filter="url(#soft)"/><path class="beam right-beam" d="M470 30L295 315Q430 340 530 315Z" filter="url(#soft)"/><g><rect x="151" y="15" width="38" height="18" rx="5" fill="#28262a" stroke="#817467"/><rect x="451" y="15" width="38" height="18" rx="5" fill="#28262a" stroke="#817467"/></g><rect x="184" y="106" width="272" height="104" rx="35" fill="#24131d" stroke="url(#trim)" stroke-width="10"/><g id="lamps"></g><text x="320" y="152" fill="#f3dfb7" text-anchor="middle" font-family="Georgia" font-size="26" font-weight="bold">YOUR GAME</text><text x="320" y="180" fill="#d9c6a7" text-anchor="middle" font-size="12" letter-spacing="3">ARTWORK SLOT</text><rect x="225" y="244" width="190" height="47" rx="9" fill="#24181f" stroke="#a28453" stroke-width="2"/><text id="sceneLabel" x="320" y="273" fill="#efdfbf" font-size="14" text-anchor="middle">STANDBY</text><rect width="640" height="360" fill="#080609" class="blackout"/></svg></div><p id="active" role="status">Standby cue selected</p><div class="presets" id="presets"></div><div class="fields"><label>Transition duration (ms)<input id="duration" type="range" min="0" max="4000" step="100" value="1400"><output id="durationText">1400</output></label><label>Wash color<input type="color" id="wash" value="#713746"></label><label>Wash intensity<input type="range" id="washLevel" min="0" max="1" step=".05" value=".25"></label><label>Beam intensity<input type="range" id="beamLevel" min="0" max="1" step=".05" value=".1"></label><label>Beam angle<input type="range" id="angle" min="-35" max="35" step="1" value="0"></label><label>Marquee intensity<input type="range" id="bulbs" min="0" max="1" step=".05" value=".52"></label><label>Blackout opacity<input type="range" id="blackout" min="0" max="1" step=".05" value="0"></label></div><p><label style="display:inline-flex;align-items:center"><input type="checkbox" id="reduced"> Reduce motion</label> <button id="settle">Finish transition</button></p><p class="note">Manual controls cancel the current transition. Blackout covers scenery only; cue labels and controls stay readable. No real light fixtures or audio are controlled.</p><pre id="state"></pre></section></main><script>// The engine owns normalized cue state, never game-owned scene assets or authoritative game state.
 const SCENE_PRESETS={
   "standby": {
     "wash": "#713746",
@@ -22,7 +20,6 @@ const SCENE_PRESETS={
     "angle": 0,
     "bulbs": 0.52,
     "chase": false,
-    "curtain": 0,
     "blackout": 0
   },
   "intro": {
@@ -33,7 +30,6 @@ const SCENE_PRESETS={
     "angle": 20,
     "bulbs": 1,
     "chase": true,
-    "curtain": 1,
     "blackout": 0
   },
   "question": {
@@ -44,7 +40,6 @@ const SCENE_PRESETS={
     "angle": 0,
     "bulbs": 0.65,
     "chase": false,
-    "curtain": 1,
     "blackout": 0
   },
   "reveal": {
@@ -55,7 +50,6 @@ const SCENE_PRESETS={
     "angle": 8,
     "bulbs": 0.95,
     "chase": false,
-    "curtain": 1,
     "blackout": 0
   },
   "winner": {
@@ -66,7 +60,6 @@ const SCENE_PRESETS={
     "angle": 28,
     "bulbs": 1,
     "chase": true,
-    "curtain": 1,
     "blackout": 0
   },
   "intermission": {
@@ -77,7 +70,6 @@ const SCENE_PRESETS={
     "angle": 0,
     "bulbs": 0.35,
     "chase": false,
-    "curtain": 0,
     "blackout": 0.25
   },
   "blackout": {
@@ -88,7 +80,6 @@ const SCENE_PRESETS={
     "angle": 0,
     "bulbs": 0,
     "chase": false,
-    "curtain": 1,
     "blackout": 1
   }
 };
@@ -98,7 +89,7 @@ function normalizeScene(p={},prior=SCENE_PRESETS.standby){return {
  wash:color(p.wash,prior.wash),washLevel:bounded(p.washLevel,0,1,prior.washLevel),
  beam:color(p.beam,prior.beam),beamLevel:bounded(p.beamLevel,0,1,prior.beamLevel),
  angle:bounded(p.angle,-35,35,prior.angle),bulbs:bounded(p.bulbs,0,1,prior.bulbs),
- chase:typeof p.chase==='boolean'?p.chase:prior.chase,curtain:bounded(p.curtain,0,1,prior.curtain),
+ chase:typeof p.chase==='boolean'?p.chase:prior.chase,
  blackout:bounded(p.blackout,0,1,prior.blackout)
 }}
 function mixColor(a,b,t){return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)+(parseInt(b.slice(i,i+2),16)-parseInt(a.slice(i,i+2),16))*t).toString(16).padStart(2,'0')).join('')}
@@ -122,9 +113,8 @@ function createSceneEngine({render,initial=SCENE_PRESETS.standby,reducedMotion=f
 function createDomSceneAdapter(root){return (v,meta)=>{for(const [k,n] of Object.entries(v)){if(typeof n==='number'||typeof n==='string')root.style.setProperty('--scene-'+k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()),String(n))}root.dataset.chase=String(v.chase&&!meta.reducedMotion);root.dataset.reducedMotion=String(meta.reducedMotion)}}
 
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';function svg(tag,attrs){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n}
-for(let i=0;i<16;i++){for(const side of ['Left','Right'])$('fold'+side).append(svg('rect',{x:(side==='Right'?320:0)+i*20,y:0,width:9,height:309,fill:'#170610',opacity:.26,rx:4}))}
 for(let i=0;i<14;i++){for(const y of [111,205]){const c=svg('circle',{cx:204+i*17.8,cy:y,r:3.6,fill:'#ffe0a2',class:'lamp'});c.style.setProperty('--delay',(-i*.36)+'s');$('lamps').append(c)}}for(let i=0;i<4;i++)for(const x of [188,452])$('lamps').append(svg('circle',{cx:x,cy:129+i*20,r:3.6,fill:'#ffe0a2',class:'lamp'}));
-const adapter=createDomSceneAdapter($('stage')),keys=['wash','washLevel','beamLevel','angle','bulbs','curtain','blackout'];
+const adapter=createDomSceneAdapter($('stage')),keys=['wash','washLevel','beamLevel','angle','bulbs','blackout'];
 const engine=createSceneEngine({render:(v,meta)=>{adapter(v,meta);for(const k of keys)if(document.activeElement!==$(k))$(k).value=v[k];$('state').textContent=JSON.stringify(v,null,2)}});
 const title=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function active(name){$('active').textContent=title(name)+' cue selected';$('sceneLabel').textContent=name.toUpperCase();$('presets').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.name===name)))}

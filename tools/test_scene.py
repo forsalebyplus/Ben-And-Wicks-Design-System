@@ -11,7 +11,8 @@ with sync_playwright() as p:
  state=lambda:json.loads(page.locator('#state').inner_text())
  page.get_by_role('button',name='Intro',exact=True).click()
  page.get_by_role('button',name='Finish transition').click()
- assert state()['curtain']==1
+ assert 'curtain' not in state()
+ assert page.locator('.curtain-left, .curtain-right').count()==0
  assert state()['chase']
  page.locator('#reduced').check()
  assert page.locator('#stage').get_attribute('data-chase')=='false'

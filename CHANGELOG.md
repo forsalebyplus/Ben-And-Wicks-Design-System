@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.1 candidate
+- Removed rejected generic curtain effect, controls and preset state from scene studio and shared engine.
+- Curtain choreography is optional, game-owned, and outside the shared lighting engine.
+- Existing game implementations unchanged.
+
 ## 1.13 candidate
 - Scene engine with normalized cue state, interpolated cancellable transitions and reduced-motion adapter.
 - Generic scene studio with wash, beams, bulbs, curtain and blackout presets; no game art or audio changes.

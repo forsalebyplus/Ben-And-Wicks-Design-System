@@ -8,7 +8,6 @@ export const SCENE_PRESETS={
     "angle": 0,
     "bulbs": 0.52,
     "chase": false,
-    "curtain": 0,
     "blackout": 0
   },
   "intro": {
@@ -19,7 +18,6 @@ export const SCENE_PRESETS={
     "angle": 20,
     "bulbs": 1,
     "chase": true,
-    "curtain": 1,
     "blackout": 0
   },
   "question": {
@@ -30,7 +28,6 @@ export const SCENE_PRESETS={
     "angle": 0,
     "bulbs": 0.65,
     "chase": false,
-    "curtain": 1,
     "blackout": 0
   },
   "reveal": {
@@ -41,7 +38,6 @@ export const SCENE_PRESETS={
     "angle": 8,
     "bulbs": 0.95,
     "chase": false,
-    "curtain": 1,
     "blackout": 0
   },
   "winner": {
@@ -52,7 +48,6 @@ export const SCENE_PRESETS={
     "angle": 28,
     "bulbs": 1,
     "chase": true,
-    "curtain": 1,
     "blackout": 0
   },
   "intermission": {
@@ -63,7 +58,6 @@ export const SCENE_PRESETS={
     "angle": 0,
     "bulbs": 0.35,
     "chase": false,
-    "curtain": 0,
     "blackout": 0.25
   },
   "blackout": {
@@ -74,7 +68,6 @@ export const SCENE_PRESETS={
     "angle": 0,
     "bulbs": 0,
     "chase": false,
-    "curtain": 1,
     "blackout": 1
   }
 };
@@ -84,7 +77,7 @@ export function normalizeScene(p={},prior=SCENE_PRESETS.standby){return {
  wash:color(p.wash,prior.wash),washLevel:bounded(p.washLevel,0,1,prior.washLevel),
  beam:color(p.beam,prior.beam),beamLevel:bounded(p.beamLevel,0,1,prior.beamLevel),
  angle:bounded(p.angle,-35,35,prior.angle),bulbs:bounded(p.bulbs,0,1,prior.bulbs),
- chase:typeof p.chase==='boolean'?p.chase:prior.chase,curtain:bounded(p.curtain,0,1,prior.curtain),
+ chase:typeof p.chase==='boolean'?p.chase:prior.chase,
  blackout:bounded(p.blackout,0,1,prior.blackout)
 }}
 function mixColor(a,b,t){return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)+(parseInt(b.slice(i,i+2),16)-parseInt(a.slice(i,i+2),16))*t).toString(16).padStart(2,'0')).join('')}

@@ -1,5 +1,5 @@
 {
-  "version": "1.13-candidate",
+  "version": "1.13.1-candidate",
   "presets": {
     "standby": {
       "wash": "#713746",
@@ -9,7 +9,6 @@
       "angle": 0,
       "bulbs": 0.52,
       "chase": false,
-      "curtain": 0,
       "blackout": 0
     },
     "intro": {
@@ -20,7 +19,6 @@
       "angle": 20,
       "bulbs": 1,
       "chase": true,
-      "curtain": 1,
       "blackout": 0
     },
     "question": {
@@ -31,7 +29,6 @@
       "angle": 0,
       "bulbs": 0.65,
       "chase": false,
-      "curtain": 1,
       "blackout": 0
     },
     "reveal": {
@@ -42,7 +39,6 @@
       "angle": 8,
       "bulbs": 0.95,
       "chase": false,
-      "curtain": 1,
       "blackout": 0
     },
     "winner": {
@@ -53,7 +49,6 @@
       "angle": 28,
       "bulbs": 1,
       "chase": true,
-      "curtain": 1,
       "blackout": 0
     },
     "intermission": {
@@ -64,7 +59,6 @@
       "angle": 0,
       "bulbs": 0.35,
       "chase": false,
-      "curtain": 0,
       "blackout": 0.25
     },
     "blackout": {
@@ -75,7 +69,6 @@
       "angle": 0,
       "bulbs": 0,
       "chase": false,
-      "curtain": 1,
       "blackout": 1
     }
   }
