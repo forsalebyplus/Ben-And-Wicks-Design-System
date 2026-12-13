@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ben&amp;Wicks Audio Monitor</title><style>/* Restrained, satin-metal instrument housings; illumination belongs to the signal. */
+.bw-audio-monitor{font:13px system-ui,sans-serif;color:#e7dcc9;--signal:#eab45b;--housing:linear-gradient(180deg,#e5cc99 0%,#a38350 12%,#68502c 24%,#a98a56 84%,#e0c28d 94%,#826337 100%)}
+.bw-audio-monitor[data-bezel=gold]{--housing:linear-gradient(180deg,#e5cc99 0%,#a38350 12%,#68502c 24%,#a98a56 84%,#e0c28d 94%,#826337 100%)}
+.bw-audio-monitor[data-bezel=chrome]{--housing:linear-gradient(180deg,#e2e5e8 0%,#9ca3aa 12%,#575d63 24%,#a3aab0 84%,#d6dce1 94%,#697078 100%)}
+.bw-audio-monitor[data-bezel=nickel]{--housing:linear-gradient(180deg,#858a92 0%,#484d55 12%,#272b30 24%,#565d66 84%,#91969e 94%,#353b42 100%)}
+.bw-audio-monitor[data-bezel=bronze]{--housing:linear-gradient(180deg,#caa77b 0%,#946b43 12%,#4c3524 24%,#95734e 84%,#c5a27a 94%,#6b4b30 100%)}
+.bw-audio-monitor[data-bezel=rose]{--housing:linear-gradient(180deg,#e0b9ac 0%,#b18475 12%,#6f4940 24%,#aa7e72 84%,#d9b0a3 94%,#82584d 100%)}
+.bw-audio-monitor[data-color=amber]{--signal:#eab45b}
+.bw-audio-monitor[data-color=ice]{--signal:#d6e4ed}
+.bw-audio-monitor[data-color=emerald]{--signal:#75cf91}
+.bw-audio-monitor[data-color=sapphire]{--signal:#78b9e6}
+.bw-audio-monitor[data-color=ruby]{--signal:#e57c82}
+.bw-audio-monitor[data-color=violet]{--signal:#bd9be1}
+.bw-audio-monitor *{box-sizing:border-box}
+.bw-audio-monitor .bw-rack{padding:4px;background:var(--housing);border-radius:11px;box-shadow:0 4px 8px #0008;margin:14px 0}
+.bw-audio-monitor .bw-rack-well{padding:13px;background:linear-gradient(155deg,#242125,#100e11 42%,#151316);border:1px solid #100d0e;border-radius:8px;box-shadow:inset 0 3px 8px #000a;position:relative;overflow:hidden}
+.bw-audio-monitor .bw-rack-well:after{content:"";position:absolute;inset:0;background:linear-gradient(165deg,#ffffff08,transparent 40%);pointer-events:none}
+.bw-audio-monitor .bw-rack-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;color:#c7bba6;font-size:10px;font-weight:650;letter-spacing:1.4px}
+.bw-audio-monitor .bw-unit{font-size:9px;color:#b8aea0;letter-spacing:1px}
+.bw-audio-monitor svg{display:block;width:100%;height:auto}
+.bw-audio-monitor .bw-meter-readout{font-size:12px;font-variant-numeric:tabular-nums;color:#d3c6b2;margin-top:5px}
+.bw-audio-monitor .bw-wave{stroke:var(--signal);fill:none;stroke-width:1.2;stroke-linejoin:round}
+.bw-audio-monitor .bw-band-lit{fill:var(--signal)}
+
+*{box-sizing:border-box}body{margin:0;background:#170d11;color:#e7dcc9;font:14px system-ui}main{max-width:780px;margin:auto;padding:24px}h1{font:700 32px Georgia;color:#f0dfbd;margin:8px 0}a{color:#e2c797}.kicker{font-size:10px;letter-spacing:2px;color:#c5a77a}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}label{display:grid;gap:6px;color:#c9bda9;font-size:13px}input{width:100%;min-height:44px;accent-color:#bfa16b}select{background:#21191c;color:#e9ddc8;border:1px solid #927c5b;border-radius:7px;padding:10px;min-height:44px;font:inherit}button{background:#292125;border:1px solid #9d8153;color:#ead8b7;border-radius:8px;min-height:48px;padding:11px 15px;font-weight:650;cursor:pointer}:is(button,select,input):focus-visible{outline:3px solid #ffe6ad;outline-offset:3px}.foot{font-size:12px;color:#b5aa98;margin-top:12px}.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}@media(max-width:450px){main{padding:15px}.fields{grid-template-columns:1fr}}</style></head><body><main><div class="kicker">BEN&amp;WICKS / MECHANICAL INSTRUMENTS</div><h1>Audio Monitor</h1><p><a href="index.html">Controls</a> · <a href="instruments.html">LED instruments</a> · <a href="forms.html">Form studio</a></p><div id="mount"></div><div class="fields"><label>Signal level <output id="levelValue">65%</output><input id="level" type="range" min="0" max="100" value="65"></label><label>Display color<select id="color"><option value="amber">Amber</option><option value="ice">Ice</option><option value="emerald">Emerald</option><option value="sapphire">Sapphire</option><option value="ruby">Ruby</option><option value="violet">Violet</option></select></label><label>Housing<select id="bezel"><option value="gold">Gold</option><option value="chrome">Chrome</option><option value="nickel">Nickel</option><option value="bronze">Bronze</option><option value="rose">Rose</option></select></label><label>Frequency profile<select id="profile"><option value="balanced">Balanced</option><option value="bass">Bass-heavy</option><option value="vocal">Vocal</option><option value="treble">Treble-heavy</option></select></label></div><div class="actions"><button id="play">Start simulation</button><span id="state" role="status">STANDBY</span></div><p class="foot">Simulated signal data only. No audio playback or microphone access. Animation starts only by request.</p></main><script>/** Original signal visualization. Caller supplies measured data; no audio capture or playback. */
+const PALETTE=["amber","ice","emerald","sapphire","ruby","violet"],METALS=["gold","chrome","nickel","bronze","rose"];
+const db=v=>Number.isFinite(v)?Math.max(-120,Math.min(0,v)):-120;
+const unit=v=>Number.isFinite(v)?Math.max(0,Math.min(1,v)):0;
+const sample=v=>Number.isFinite(v)?Math.max(-1,Math.min(1,v)):0;
+const ns='http://www.w3.org/2000/svg';
+function el(tag,cls){const e=document.createElement(tag);e.className=cls;return e}
+function svg(tag,attrs={}){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e}
+function txt(parent,x,y,value,size=9,anchor='middle'){const e=svg('text',{x,y,fill:'#b8aea0','font-size':size,'text-anchor':anchor});e.textContent=value;parent.append(e);return e}
+function rack(parent,title,units,viewBox){const r=el('div','bw-rack'),well=el('div','bw-rack-well'),head=el('div','bw-rack-head'),label=el('span',''),u=el('span','bw-unit'),graph=svg('svg',{viewBox,'aria-hidden':'true'});label.textContent=title;u.textContent=units;head.append(label,u);well.append(head,graph);r.append(well);parent.append(r);return{well,graph}}
+function createAudioMonitor(initial={}){
+ const element=el('div','bw-audio-monitor');element.setAttribute('role','group');element.setAttribute('aria-label','Audio signal monitor');
+ const meter=rack(element,'STEREO LEVEL','dBFS · PEAK','0 0 360 77'),wave=rack(element,'WAVEFORM','TIME DOMAIN','0 0 360 98'),spec=rack(element,'SPECTRUM','10 BAND · Hz','0 0 360 145');
+ const read=el('div','bw-meter-readout');meter.well.append(read);
+ const bars=[],markers=[];
+ for(const d of [-60,-48,-36,-24,-12,0])txt(meter.graph,28+(d+60)*26/60*12.3,10,d,8);
+ for(let i=0;i<2;i++){const y=19+i*28;txt(meter.graph,5,y+12,i?'R':'L',10,'start');const row=[];for(let j=0;j<27;j++){const b=svg('rect',{x:23+j*12.3,y,width:9.8,height:15,rx:1.5,fill:'#28272a'});row.push(b);meter.graph.append(b)}bars.push(row);const marker=svg('rect',{x:23,y:y-1,width:2,height:17,fill:'#e8d9b7',visibility:'hidden'});markers.push(marker);meter.graph.append(marker)}
+ for(let x=0;x<=360;x+=36)wave.graph.append(svg('path',{d:'M'+x+' 0V96',stroke:'#343135','stroke-width':.6}));
+ for(let y=0;y<=96;y+=24)wave.graph.append(svg('path',{d:'M0 '+y+'H360',stroke:'#343135','stroke-width':.6}));
+ const line=svg('path',{class:'bw-wave',d:'M0 48H360'});wave.graph.append(line);
+ const bands=[];['32','63','125','250','500','1k','2k','4k','8k','16k'].forEach((f,i)=>{const row=[];for(let j=0;j<14;j++){const b=svg('rect',{x:12+i*34.4,y:116-j*7.6,width:24,height:5.5,rx:1,fill:'#29262a'});row.push(b);spec.graph.append(b)}bands.push(row);txt(spec.graph,24+i*34.4,139,f)});
+ let o={bezel:'gold',color:'amber',leftDb:-120,rightDb:-120,peakLeftDb:-120,peakRightDb:-120,waveform:[],spectrum:[],...initial};
+ function update(patch={}){
+  o={...o,...patch};element.dataset.bezel=METALS.includes(o.bezel)?o.bezel:'gold';element.dataset.color=PALETTE.includes(o.color)?o.color:'amber';
+  const levels=[db(o.leftDb),db(o.rightDb)],peaks=[db(o.peakLeftDb),db(o.peakRightDb)];
+  levels.forEach((v,i)=>{bars[i].forEach((b,j)=>b.setAttribute('fill',v>=-60+j*60/26?(j>=25?'#db6a61':j>=21?'#dfb45e':'#75be82'):'#28272a'));markers[i].setAttribute('x',23+Math.max(0,Math.min(26,(peaks[i]+60)*26/60))*12.3);markers[i].setAttribute('visibility',peaks[i]>=-60?'visible':'hidden')});
+  read.textContent=levels.map((v,i)=>(i?'R ':'L ')+(v<=-120?'≤ −120':v.toFixed(1))+' dBFS').join(' / ')+(levels.some(v=>v>=0)?' · FULL SCALE':'');
+  const w=Array.from(o.waveform||[]).slice(0,2048);line.setAttribute('d',w.length>1?w.map((v,i)=>(i?'L':'M')+(i/(w.length-1)*360).toFixed(2)+' '+(48-46*sample(v)).toFixed(2)).join(' '):'M0 48H360');
+  bands.forEach((row,i)=>{const n=Math.round(unit(o.spectrum?.[i])*14);row.forEach((b,j)=>{b.setAttribute('class',j<n?'bw-band-lit':'');b.setAttribute('fill','#29262a');b.setAttribute('opacity',j<n?.72+j*.019:1)})});
+ }
+ update();return{element,update};
+}
+
+const $=id=>document.getElementById(id);const mon=createAudioMonitor();$('mount').append(mon.element);let running=false,phase=0,frame=0,last=0,peaks=[0,0];
+const ampDb=a=>a>0?20*Math.log10(a):-120;
+function draw(){const gain=+$('level').value/100,profile=$('profile').value,a=gain*(.73+.13*Math.sin(phase*.83)+.09*Math.cos(phase*1.6)),amps=[a,a*(.91+.06*Math.cos(phase))];peaks=peaks.map((p,i)=>Math.max(amps[i],p-.012));const waveform=Array.from({length:361},(_,x)=>{const t=x/360,env=gain*(.28+.52*Math.pow(Math.sin(t*11+phase*.2),2));return env*(.57*Math.sin(t*172+phase)+.28*Math.sin(t*82+phase*1.4)+.15*Math.sin(t*299-phase))});const spectrum=Array.from({length:10},(_,i)=>{const w=profile==='bass'?1-i*.075:profile==='treble'?.35+i*.065:profile==='vocal'?.32+.68*Math.exp(-Math.pow((i-5)/2.4,2)):.82-i*.035;return Math.max(0,Math.min(1,gain*w*(.85+.13*Math.sin(i*1.9+phase)+.08*Math.cos(i*3.2-phase))))});mon.update({bezel:$('bezel').value,color:$('color').value,leftDb:ampDb(amps[0]),rightDb:ampDb(amps[1]),peakLeftDb:ampDb(peaks[0]),peakRightDb:ampDb(peaks[1]),waveform,spectrum});$('levelValue').textContent=$('level').value+'%'}
+function tick(t){if(!running)return;if(t-last>48){phase+=.16;last=t;draw()}frame=requestAnimationFrame(tick)}
+$('play').onclick=()=>{running=!running;$('play').textContent=running?'Pause simulation':'Start simulation';$('state').textContent=running?'SIMULATING':'STANDBY';if(running)frame=requestAnimationFrame(tick);else cancelAnimationFrame(frame)};
+for(const id of ['level','color','bezel','profile'])$(id).addEventListener('input',draw);draw();
+</script></body></html>

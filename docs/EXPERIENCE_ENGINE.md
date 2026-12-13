@@ -17,3 +17,5 @@ Each component ships with original source, reusable tokens, configurable props, 
 **Engage every available sense. Depend exclusively on none.**
 
 See [Inclusive multisensory design contract](ACCESSIBILITY.md) and [Sonic identity](SONIC_IDENTITY.md). Accessibility is a release gate, not a theme or a certification.
+
+**The interface should feel engineered, not decorated.** The approved gold button and restrained audio monitor establish mechanical and instrumentation benchmarks.

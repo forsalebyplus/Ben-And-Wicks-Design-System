@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5 candidate
+- Canonical restrained audio monitor module and standalone simulation studio.
+- Explicit studio inventory, outstanding work and deployment caveats.
+- No audio binaries imported; no approved button changes.
+
 ## 1.4 candidate
 - Form studio and reusable scoped form material styles.
 - Inclusive multisensory design contract and proposed semantic audio cue registry.

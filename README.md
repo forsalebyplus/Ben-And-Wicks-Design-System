@@ -1,6 +1,6 @@
 # Ben&Wicks Design System
 
-**Mechanical UI • v1.4 candidate (approved button v1.0.0 preserved)**
+**Mechanical UI • v1.5 candidate (approved button v1.0.0 preserved)**
 
 A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind The Room is the first consumer. The signature gold control is modeled after a physical illuminated casino button: a fixed metallic bezel, recessed housing, independently moving cap, and slow, feathered light.
 
@@ -8,7 +8,13 @@ A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind 
 
 **Digital entertainment. Physical craftsmanship.** · [Design philosophy](docs/EXPERIENCE_ENGINE.md)
 
-## New: Form Studio and sensory design contract (v1.4 candidate)
+## New: Refined Audio Monitor (v1.5 candidate)
+
+[Audio monitor studio](audio-monitor.html) · [Developer specification](docs/AUDIO_MONITOR.md) · [Studio inventory](docs/STUDIOS.md)
+
+Restrained satin materials, stereo digital peak meters, waveform and ten-band spectrum. Simulation only; the reusable module accepts actual signal measurements from a future audio engine. No audio assets or private game code included. Hosted deployment and browser/native validation remain outstanding.
+
+## Form Studio and sensory design contract (v1.4 candidate)
 
 [Interactive Form Studio](forms.html) · [Form styles](web/forms.css) · [Accessibility contract](docs/ACCESSIBILITY.md) · [Sonic identity](docs/SONIC_IDENTITY.md) · [Semantic cue registry](sensory-cues.json)
 

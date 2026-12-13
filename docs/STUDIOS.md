@@ -1,0 +1,12 @@
+# Studio inventory
+
+| Studio | Standalone | Reusable source | Documentation |
+|---|---|---|---|
+| Mechanical controls | [index.html](../index.html) | web/button.css, web/button.js | INTEGRATION.md |
+| Buzzers / answer panels | [mechanical.html](../mechanical.html) | web/mechanical.css, web/mechanical.js | MECHANICAL_STUDIO.md, INSTRUMENTS.md |
+| LED instruments | [instruments.html](../instruments.html) | web/led.css, web/led.js | INSTRUMENTS.md |
+| Typography | [typography.html](../typography.html) | web/typography.css | TYPOGRAPHY.md |
+| Form controls | [forms.html](../forms.html) | web/forms.css | ACCESSIBILITY.md |
+| Refined audio monitor | [audio-monitor.html](../audio-monitor.html) | web/audio-monitor.css, web/audio-monitor.js | AUDIO_MONITOR.md |
+
+All standalone HTML files can be served from the repository root using python -m http.server 8000. GitHub source links are not executable previews; GitHub Pages must be enabled and deployed separately. No claim of successful hosted deployment. Typography candidates have opt-in external preview fonts. Forms are samples, not a complete form library. Inline-only exploratory designs are not canonical until implemented here. Native variants other than the initial mechanical button, rotary encoders, linear faders, analog meters, actual audio playback, EQ processing, complete navigation/dialogs, and theatrical scenes remain outstanding. Browser tests are provided for existing collections but not all have been executed. Device and assistive technology validation are pending. Audio binaries and private project data are excluded.

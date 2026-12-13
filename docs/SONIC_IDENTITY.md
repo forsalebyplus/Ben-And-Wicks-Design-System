@@ -9,3 +9,5 @@ Audio engine requirements: independent music/effects/speech/ambient/master buses
 Digital metering: separate peak and RMS/average from calibrated VU behavior; label units (dBFS for digital full scale). Waveform is time-domain data; spectrum analyzer is measured frequency magnitude; graphic EQ controls change gain per band and must not be confused with visualization. Include simulated-data studio mode and explicitly distinguish it from actual audio input. A meter needs accessible summarized level, clipping status and no per-frame announcements. No microphone permission or recording without explicit action.
 
 The design system does not yet contain imported audio or a playback/mixing engine. This is the interface and intake contract.
+
+See [Audio monitor](AUDIO_MONITOR.md) for the published restrained visual instrument and simulation. The existing MTR pack is awaiting private asset intake; do not publish audio binaries here.

@@ -1,0 +1,23 @@
+/* Restrained, satin-metal instrument housings; illumination belongs to the signal. */
+.bw-audio-monitor{font:13px system-ui,sans-serif;color:#e7dcc9;--signal:#eab45b;--housing:linear-gradient(180deg,#e5cc99 0%,#a38350 12%,#68502c 24%,#a98a56 84%,#e0c28d 94%,#826337 100%)}
+.bw-audio-monitor[data-bezel=gold]{--housing:linear-gradient(180deg,#e5cc99 0%,#a38350 12%,#68502c 24%,#a98a56 84%,#e0c28d 94%,#826337 100%)}
+.bw-audio-monitor[data-bezel=chrome]{--housing:linear-gradient(180deg,#e2e5e8 0%,#9ca3aa 12%,#575d63 24%,#a3aab0 84%,#d6dce1 94%,#697078 100%)}
+.bw-audio-monitor[data-bezel=nickel]{--housing:linear-gradient(180deg,#858a92 0%,#484d55 12%,#272b30 24%,#565d66 84%,#91969e 94%,#353b42 100%)}
+.bw-audio-monitor[data-bezel=bronze]{--housing:linear-gradient(180deg,#caa77b 0%,#946b43 12%,#4c3524 24%,#95734e 84%,#c5a27a 94%,#6b4b30 100%)}
+.bw-audio-monitor[data-bezel=rose]{--housing:linear-gradient(180deg,#e0b9ac 0%,#b18475 12%,#6f4940 24%,#aa7e72 84%,#d9b0a3 94%,#82584d 100%)}
+.bw-audio-monitor[data-color=amber]{--signal:#eab45b}
+.bw-audio-monitor[data-color=ice]{--signal:#d6e4ed}
+.bw-audio-monitor[data-color=emerald]{--signal:#75cf91}
+.bw-audio-monitor[data-color=sapphire]{--signal:#78b9e6}
+.bw-audio-monitor[data-color=ruby]{--signal:#e57c82}
+.bw-audio-monitor[data-color=violet]{--signal:#bd9be1}
+.bw-audio-monitor *{box-sizing:border-box}
+.bw-audio-monitor .bw-rack{padding:4px;background:var(--housing);border-radius:11px;box-shadow:0 4px 8px #0008;margin:14px 0}
+.bw-audio-monitor .bw-rack-well{padding:13px;background:linear-gradient(155deg,#242125,#100e11 42%,#151316);border:1px solid #100d0e;border-radius:8px;box-shadow:inset 0 3px 8px #000a;position:relative;overflow:hidden}
+.bw-audio-monitor .bw-rack-well:after{content:"";position:absolute;inset:0;background:linear-gradient(165deg,#ffffff08,transparent 40%);pointer-events:none}
+.bw-audio-monitor .bw-rack-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;color:#c7bba6;font-size:10px;font-weight:650;letter-spacing:1.4px}
+.bw-audio-monitor .bw-unit{font-size:9px;color:#b8aea0;letter-spacing:1px}
+.bw-audio-monitor svg{display:block;width:100%;height:auto}
+.bw-audio-monitor .bw-meter-readout{font-size:12px;font-variant-numeric:tabular-nums;color:#d3c6b2;margin-top:5px}
+.bw-audio-monitor .bw-wave{stroke:var(--signal);fill:none;stroke-width:1.2;stroke-linejoin:round}
+.bw-audio-monitor .bw-band-lit{fill:var(--signal)}
