@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13 candidate
+- Scene engine with normalized cue state, interpolated cancellable transitions and reduced-motion adapter.
+- Generic scene studio with wash, beams, bulbs, curtain and blackout presets; no game art or audio changes.
+- Documentation, tokens and browser test script.
+
 ## 1.12 candidate
 - Original configurable arcade tokens and illustrative stacks.
 - Wallet balance, activity history, reward state and achievement components with explicit local simulation.

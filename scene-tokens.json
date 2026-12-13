@@ -1,0 +1,82 @@
+{
+  "version": "1.13-candidate",
+  "presets": {
+    "standby": {
+      "wash": "#713746",
+      "washLevel": 0.25,
+      "beam": "#ffdfaa",
+      "beamLevel": 0.1,
+      "angle": 0,
+      "bulbs": 0.52,
+      "chase": false,
+      "curtain": 0,
+      "blackout": 0
+    },
+    "intro": {
+      "wash": "#86445a",
+      "washLevel": 0.65,
+      "beam": "#ffe2ac",
+      "beamLevel": 0.67,
+      "angle": 20,
+      "bulbs": 1,
+      "chase": true,
+      "curtain": 1,
+      "blackout": 0
+    },
+    "question": {
+      "wash": "#35568a",
+      "washLevel": 0.48,
+      "beam": "#d1e5ff",
+      "beamLevel": 0.28,
+      "angle": 0,
+      "bulbs": 0.65,
+      "chase": false,
+      "curtain": 1,
+      "blackout": 0
+    },
+    "reveal": {
+      "wash": "#397451",
+      "washLevel": 0.6,
+      "beam": "#f9efcd",
+      "beamLevel": 0.55,
+      "angle": 8,
+      "bulbs": 0.95,
+      "chase": false,
+      "curtain": 1,
+      "blackout": 0
+    },
+    "winner": {
+      "wash": "#9b6733",
+      "washLevel": 0.78,
+      "beam": "#ffdda0",
+      "beamLevel": 0.8,
+      "angle": 28,
+      "bulbs": 1,
+      "chase": true,
+      "curtain": 1,
+      "blackout": 0
+    },
+    "intermission": {
+      "wash": "#583b79",
+      "washLevel": 0.3,
+      "beam": "#d9c4ff",
+      "beamLevel": 0.15,
+      "angle": 0,
+      "bulbs": 0.35,
+      "chase": false,
+      "curtain": 0,
+      "blackout": 0.25
+    },
+    "blackout": {
+      "wash": "#191419",
+      "washLevel": 0,
+      "beam": "#ffffff",
+      "beamLevel": 0,
+      "angle": 0,
+      "bulbs": 0,
+      "chase": false,
+      "curtain": 1,
+      "blackout": 1
+    }
+  }
+}

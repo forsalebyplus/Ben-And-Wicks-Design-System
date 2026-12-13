@@ -1,0 +1,13 @@
+.bw-scene-studio{--scene-wash:#713746;--scene-wash-level:.25;--scene-beam:#ffdfaa;--scene-beam-level:.1;--scene-angle:0;--scene-bulbs:.52;--scene-curtain:0;--scene-blackout:0;position:relative;overflow:hidden;isolation:isolate;border-radius:14px;background:#100c12;aspect-ratio:16/9}
+.bw-scene-studio svg{width:100%;height:100%;display:block}
+.bw-scene-studio .wash{fill:var(--scene-wash);opacity:var(--scene-wash-level)}
+.bw-scene-studio .beam{fill:var(--scene-beam);opacity:calc(var(--scene-beam-level)*.40)}
+.bw-scene-studio .left-beam{transform-origin:170px 30px;transform:rotate(calc(var(--scene-angle)*1deg))}
+.bw-scene-studio .right-beam{transform-origin:470px 30px;transform:rotate(calc(var(--scene-angle)*-1deg))}
+.bw-scene-studio .lamp{opacity:var(--scene-bulbs)}
+.bw-scene-studio[data-chase=true] .lamp{animation:bw-soft-chase 8s ease-in-out infinite;animation-delay:var(--delay)}
+.bw-scene-studio .curtain-left{transform:translateX(calc(var(--scene-curtain)*-290px))}
+.bw-scene-studio .curtain-right{transform:translateX(calc(var(--scene-curtain)*290px))}
+.bw-scene-studio .blackout{opacity:var(--scene-blackout)}
+@keyframes bw-soft-chase{0%,100%{opacity:calc(var(--scene-bulbs)*.50)}50%{opacity:var(--scene-bulbs)}}
+@media(prefers-reduced-motion:reduce){.bw-scene-studio .lamp{animation:none!important}}
