@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.15 candidate
+- Screen production director with detached preparation, image readiness, deadline, latest-request queue, layered dissolve and per-element builds.
+- Reduced-motion and focus handoff, failure retention, generic non-stage studio, docs and test script.
+- Native readiness adapters, performance and integration validation pending.
+
 ## 1.14 candidate
 - Game-independent browser audio adapter and local asset audition studio.
 - Independent buses, ducking, bounded voices, loop controls, peak/RMS and semantic cue dispatch.

@@ -1,0 +1,5 @@
+/* Screen deck is a layout primitive, not a scene template. */
+.bw-screen-deck{display:grid;isolation:isolate;position:relative;overflow:hidden;min-width:0}
+.bw-screen-layer{grid-area:1/1;min-width:0;align-self:stretch;position:relative}
+.bw-screen-layer[inert]{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.bw-screen-deck *{scroll-behavior:auto}}

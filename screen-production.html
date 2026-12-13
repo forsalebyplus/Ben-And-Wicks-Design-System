@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ben&amp;Wicks Screen Production</title><style>/* Screen deck is a layout primitive, not a scene template. */
+.bw-screen-deck{display:grid;isolation:isolate;position:relative;overflow:hidden;min-width:0}
+.bw-screen-layer{grid-area:1/1;min-width:0;align-self:stretch;position:relative}
+.bw-screen-layer[inert]{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.bw-screen-deck *{scroll-behavior:auto}}
+
+*{box-sizing:border-box}body{background:#191419;color:#ede3d3;font:14px/1.5 system-ui;margin:0}main{max-width:900px;padding:22px;margin:auto}h1,h2{font-family:Georgia;color:#eddbb9;margin:6px 0 12px}small{letter-spacing:2px;color:#c4a777}a{color:#e6c78f}button{min-height:44px;background:#33262c;color:#eedfc6;border:1px solid #a68a62;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #ffe4ad;outline-offset:3px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.bw-screen-deck{border:1px solid #8b7457;border-radius:14px;background:#201a20;min-height:300px}.sample{padding:24px;background:#201a20;display:grid;align-content:center;gap:13px;min-height:300px}.sample[data-scene=round]{background:#202834}.sample[data-scene=results]{background:#263329}.sample h2{font-size:clamp(24px,5vw,36px);margin:0}.eyebrow{font-size:10px;letter-spacing:2px;color:#dbc499}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{background:#ffffff0c;border:1px solid #a99068;border-radius:9px;padding:13px}.tile strong{display:block;font-size:24px;color:#f1dcb8}.sample p{margin:0;color:#ddcfba}.log{padding:12px;background:#211b20;border-radius:9px;min-height:70px;font:12px/1.6 system-ui;color:#d4c5ad}.note{font-size:12px;color:#c7b8a1}label{display:inline-flex;align-items:center;gap:7px}input[type=checkbox]{width:20px;height:20px}@media(max-width:450px){main{padding:12px}.sample{padding:16px}}</style></head><body><main><small>BEN&amp;WICKS / SCREEN PRODUCTION</small><h1>Screen Production Studio</h1><p>Prepare off-air. Take only when ready. Choreograph individual builds.</p><a href="scenes.html">Lighting</a> · <a href="sonic.html">Audio</a><div class="controls"><button data-target="lobby">Lobby</button><button data-target="round">Round</button><button data-target="results">Results</button><button id="slow">Slow preparation</button><button id="fail">Simulate failure</button></div><div id="deck"></div><div class="controls"><label><input id="reduced" type="checkbox">Reduced motion</label></div><p id="status" role="status">On-air: lobby</p><div id="log" class="log"></div><p class="note">Generic sample screens, not a stage. Preparation delays and failures are simulated. The previous screen remains available during preparation. Build attributes belong on dedicated wrappers, not elements with their own transforms. No actual game events or audio playback.</p></main><script>// Screen production: prepare off-air, stage, take, build, release.
+// The application owns content, routing, data freshness and authoritative state.
+const bound=(v,min,max,f)=>Number.isFinite(Number(v))?Math.max(min,Math.min(max,Number(v))):f;
+const BUILD_PRESETS=Object.freeze({
+ fade:{opacity:0,transform:'none'},rise:{opacity:0,transform:'translateY(24px)'},drop:{opacity:0,transform:'translateY(-24px)'},left:{opacity:0,transform:'translateX(-28px)'},right:{opacity:0,transform:'translateX(28px)'},scale:{opacity:0,transform:'scale(.96)'}
+});
+const final={opacity:1,transform:'none'};
+const abortError=()=>new DOMException('Preparation cancelled','AbortError');
+function withDeadline(task,signal,ms){
+ return new Promise((resolve,reject)=>{let settled=false;const end=(f,v)=>{if(settled)return;settled=true;clearTimeout(timer);signal.removeEventListener('abort',abort);f(v)};const abort=()=>end(reject,abortError());const timer=setTimeout(()=>end(reject,new Error('Screen preparation deadline exceeded')),ms);signal.addEventListener('abort',abort,{once:true});if(signal.aborted){abort();return}Promise.resolve().then(()=>task()).then(v=>end(resolve,v),e=>end(reject,e))})
+}
+async function prepareImages(root,{signal}={}){
+ const images=[...root.querySelectorAll('img')];
+ await Promise.all(images.map(async img=>{if(signal?.aborted)throw abortError();img.loading='eager';if(typeof img.decode==='function')await img.decode();else if(!img.complete||!img.naturalWidth)throw Error('Image not ready');if(signal?.aborted)throw abortError()}));
+}
+function createScreenDirector({mount,initial=null,reducedMotion=false,prepareTimeout=12000,onStatus=()=>{},onError=()=>{}}={}){
+ if(!(mount instanceof HTMLElement))throw Error('A mount element is required');
+ const media=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null,animations=new Set();
+ let current=initial,active=null,queued=null,disposed=false,reduce=Boolean(reducedMotion),running=false,serial=0;
+ mount.classList.add('bw-screen-deck');
+ if(current){current.classList.add('bw-screen-layer');if(current.parentNode!==mount)mount.append(current)}
+ const motionOff=()=>reduce||Boolean(media?.matches);
+ const status=(phase,id)=>{try{onStatus({phase,id})}catch{}};
+ function finishMotion(){for(const a of animations)try{a.finish()}catch{}}
+ function preference(){if(motionOff())finishMotion()}
+ media?.addEventListener?.('change',preference);
+ function animate(el,frames,options){
+  if(motionOff()||!el.animate||!options.duration)return Promise.resolve();
+  const a=el.animate(frames,{...options,fill:'both'});animations.add(a);
+  return a.finished.catch(()=>{}).finally(()=>{animations.delete(a);a.cancel()})
+ }
+ function build(root,enter,opts){
+  const parts=[...root.querySelectorAll('[data-bw-build]')];
+  if(!enter)parts.reverse();
+  return Promise.all(parts.map((el,i)=>{
+   const name=enter?el.dataset.bwBuild:el.dataset.bwExit||el.dataset.bwBuild;
+   const pose=Object.hasOwn(BUILD_PRESETS,name)?BUILD_PRESETS[name]:BUILD_PRESETS.fade;
+   const duration=bound(enter?el.dataset.bwDuration:el.dataset.bwExitDuration,0,1500,enter?opts.enterMs:opts.exitMs);
+   const delay=bound(enter?el.dataset.bwDelay:el.dataset.bwExitDelay,0,2000,i*opts.staggerMs);
+   return animate(el,enter?[pose,final]:[final,pose],{duration,delay,easing:enter?'cubic-bezier(.18,.78,.25,1)':'cubic-bezier(.55,0,.8,.45)'});
+  }))
+ }
+ // Preparation can be superseded. Once on-air transition begins, finish it before taking the latest queued request.
+ function take({id,prepare,transition={}}={}){
+  if(disposed)return Promise.resolve({status:'disposed'});
+  if(typeof prepare!=='function')return Promise.reject(Error('prepare must be a function'));
+  return new Promise(resolve=>{
+   const request={id:id??String(++serial),prepare,transition,resolve};
+   if(queued)queued.resolve({status:'superseded',id:queued.id});
+   queued=request;
+   if(active?.phase==='preparing')active.abort.abort();
+   drain();
+  })
+ }
+ async function drain(){
+  if(running||disposed)return;running=true;
+  while(queued&&!disposed){
+   const req=queued;queued=null;const abort=new AbortController();active={...req,abort,phase:'preparing'};let next=null,committed=false;
+   try{
+    status('preparing',req.id);
+    const prepared=await withDeadline(async()=>{const n=await req.prepare({signal:abort.signal});if(!(n instanceof HTMLElement)||n.isConnected)throw Error('prepare must return a detached HTMLElement');await prepareImages(n,{signal:abort.signal});return n},abort.signal,bound(prepareTimeout,1000,60000,12000));
+    if(abort.signal.aborted||disposed)throw abortError();
+    next=prepared;const previous=current,hadFocus=previous?.contains(document.activeElement);active.phase='taking';
+    const opts={enterMs:bound(req.transition.enterMs,0,1500,420),exitMs:bound(req.transition.exitMs,0,1000,240),staggerMs:bound(req.transition.staggerMs,0,250,85),dissolveMs:bound(req.transition.dissolveMs,0,1500,320)};
+    next.classList.add('bw-screen-layer');next.inert=true;next.setAttribute('aria-hidden','true');next.style.visibility='hidden';mount.append(next);
+    // Force layout before the first visible frame. Preparation must handle any non-image/font/video prerequisites.
+    next.getBoundingClientRect();
+    if(disposed)throw abortError();
+    status('taking',req.id);if(previous)previous.inert=true;
+    next.style.visibility='';
+    await Promise.all([previous?build(previous,false,opts):Promise.resolve(),animate(next,[{opacity:0},{opacity:1}],{duration:opts.dissolveMs,easing:'ease-in-out'}),build(next,true,opts)]);
+    if(disposed)throw abortError();
+    if(previous)previous.remove();current=next;committed=true;next.inert=false;next.removeAttribute('aria-hidden');
+    if(hadFocus||document.activeElement===document.body){const focus=next.querySelector('[data-bw-focus]');if(focus instanceof HTMLElement){if(!focus.hasAttribute('tabindex')&&!focus.matches('button,a[href],input,select,textarea'))focus.tabIndex=-1;focus.focus({preventScroll:true})}}
+    status('on-air',req.id);req.resolve({status:'committed',id:req.id})
+   }catch(e){
+    abort.abort();if(next&&!committed)next.remove();if(current&&!disposed){current.inert=false;current.removeAttribute('aria-hidden')}
+    const cancelled=disposed||e?.name==='AbortError';status(cancelled?'cancelled':'failed',req.id);if(!cancelled)try{onError(e,req.id)}catch{}
+    req.resolve({status:cancelled?'superseded':'failed',id:req.id,error:cancelled?undefined:String(e)});
+   }finally{active=null}
+  }running=false
+ }
+ return{take,setReducedMotion(v){reduce=Boolean(v);preference()},getCurrent:()=>current,dispose(){disposed=true;active?.abort.abort();if(queued){queued.resolve({status:'disposed',id:queued.id});queued=null}finishMotion();media?.removeEventListener?.('change',preference);if(current)current.inert=false}};
+}
+
+const $=id=>document.getElementById(id);const copy={lobby:['ROOM READY','Welcome to the room','Players connected','8','Room code','MTR42','Invite your players when ready.'],round:['ROUND 02','Think together','Team A','180','Team B','140','The next question is ready.'],results:['ROUND COMPLETE','Results are in','Team A','280','Team B','210','Scores are final for this demo.']};
+function make(id){const d=document.createElement('div');d.className='sample';d.dataset.scene=id;const [k,t,a,av,b,bv,n]=copy[id];function part(tag,style,content){const e=document.createElement(tag);e.dataset.bwBuild=style;e.textContent=content;return e}const head=part('h2','rise',t);head.dataset.bwFocus='';d.append(part('div','fade',k),head);d.firstChild.className='eyebrow';const cards=document.createElement('div');cards.className='cards';for(const [label,value,style] of [[a,av,'left'],[b,bv,'right']]){const tile=part('div',style,label);tile.className='tile';const v=document.createElement('strong');v.textContent=value;tile.append(v);cards.append(tile)}d.append(cards,part('p','rise',n));return d}
+const logs=[];const director=createScreenDirector({mount:$('deck'),initial:make('lobby'),onStatus:({phase,id})=>{if(phase==='preparing')$('status').textContent='Preparing '+id+' — current screen stays on-air';else if(phase==='on-air')$('status').textContent='On-air: '+id;else if(phase==='failed')$('status').textContent='Preparation failed — retained current screen';logs.unshift(phase.toUpperCase()+' · '+id);$('log').textContent=logs.slice(0,5).join(' | ')},onError:()=>{}});
+function delay(ms,signal){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{signal.removeEventListener('abort',cancel);resolve()},ms);function cancel(){clearTimeout(timer);reject(new DOMException('Cancelled','AbortError'))}signal.addEventListener('abort',cancel,{once:true});if(signal.aborted)cancel()})}
+function go(id,ms=220,fail=false){return director.take({id,prepare:async({signal})=>{await delay(ms,signal);if(fail)throw Error('Demo preparation failure');return make(id)}})}
+document.querySelectorAll('[data-target]').forEach(b=>b.onclick=()=>go(b.dataset.target));$('slow').onclick=()=>go('round',2000);$('fail').onclick=()=>go('results',500,true);$('reduced').onchange=()=>director.setReducedMotion($('reduced').checked);window.addEventListener('pagehide',()=>director.dispose());
+</script></body></html>

@@ -10,6 +10,7 @@
 | Extended forms | [pickers.html](../pickers.html) | web/materials.css, web/pickers.css, web/pickers.js | PICKERS_AND_FLIPBOARDS.md |
 | Flipboards | [flipboards.html](../flipboards.html) | web/materials.css, web/flipboards.css, web/flipboards.js | PICKERS_AND_FLIPBOARDS.md |
 | Marquees | [marquees.html](../marquees.html) | web/marquee.css, web/marquee.js | MARQUEES.md |
+| Screen production | [screen-production.html](../screen-production.html) | web/screen-production.js, web/screen-production.css | SCREEN_PRODUCTION.md |
 | Sonic studio | [sonic.html](../sonic.html) | web/sonic.js, web/sonic.css | SONIC_ENGINE.md |
 | Scene & lighting | [scenes.html](../scenes.html) | web/scene.js, web/scene.css | SCENES.md |
 | Wallet & rewards | [wallet.html](../wallet.html) | web/wallet.css, web/wallet.js | WALLET.md |
