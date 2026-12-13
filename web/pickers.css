@@ -7,3 +7,12 @@
 /* Adaptive row expands from the center, preserving a consistent preferred card width. */
 .bw-code-wrap[data-adaptive=true] .bw-code-slots{grid-template-columns:repeat(var(--slots),minmax(0,1fr));width:100%;max-width:calc(var(--slots)*68px + (var(--slots) - 1)*9px);margin-inline:auto}
 .bw-code-wrap[data-adaptive=true] .bw-code-input{left:50%;transform:translateX(-50%);width:100%;max-width:calc(var(--slots,8)*68px + (var(--slots,8) - 1)*9px)}
+
+/* Empty-card presentation is independent of placeholder glyph and filled-card material. */
+.bw-code-wrap[data-empty-style=dashed] .bw-slot[data-empty=true],
+.bw-code-wrap[data-empty-style=outline] .bw-slot[data-empty=true],
+.bw-code-wrap[data-empty-style=bare] .bw-slot[data-empty=true]{background:transparent;box-shadow:none;border:1.5px dashed var(--code-placeholder-border,#b6a58a);padding:2px}
+.bw-code-wrap[data-empty-style=outline] .bw-slot[data-empty=true]{border-style:solid}
+.bw-code-wrap[data-empty-style=bare] .bw-slot[data-empty=true]{border-color:transparent}
+.bw-code-wrap:is([data-empty-style=dashed],[data-empty-style=outline],[data-empty-style=bare]) .bw-slot[data-empty=true] span{background:transparent;box-shadow:none;color:var(--code-placeholder-ink,#c7bba7);opacity:1}
+@media(forced-colors:active){.bw-code-wrap .bw-slot[data-empty=true]{border-color:CanvasText}.bw-code-wrap .bw-slot[data-current=true]{outline-color:Highlight}}

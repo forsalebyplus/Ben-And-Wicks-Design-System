@@ -26,3 +26,7 @@ Run `python tools/test_marquee.py` with Playwright Chromium. Verify profile and 
 ## Showtime presence
 
 `presence:'showtime'` increases frame depth, bulb diameter, glass highlights and diffuse halo. The default remains restrained; the studio selects Showtime to demonstrate the theatrical exception. The marquee may be more expressive than mechanical controls and operator instrumentation. Emphasis comes from physical scale, warm light and contrast, not fast flashing. Existing slow animation limits, explicit off/pause and reduced-motion support remain.
+
+## Rounded profile direction
+
+The visual reference approved 2026-12-13 establishes rounded contours, soft corners and expressive stage lighting. Generic marquee profiles must favor curves, not angular chamfers. Legacy shape identifiers `beveled` and `square` are retained for source compatibility but now render softly rounded and rounded rectangular silhouettes. The arch now uses a rounded crown and corners. Existing product-specific marquee art and logo geometry are not governed by these profile definitions.

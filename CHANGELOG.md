@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9 candidate
+- Independent transparent dashed, outline, bare and solid empty code-card treatments.
+- Rounded marquee profile refinement and documented game-owned identity boundary.
+- MTR home-screen integration mock visually approved; no game source or art changed.
+
 ## 1.8 candidate
 - Adaptive 4–8 room-code entry with one extra slot until maximum, paste, contraction and explicit submission contract.
 - Showtime marquee option with larger lamps and richer depth, preserving slow motion and reduced-motion support.

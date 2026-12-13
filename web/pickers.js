@@ -36,11 +36,11 @@ export function createPhotoSelector({items=[],selectedId=null,onChange=()=>{}}={
  function setItems(items){photos=[...items];thumbs.replaceChildren();photos.forEach((p,i)=>{const b=btn('',()=>choose(i),'Select '+(p.label||'photo '+(i+1))),img=make('img');img.src=p.src;img.alt='';b.append(img);thumbs.append(b)});choose(index,false)}setItems(photos);return{element,getValue:()=>photos[index]?.id??null,setItems};
 }
 let sequence=0;
-export function createGameCode({length=6,minLength=4,maxLength=8,adaptive=false,alphabet='alphanumeric',placeholder='dash',value='',onChange=()=>{}}={}){
+export function createGameCode({length=6,minLength=4,maxLength=8,adaptive=false,alphabet='alphanumeric',placeholder='dash',emptyStyle='solid',value='',onChange=()=>{}}={}){
  const bound=(v,f)=>Math.min(10,Math.max(3,Math.trunc(Number(v))||f));
  const min=adaptive?bound(minLength,4):bound(length,6),max=adaptive?Math.max(min,bound(maxLength,8)):min;
  const element=make('div'),label=make('label','','Game code'),wrap=make('div','bw-code-wrap'),slots=make('div','bw-code-slots'),input=make('input','bw-code-input'),status=make('div','bw-note');
- input.id='bw-code-'+(++sequence);label.htmlFor=input.id;status.id=input.id+'-help';input.setAttribute('aria-describedby',status.id);input.type='text';input.inputMode=alphabet==='numeric'?'numeric':'text';input.autocomplete='off';input.autocapitalize='characters';input.spellcheck=false;slots.setAttribute('aria-hidden','true');wrap.append(slots,input);element.append(label,wrap,status);wrap.dataset.adaptive=String(adaptive);
+ input.id='bw-code-'+(++sequence);label.htmlFor=input.id;status.id=input.id+'-help';input.setAttribute('aria-describedby',status.id);input.type='text';input.inputMode=alphabet==='numeric'?'numeric':'text';input.autocomplete='off';input.autocapitalize='characters';input.spellcheck=false;slots.setAttribute('aria-hidden','true');wrap.append(slots,input);element.append(label,wrap,status);wrap.dataset.adaptive=String(adaptive);wrap.dataset.emptyStyle=['solid','dashed','outline','bare'].includes(emptyStyle)?emptyStyle:'solid';
  const clean=v=>String(v).toUpperCase().replace(alphabet==='numeric'?/[^0-9]/g:alphabet==='letters'?/[^A-Z]/g:/[^A-Z0-9]/g,'').slice(0,max);
  const eligible=v=>v.length>=min&&v.length<=max;
  function render(){const v=input.value,pos=input.selectionStart??v.length,n=adaptive?Math.max(min,Math.min(max,v.length+1)):min;slots.style.setProperty('--slots',n);wrap.style.setProperty('--slots',n);

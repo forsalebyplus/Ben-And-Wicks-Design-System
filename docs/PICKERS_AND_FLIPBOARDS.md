@@ -30,3 +30,7 @@ Load web/materials.css and web/flipboards.css. Split-flap has independently mask
 `createGameCode({adaptive:true,minLength:4,maxLength:8,placeholder:'none',onChange:(value,eligible)=>{ /* enable explicit Join when eligible */ }})`
 
 Starts at four cards; when the current row fills, reveals one additional empty card up to eight. Deletion contracts the row; paste expands it directly. Fixed-length mode is preserved. A 4–8-character value is only length-eligible, never verified as an existing room. Do not auto-submit on the fourth character; provide explicit Join or Enter handling and server-side validation. Placeholder cards are not input values. Touch, keyboard and screen-reader testing remain required.
+
+## Empty-slot treatments
+
+Use `emptyStyle:'dashed'` for transparent dashed outlines inspired by TuneTheRoom, `'outline'` for transparent solid outlines, `'bare'` for no visible empty frame, or `'solid'` (existing default) for full mechanical cards. Independent `placeholder:'none'|'dash'|'zero'|'letter'` controls the glyph. Filled cards always use the selected face and bezel. CSS variables `--code-placeholder-border` and `--code-placeholder-ink` allow game-specific contrast tuning. Empty slots remain visual only and never enter the actual input value. Both fixed and adaptive modes are supported. Verify contrast against the actual stage or background; the bare style retains a visible field label and focus indicator.
