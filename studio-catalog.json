@@ -1,0 +1,416 @@
+[
+  {
+    "id": "button",
+    "title": "Mechanical controls",
+    "group": "Controls",
+    "preview": "index.html",
+    "components": [
+      "Momentary button",
+      "Latch",
+      "Switch",
+      "Loading",
+      "Disabled",
+      "Illumination"
+    ],
+    "status": "approved button visual baseline; native candidate",
+    "files": [
+      "web/button.js",
+      "web/button.css",
+      "docs/INTEGRATION.md",
+      "tokens.json",
+      "native/MechanicalButton.tsx",
+      "native/materials.ts",
+      "tools/test_web.py"
+    ],
+    "native": "React Native candidate; not validated",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "mechanical",
+    "title": "Buzzers & answer panels",
+    "group": "Controls",
+    "preview": "mechanical.html",
+    "components": [
+      "Buzzer",
+      "Answer panel",
+      "Conceal/reveal",
+      "Ready/pending/won/locked"
+    ],
+    "status": "web candidate",
+    "files": [
+      "web/mechanical.js",
+      "web/mechanical.css",
+      "docs/MECHANICAL_STUDIO.md",
+      "tools/test_mechanical.py"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "instruments",
+    "title": "LED instruments",
+    "group": "Displays",
+    "preview": "instruments.html",
+    "components": [
+      "Seven-segment LED",
+      "Score",
+      "Clock",
+      "Power",
+      "Brightness"
+    ],
+    "status": "web candidate",
+    "files": [
+      "web/led.js",
+      "web/led.css",
+      "docs/INSTRUMENTS.md",
+      "instrument-tokens.json",
+      "tools/test_instruments.py"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "typography",
+    "title": "Typography",
+    "group": "Foundations",
+    "preview": "typography.html",
+    "components": [
+      "Classic",
+      "Theatrical",
+      "Broadcast",
+      "Modern",
+      "Typography roles"
+    ],
+    "status": "visual candidates; external fonts optional",
+    "files": [
+      "web/typography.css",
+      "docs/TYPOGRAPHY.md",
+      "typography-tokens.json",
+      "typography-fonts.json"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "forms",
+    "title": "Basic forms",
+    "group": "Forms",
+    "preview": "forms.html",
+    "components": [
+      "Text field",
+      "Checkbox",
+      "Radio",
+      "Switch",
+      "Range",
+      "File input",
+      "Validation"
+    ],
+    "status": "native HTML samples",
+    "files": [
+      "web/forms.css",
+      "docs/ACCESSIBILITY.md"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "pickers",
+    "title": "Extended forms",
+    "group": "Forms",
+    "preview": "pickers.html",
+    "components": [
+      "Calendar",
+      "Time picker",
+      "File drop",
+      "Photo selector",
+      "Room code"
+    ],
+    "status": "web candidate",
+    "files": [
+      "web/pickers.js",
+      "web/pickers.css",
+      "docs/PICKERS_AND_FLIPBOARDS.md",
+      "web/materials.css"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "flipboards",
+    "title": "Flipboards",
+    "group": "Displays",
+    "preview": "flipboards.html",
+    "components": [
+      "Split flap",
+      "Flip card",
+      "Clock",
+      "Scoreboard"
+    ],
+    "status": "web candidate",
+    "files": [
+      "web/flipboards.js",
+      "web/flipboards.css",
+      "docs/PICKERS_AND_FLIPBOARDS.md",
+      "web/materials.css"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "marquees",
+    "title": "Marquees",
+    "group": "Displays",
+    "preview": "marquees.html",
+    "components": [
+      "Marquee",
+      "Bulbs",
+      "Steady",
+      "Breathe",
+      "Chase",
+      "Rounded frame"
+    ],
+    "status": "web candidate",
+    "files": [
+      "web/marquee.js",
+      "web/marquee.css",
+      "docs/MARQUEES.md",
+      "marquee-tokens.json",
+      "tools/test_marquee.py"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "advanced",
+    "title": "Advanced forms",
+    "group": "Forms",
+    "preview": "advanced-forms.html",
+    "components": [
+      "Autocomplete",
+      "Multiselect",
+      "Date range",
+      "Color selector",
+      "Reorder list",
+      "Async validation",
+      "Transfer status"
+    ],
+    "status": "pure contract checks passed; browser pending",
+    "files": [
+      "web/advanced-forms.js",
+      "web/advanced-forms.css",
+      "docs/ADVANCED_FORMS.md",
+      "tools/test_advanced_forms.py",
+      "tools/test_advanced_forms.mjs"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "data",
+    "title": "Data presentation",
+    "group": "Displays",
+    "preview": "data.html",
+    "components": [
+      "Score display",
+      "Player card",
+      "Leaderboard",
+      "Statistic",
+      "Sortable table",
+      "Bar chart"
+    ],
+    "status": "web candidate",
+    "files": [
+      "web/data.js",
+      "web/data.css",
+      "docs/DATA_PRESENTATION.md",
+      "tools/test_data.py"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "cues",
+    "title": "Production cue director",
+    "group": "Experience",
+    "preview": "cue-director.html",
+    "components": [
+      "Cue sheet",
+      "Utility",
+      "Polished",
+      "Broadcast",
+      "Showtime",
+      "Scrub",
+      "Readiness",
+      "Pause/resume"
+    ],
+    "status": "fake-clock checks passed; browser pending",
+    "files": [
+      "web/cue-director.js",
+      "web/cue-director.css",
+      "docs/CUE_DIRECTOR.md",
+      "production-profiles.json",
+      "tools/test_cue_director.mjs"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "screens",
+    "title": "Screen production",
+    "group": "Experience",
+    "preview": "screen-production.html",
+    "components": [
+      "Prepare off-air",
+      "Build in",
+      "Build out",
+      "Dissolve",
+      "Failure retention"
+    ],
+    "status": "web candidate",
+    "files": [
+      "web/screen-production.js",
+      "web/screen-production.css",
+      "docs/SCREEN_PRODUCTION.md",
+      "tools/test_screen_production.py"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "sonic",
+    "title": "Sonic studio",
+    "group": "Experience",
+    "preview": "sonic.html",
+    "components": [
+      "Audio buses",
+      "Local audition",
+      "Ducking",
+      "Loop",
+      "RMS",
+      "Cue dispatcher"
+    ],
+    "status": "local audio adapter candidate",
+    "files": [
+      "web/sonic.js",
+      "web/sonic.css",
+      "docs/SONIC_ENGINE.md",
+      "sensory-cues.json",
+      "docs/SONIC_IDENTITY.md",
+      "tools/test_sonic.py"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "scenes",
+    "title": "Scene & lighting",
+    "group": "Experience",
+    "preview": "scenes.html",
+    "components": [
+      "Light wash",
+      "Moving beams",
+      "Bulbs",
+      "Blackout",
+      "Scene presets"
+    ],
+    "status": "generic scenery; no curtain engine",
+    "files": [
+      "web/scene.js",
+      "web/scene.css",
+      "docs/SCENES.md",
+      "scene-tokens.json",
+      "tools/test_scene.py"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "wallet",
+    "title": "Wallet & rewards",
+    "group": "Commerce",
+    "preview": "wallet.html",
+    "components": [
+      "Token",
+      "Token stack",
+      "Balance",
+      "Reward",
+      "Achievement",
+      "History"
+    ],
+    "status": "simulated ledger only",
+    "files": [
+      "web/wallet.js",
+      "web/wallet.css",
+      "docs/WALLET.md",
+      "tools/test_wallet.py"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "navigation",
+    "title": "Navigation & feedback",
+    "group": "Controls",
+    "preview": "navigation.html",
+    "components": [
+      "Tabs",
+      "Confirmation dialog",
+      "Toast",
+      "Popover",
+      "Progress"
+    ],
+    "status": "web candidate",
+    "files": [
+      "web/navigation.js",
+      "web/navigation.css",
+      "docs/NAVIGATION.md",
+      "tools/test_navigation.py"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "production",
+    "title": "Production console",
+    "group": "Experience",
+    "preview": "production.html",
+    "components": [
+      "Rotary",
+      "Fader",
+      "Solid cap",
+      "Transparent cap",
+      "Peak meter",
+      "VU",
+      "Mixer",
+      "Mute/solo"
+    ],
+    "status": "synthetic signal only",
+    "files": [
+      "web/production.js",
+      "web/production.css",
+      "docs/PRODUCTION.md",
+      "tools/test_production.py"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "monitor",
+    "title": "Audio monitor",
+    "group": "Displays",
+    "preview": "audio-monitor.html",
+    "components": [
+      "Stereo peaks",
+      "Waveform",
+      "Spectrum"
+    ],
+    "status": "synthetic signal only",
+    "files": [
+      "web/audio-monitor.js",
+      "web/audio-monitor.css",
+      "docs/AUDIO_MONITOR.md"
+    ],
+    "native": "Native implementation pending",
+    "browser": "Full browser/device validation not established"
+  }
+]

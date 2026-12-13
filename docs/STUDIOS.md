@@ -1,5 +1,7 @@
 # Studio inventory
 
+Start with [the centralized Design Studio](../studio.html). See [Studio guide](STUDIO.md). All 18 original galleries remain available independently.
+
 | Studio | Standalone | Reusable source | Documentation |
 |---|---|---|---|
 | Mechanical controls | [index.html](../index.html) | web/button.css, web/button.js | INTEGRATION.md |

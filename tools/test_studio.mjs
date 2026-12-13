@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFile,access} from 'node:fs/promises';
+const base=new URL('../',import.meta.url);
+const c=JSON.parse(await readFile(new URL('studio-catalog.json',base),'utf8'));
+const src=await readFile(new URL('web/studio.js',base),'utf8');
+const {filterCatalog,findStudio,availableFiles}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+assert.equal(c.length,18);assert.equal(new Set(c.map(x=>x.id)).size,c.length);
+assert.equal(filterCatalog(c,{query:'fader'})[0].id,'production');
+assert.equal(filterCatalog(c,{query:'date range',group:'Forms'})[0].id,'advanced');
+assert.equal(filterCatalog(c,{query:'no-such-item'}).length,0);
+assert.equal(findStudio(c,'missing').id,'button');
+for(const item of c)for(const file of availableFiles(item))await access(new URL(file,base));
+console.log('PASS: catalog, paths, search and selection');

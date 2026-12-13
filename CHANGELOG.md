@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.19 candidate
+- Central Design Studio indexing all 18 existing standalone galleries.
+- Live embedded demos, search, collection filter, viewport preview, source inspector, copy, deep links and readiness inventory.
+- Catalog references verified; pure filter checks passed; browser/native validation and per-component example audit pending.
+
 ## 1.18 candidate
 - Seven advanced form components with standalone interactive studio and integration examples.
 - Pure date/color/search/order checks and browser test script. Native and device validation pending.
