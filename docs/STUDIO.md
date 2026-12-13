@@ -19,3 +19,5 @@ studio-catalog.json indexes existing checked-in assets; web/studio.js provides t
 The approved button visual baseline is unchanged. Native button code is an implementation candidate; other native components, full browser/AT/device validation, remaining core token migrations, and actual cross-modal coordination remain outstanding. No private MTR assets, app code, or audio packs are included. Public visibility does not establish a license.
 
 Test: node tools/test_studio.mjs (catalog/filter contracts); python tools/test_studio.py (browser navigation, embedded demo, source fetch and audit). Browser script must run against a local HTTP server; it starts its own loopback server.
+
+The individual component workbench copies complete executable HTML for isolated examples (place in checkout root), including the actual module imports and sample callbacks. Collection-only entries link their full demo and initialization documentation.

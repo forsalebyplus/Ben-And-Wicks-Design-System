@@ -19,3 +19,5 @@ Pure checks executed in the connector's JS runtime: exact source parsing for new
 - Finish native parity: see docs/NATIVE.md. Complete older per-component example audit and core migration with screenshots. Complete production sequencer advanced editing and actual sound audition where required.
 - Verify device performance, accessibility/contrast, rapid updates, asset memory bounds, timing and interruptions. Ensure user preferences are respected. Validate all art/font/audio rights, packaging and license selection.
 - Obtain owner visual/behavioral sign-off. Pin immutable commit/tag only after gate review. No production integration or release declaration until approval.
+
+RC verification: approved button CSS blob 240e9c594e090ee162bafe2d5260d0a95d274695 and JS blob d8460a513d5c7ed7855796b11bd78b7788fc5dad are unchanged. The reference catalog contains 63 entries, 43 isolated candidate examples, 20 collection-level references. This is not a count of validated components. All indexed file paths were checked against the repository tree.
