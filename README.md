@@ -1,1 +1,127 @@
-# Ben-And-Wicks-Design-System
+# Ben&Wicks Design System
+
+**Mechanical controls • v1.0.0**
+
+A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind The Room is the first consumer. The signature gold control is modeled after a physical illuminated casino button: a fixed metallic bezel, recessed housing, independently moving cap, and slow, feathered light.
+
+![Mechanical button material examples](reference/material-gallery.svg)
+
+## Try the demo
+
+**[Interactive Mechanical Controls Lab](index.html)** — a self-contained HTML file. Download the raw file and open it in a browser; no build or dependencies required.
+
+[Download the standalone demo](https://raw.githubusercontent.com/forsalebyplus/Ben-And-Wicks-Design-System/main/index.html)
+
+The hosted demo will be available at [the GitHub Pages playground](https://forsalebyplus.github.io/Ben-And-Wicks-Design-System/) after Pages is enabled (Settings → Pages → Deploy from a branch → main / root). GitHub renders README Markdown rather than executing its JavaScript; the standalone lab is the interactive experience.
+
+Try these configurations:
+
+| Face | Bezel | Interaction | Example |
+|---|---|---|---|
+| Gold | Gold | Momentary | Join the Room |
+| Emerald | Gold | Latch | Room Open |
+| Ruby | Rose gold | Momentary | Stop |
+| Sapphire | Chrome | Switch | Room Invite |
+| Violet | Black nickel | Latch | Special Mode |
+| Gold | Bronze | Momentary | Start Game |
+
+Select any of five face colors and five bezel finishes independently, choose an interaction mode, toggle illumination, inspect disabled/loading/focus states, and copy the resulting props.
+
+## Quick start — web
+
+```html
+<link rel="stylesheet" href="./web/button.css">
+<div id="mount"></div>
+<script type="module">
+  import { createButton } from './web/button.js';
+  const control = createButton({
+    label: 'Open Room',
+    face: 'emerald',
+    bezel: 'gold',
+    mode: 'latch',
+    selected: false,
+    onChange: selected => control.update({
+      selected, label: selected ? 'Room Open' : 'Open Room'
+    })
+  });
+  document.querySelector('#mount').append(control.element);
+</script>
+```
+
+Serve module-based examples over HTTP, e.g. `python -m http.server 8000`. The standalone lab can be opened directly from disk.
+
+## Quick start — React Native / Expo
+
+Generate the transparent native artwork first (see below), then copy the entire `native/` directory into the shared UI library.
+
+```tsx
+import { MechanicalButton } from './native/MechanicalButton';
+
+<MechanicalButton label="Join the Room" onPress={joinRoom} loading={joining} />
+
+<MechanicalButton
+  mode="latch"
+  label={roomOpen ? "Room Open" : "Open Room"}
+  face={roomOpen ? "emerald" : "gold"}
+  bezel="gold"
+  selected={roomOpen}
+  onChange={setRoomOpen}
+/>
+
+<MechanicalButton
+  mode="switch"
+  label="Room Invite"
+  face="sapphire"
+  bezel="chrome"
+  selected={invitesEnabled}
+  onChange={setInvitesEnabled}
+/>
+```
+
+Selection is controlled by application state. For asynchronous server changes, block repeated requests with `loading`, commit selection after success, and report failures separately.
+
+## Design contract
+
+| Property | Values |
+|---|---|
+| face | gold, emerald, ruby, sapphire, violet |
+| bezel | gold, rose, chrome, bronze, nickel |
+| mode | momentary, latch, switch |
+| selected | Boolean for latch/switch |
+| glow | Boolean; default true |
+| disabled / loading | Prevent activation |
+| motion | 8.2s breathing glow; 70ms press; 145ms release |
+
+The bezel never depresses. Only the cap and its live label move. A latched cap stays recessed and illuminated until toggled off; a slider uses a moving knob. No hard moving shine streaks. Respect reduced-motion preferences, keyboard/TV focus, and accessible selection semantics. The canonical reference geometry is 430 × 70 logical pixels.
+
+## Repository map
+
+- [index.html](index.html) — interactive lab and example gallery.
+- [web/button.css](web/button.css) — canonical V4-derived appearance.
+- [web/button.js](web/button.js) — framework-neutral component.
+- [tokens.json](tokens.json) — material and motion tokens.
+- [native/MechanicalButton.tsx](native/MechanicalButton.tsx) — native integration candidate.
+- [native/materials.ts](native/materials.ts) — native asset mapping.
+- [tools/render_assets.py](tools/render_assets.py) — render 25 transparent PNG layers from the canonical CSS.
+- [tools/test_web.py](tools/test_web.py) — browser acceptance tests.
+- [docs/INTEGRATION.md](docs/INTEGRATION.md) — developer specification.
+- [CHANGELOG.md](CHANGELOG.md) — changes.
+
+## Native asset generation
+
+The PNG binaries are generated locally, rather than checked into this initial source commit.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tools/render_assets.py
+python tools/test_web.py
+```
+
+Optional: set `CHROMIUM_PATH` to an existing Chromium executable. The generator emits aligned 3× layers with transparent bleed. Verify native compilation and device parity on iOS, Android and tvOS before release; the browser is the visual master.
+
+## Contributing and ownership
+
+Use a pinned commit or approved version in each game. Review material or motion changes with screenshots and interaction tests. Keep production credentials, player data and business-sensitive information out of this public repository. Public visibility does not itself establish an open-source license; licensing terms are not yet selected.
+
+No changes are made to the gameplay engine or existing game repositories.
