@@ -1,0 +1,15 @@
+# Ben&Wicks Experience Engine
+
+**Digital entertainment. Physical craftsmanship.**
+
+> Software that feels like hardware.
+> Hardware that feels like entertainment.
+
+Three pillars:
+- Mechanical UI — physically plausible tactile controls and instruments.
+- Theatrical UI — cinematic stage, lighting and production presentation.
+- Sensory UI — coordinated motion, light, sound and haptics.
+
+The approved gold button is the quality benchmark. Fixed housings stay fixed; moving parts have distinct materials and realistic motion. Illumination is soft and meaningful, never a substitute for accessible state. Use procedural original geometry and owned or cleared artwork; avoid introducing runtime libraries merely for styling. Respect the original approved art and game-specific identity. A candidate is not approved production art until reviewed visually and tested on target devices.
+
+Each component ships with original source, reusable tokens, configurable props, working examples, documentation, provenance and test coverage. The private game engine, scoring, arbitration, monetary state and server events remain outside this public library. Integrate via pinned versions with regression testing.

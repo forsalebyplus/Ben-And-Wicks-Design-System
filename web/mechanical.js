@@ -1,6 +1,7 @@
 /** No runtime dependencies. Visual controls only; game state belongs to the caller. */
 const FACES=new Set(['ruby','sapphire','emerald','violet','gold']);
 const BEZELS=new Set(['gold','rose','chrome','bronze','nickel']);
+const PANEL_FACES=new Set(["burgundy","gold","ruby","emerald","sapphire","violet","graphite"]);
 const STATES=new Set(['idle','ready','pending','won','locked']);
 function make(tag,cls){const e=document.createElement(tag);e.className=cls;return e}
 function decoration(cls){const e=make('span',cls);e.setAttribute('aria-hidden','true');return e}
@@ -34,13 +35,16 @@ function createAnswerPanel(initial={}){
  const el=make('div','bw-answer');el.setAttribute('role','group');
  const well=decoration('bw-answer-well'),rotor=decoration('bw-answer-rotor'),front=make('span','bw-answer-side bw-answer-front'),back=make('span','bw-answer-side bw-answer-back'),answer=make('span','bw-answer-text'),points=make('span','bw-answer-points');
  back.append(answer,points);rotor.append(front,back);el.append(well,rotor);
- let o={rank:1,revealed:false,motion:true};
+ let o={rank:1,revealed:false,motion:true,bezel:'gold',concealedFace:'burgundy',revealedFace:'gold'};
  function update(patch={}){
   o={...o,...patch};const show=o.revealed===true;
   // Never keep unrevealed answer data in this component's state or DOM.
   if(!show){delete o.answer;delete o.points}
   front.textContent=String(o.rank);answer.textContent=show?String(o.answer??''):'';points.textContent=show?String(o.points??''):'';
   el.dataset.revealed=String(show);el.dataset.motion=String(o.motion!==false);
+  el.dataset.bezel=BEZELS.has(o.bezel)?o.bezel:'gold';
+  el.dataset.concealedFace=PANEL_FACES.has(o.concealedFace)?o.concealedFace:'burgundy';
+  el.dataset.revealedFace=PANEL_FACES.has(o.revealedFace)?o.revealedFace:'gold';
   el.setAttribute('aria-label',show?'Answer '+o.rank+': '+answer.textContent+', '+points.textContent+' points':'Answer '+o.rank+', concealed');
  }
  update(initial);return {element:el,update};

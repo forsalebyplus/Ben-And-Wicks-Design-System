@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ben&amp;Wicks Instrument Studio</title><style>/* Ben&Wicks smoked-glass instrument. Original vector segments; no font or image dependencies. */
+.bw-instrument{box-sizing:border-box;position:relative;isolation:isolate;width:100%;max-width:600px;padding:5px;border-radius:20px;background:linear-gradient(180deg,#fff4bc 0%,#ca8c25 12%,#714005 24%,#e9bb53 84%,#ffdf8c 92%,#885007 100%);box-shadow:0 8px 15px #000a,inset 0 1px 2px #fff8,inset 0 -2px 3px #0008;--led:#ffb128;--core:#fff0b1;--spill:#ff8b13;--intensity:1;font-family:system-ui,sans-serif}
+.bw-instrument[data-bezel=rose]{background:linear-gradient(180deg,#ffe1d1 0%,#c98572 12%,#723b30 24%,#e8a793 84%,#ffceba 92%,#864a3a 100%)}
+.bw-instrument[data-bezel=chrome]{background:linear-gradient(180deg,#ffffff 0%,#9aabb9 12%,#3a424a 24%,#c5d0d9 84%,#f0f6fc 92%,#616e79 100%)}
+.bw-instrument[data-bezel=bronze]{background:linear-gradient(180deg,#ebc28c 0%,#966339 12%,#46301b 24%,#bd8a52 84%,#e0ae76 92%,#654225 100%)}
+.bw-instrument[data-bezel=nickel]{background:linear-gradient(180deg,#aeb7c4 0%,#535c69 12%,#181b22 24%,#717a88 84%,#aeb8c4 92%,#323843 100%)}
+.bw-instrument[data-color=ruby]{--led:#ff4353;--core:#ffd1c9;--spill:#ff193b}
+.bw-instrument[data-color=emerald]{--led:#39e87f;--core:#c7ffce;--spill:#09c75a}
+.bw-instrument[data-color=sapphire]{--led:#43adff;--core:#d7f1ff;--spill:#1786ff}
+.bw-instrument[data-color=ice]{--led:#d1eeff;--core:#ffffff;--spill:#8ab6ee}
+.bw-instrument[data-color=violet]{--led:#bd80ff;--core:#f2d9ff;--spill:#943fff}
+.bw-instrument .bw-glass{box-sizing:border-box;position:relative;overflow:hidden;background:linear-gradient(160deg,#29272b 0%,#100d12 23%,#070609 66%,#161217 100%);border:2px solid #130e12;border-radius:15px;padding:12px 16px 15px;box-shadow:inset 0 6px 12px #000e,inset 0 -1px 2px #fff2}
+.bw-instrument .bw-glass::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(169deg,#fff1 0%,#fff0 34%,#fff0 73%,#fff06 74%,transparent 91%);border-radius:inherit}
+.bw-instrument .bw-instrument-label{color:#c5b9a6;font-size:clamp(9px,2.5vw,12px);letter-spacing:.19em;text-transform:uppercase;text-align:center;font-weight:650;margin:0 0 9px}
+.bw-instrument svg{display:block;overflow:visible;width:100%;height:auto;max-height:150px}
+.bw-instrument .bw-seg{fill:#242024;stroke:#3a3030;stroke-width:.35;opacity:.65}
+.bw-instrument .bw-seg.on{fill:var(--led);stroke:var(--core);stroke-width:.65;opacity:var(--intensity);filter:drop-shadow(0 0 2px var(--spill)) drop-shadow(0 0 5px color-mix(in srgb,var(--spill) 68%,transparent))}
+.bw-instrument[data-power=false] .bw-seg.on{fill:#242024;stroke:#3a3030;opacity:.65;filter:none}
+.bw-instrument .bw-overflow{color:#d9b28b;font-size:10px;text-align:center;margin-top:4px}
+.bw-instrument .bw-overflow[hidden]{display:none}
+
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3b151b,#15090c 60%);font:15px/1.5 system-ui,sans-serif;color:#f6e7cb;min-height:100vh}header,main,footer{max-width:1120px;margin:auto;padding:24px}header{padding-top:40px}h1,h2{font-family:Georgia,serif;color:#ffe5ad;margin:4px 0}h1{font-size:clamp(32px,6vw,52px)}p{color:#cbb79e}a{color:#eec98d}.kicker{font-size:11px;font-weight:700;letter-spacing:2px;color:#c8a26b}main{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;padding-top:0}.card{min-width:0;padding:20px;border:1px solid #93643966;background:#230e13;border-radius:16px}.well{background:radial-gradient(ellipse,#382026,#10070a);border:1px solid #82583a55;border-radius:12px;display:grid;place-items:center;padding:25px 12px;margin:15px 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fields label{display:grid;gap:6px;color:#d7bc92;font-size:12px}.fields input,.fields select{font:inherit;color:#ffe4b2;background:#170b0f;border:1px solid #89623d;border-radius:8px;padding:9px;width:100%;min-width:0}.wide{grid-column:1/-1}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}button{background:#47291f;color:#ffe6b0;border:1px solid #b1874e;padding:9px 14px;border-radius:8px;font-weight:600;cursor:pointer}button:focus-visible{outline:2px solid #ffe3a1;outline-offset:3px}.gallery{display:grid;gap:18px}.gallery .bw-instrument{max-width:100%}pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#11070b;padding:12px;border-radius:8px;color:#e8c998}footer{font-size:12px;color:#c6af91}@media(max-width:760px){main{grid-template-columns:1fr;padding:0 14px 20px}header{padding:25px 18px}.card{padding:15px}}</style></head><body><header><div class="kicker">BEN&amp;WICKS / EXPERIENCE ENGINE</div><h1>Instrument Studio</h1><p>Digital entertainment. Physical craftsmanship. — A recessed seven-segment instrument behind smoked glass.</p><nav><a href="index.html">Signature controls</a> · <a href="mechanical.html">Buzzer &amp; panels</a></nav></header><main><section class="card"><div class="kicker">01 / CONFIGURATOR</div><h2>Mechanical LED display</h2><div class="well" id="mount"></div><div class="fields"><label>Display value<input id="value" value="0128" maxlength="24"></label><label>Label<input id="label" value="TEAM SCORE" maxlength="25"></label><label>Digit cells<input id="cells" type="number" min="1" max="12" value="4"></label><label>LED color<select id="color"><option value="amber" selected>Amber</option><option value="ruby">Ruby</option><option value="emerald">Emerald</option><option value="sapphire">Sapphire</option><option value="ice">Ice</option><option value="violet">Violet</option></select></label><label>Metal housing<select id="bezel"><option value="gold" selected>Gold</option><option value="rose">Rose</option><option value="chrome">Chrome</option><option value="bronze">Bronze</option><option value="nickel">Nickel</option></select></label><label>Brightness<input id="brightness" type="range" min=".25" max="1" step=".05" value="1"></label></div><div class="actions"><button id="plus">+ 10</button><button id="timer">30-second timer</button><button id="power">Power off</button><button id="reset">Reset</button></div><pre id="code"></pre></section><section class="card"><div class="kicker">02 / APPLICATIONS</div><h2>Instrument family</h2><p>One geometry, different optical materials and color treatments.</p><div id="gallery" class="gallery"></div></section></main><footer>Original SVG geometry, CSS materials and JavaScript. No external runtime dependencies. Candidate visual design; native device validation pending.</footer><script>/** Original seven-segment vector instrument; data is controlled by caller. */
+const SEGMENTS={"a":"10,4 46,4 51,9 46,14 10,14 5,9","b":"47,16 52,11 57,16 57,43 52,48 47,43","c":"47,53 52,48 57,53 57,80 52,85 47,80","d":"10,82 46,82 51,87 46,92 10,92 5,87","e":"4,53 9,48 14,53 14,80 9,85 4,80","f":"4,16 9,11 14,16 14,43 9,48 4,43","g":"10,43 46,43 51,48 46,53 10,53 5,48"};
+const DIGITS={"0":"abcdef","1":"bc","2":"abdeg","3":"abcdg","4":"bcfg","5":"acdfg","6":"acdefg","7":"abc","8":"abcdefg","9":"abcdfg","-":"g"," ":""};
+const COLORS=new Set(["amber","ruby","emerald","sapphire","ice","violet"]);
+const METALS=new Set(["gold","rose","chrome","bronze","nickel"]);
+const NS='http://www.w3.org/2000/svg';
+function node(tag,cls){const e=document.createElement(tag);e.className=cls;return e}
+function vector(tag,attrs={}){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e}
+function createLedDisplay(initial={}){
+ const el=node('div','bw-instrument'),glass=node('div','bw-glass'),label=node('div','bw-instrument-label'),overflow=node('div','bw-overflow');
+ const svg=vector('svg',{'aria-hidden':'true',preserveAspectRatio:'xMidYMid meet'});label.setAttribute('aria-hidden','true');overflow.textContent='VALUE OUT OF RANGE';overflow.hidden=true;overflow.setAttribute('aria-hidden','true');
+ glass.append(label,svg,overflow);el.append(glass);el.setAttribute('role','img');
+ let o={value:'0',label:'SCORE',cells:4,color:'amber',bezel:'gold',brightness:1,power:true},layoutKey='',groups=[];
+ function update(patch={}){
+  o={...o,...patch};const n=Math.min(12,Math.max(1,Math.trunc(Number(o.cells)||4))),raw=String(o.value??'');
+  const valid=/^[0-9 :.-]+$/.test(raw),digitCount=raw.replace(/[:.]/g,'').length, bad=!valid||digitCount>n||raw.length>n*2;
+  const formatted=bad?'-'.repeat(n):' '.repeat(n-digitCount)+raw;
+  // Decimal and colon occupy fixed narrow separator positions; choose a stable value format for timers.
+  const key=[...formatted].map(c=>c===':'?':':c==='.'?'.':'D').join('');
+  if(key!==layoutKey){
+   layoutKey=key;svg.replaceChildren();groups=[];let x=4;
+   for(const ch of formatted){
+    const g=vector('g',{transform:'translate('+x+' 4)'}),parts={};
+    if(ch===':'||ch==='.'){
+     const ys=ch===':'?[32,63]:[86];for(let i=0;i<ys.length;i++){const dot=vector('circle',{cx:7,cy:ys[i],r:4,class:'bw-seg'});g.append(dot);parts[i]=dot}x+=19;
+    }else{
+     for(const [k,points] of Object.entries(SEGMENTS)){const p=vector('polygon',{points,class:'bw-seg'});g.append(p);parts[k]=p}x+=64;
+    }
+    svg.append(g);groups.push(parts);
+   }
+   svg.setAttribute('viewBox','0 0 '+(x+1)+' 104');
+  }
+  [...formatted].forEach((ch,i)=>{const active=ch===':'||ch==='.'?Object.keys(groups[i]):[...(DIGITS[ch]||'')];for(const [k,p] of Object.entries(groups[i]))p.setAttribute('class','bw-seg'+(active.includes(k)?' on':''))});
+  el.dataset.color=COLORS.has(o.color)?o.color:'amber';el.dataset.bezel=METALS.has(o.bezel)?o.bezel:'gold';el.dataset.power=String(o.power!==false);
+  const intensity=Number(o.brightness);el.style.setProperty('--intensity',String(Number.isFinite(intensity)?Math.min(1,Math.max(.25,intensity)):1));
+  label.textContent=String(o.label??'');overflow.hidden=!bad||o.power===false;
+  el.setAttribute('aria-label',label.textContent+': '+(o.power===false?'display off':bad?'value out of range':raw.trim()));
+ }
+ update(initial);return{element:el,update};
+}
+
+const $=id=>document.getElementById(id);const inst=createLedDisplay();$('mount').append(inst.element);let power=true,timerId=null;
+function render(){const o={value:$('value').value,label:$('label').value,cells:Number($('cells').value),color:$('color').value,bezel:$('bezel').value,brightness:Number($('brightness').value),power};inst.update(o);$('code').textContent='display.update('+JSON.stringify(o,null,2)+');';$('power').textContent=power?'Power off':'Power on'}
+function stop(){if(timerId!==null){clearInterval(timerId);timerId=null}}
+for(const id of ['value','label','cells'])$(id).addEventListener('input',()=>{stop();render()});for(const id of ['color','bezel','brightness'])$(id).addEventListener('input',render);
+$('plus').onclick=()=>{stop();const n=Number($('value').value);$('value').value=String((Number.isFinite(n)?n:0)+10);render()};$('power').onclick=()=>{power=!power;render()};
+$('timer').onclick=()=>{stop();$('cells').value=4;$('label').value='TIME REMAINING';const end=Date.now()+30000;const tick=()=>{const seconds=Math.max(0,Math.ceil((end-Date.now())/1000));$('value').value=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');render();if(seconds===0)stop()};timerId=setInterval(tick,100);tick()};
+$('reset').onclick=()=>{stop();power=true;$('value').value='0128';$('label').value='TEAM SCORE';$('cells').value=4;$('color').value='amber';$('bezel').value='gold';$('brightness').value=1;render()};render();
+for(const o of [{label:'ROUND BANK',value:'077',cells:3,color:'amber',bezel:'gold'},{label:'TIME REMAINING',value:'00:24',cells:4,color:'ruby',bezel:'nickel'},{label:'BLUE TEAM',value:'0128',cells:4,color:'sapphire',bezel:'chrome'},{label:'TOKEN BALANCE',value:'0250',cells:4,color:'emerald',bezel:'bronze'},{label:'STUDIO CLOCK',value:'08:42',cells:4,color:'ice',bezel:'nickel'},{label:'BONUS MULTIPLIER',value:'2.5',cells:3,color:'violet',bezel:'rose'}])$('gallery').append(createLedDisplay(o).element);
+</script></body></html>

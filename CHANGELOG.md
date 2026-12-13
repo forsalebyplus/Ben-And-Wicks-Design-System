@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2 candidate
+- Independent seven-color front/rear plates and five bezels for answer panels.
+- Smoked-glass seven-segment LED instruments and configurable standalone gallery.
+- Experience Engine design philosophy, integration documentation and browser tests.
+- Existing approved button unchanged; native and browser validation pending.
+
 ## 1.1 candidate
 - Mechanical buzzer and answer panel web references, independent materials and server-owned visual states.
 - Standalone interactive studio, integration specification and browser test suite.

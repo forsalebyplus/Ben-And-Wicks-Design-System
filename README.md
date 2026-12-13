@@ -1,12 +1,30 @@
 # Ben&Wicks Design System
 
-**Mechanical UI • v1.1 candidate (approved button v1.0.0 preserved)**
+**Mechanical UI • v1.2 candidate (approved button v1.0.0 preserved)**
 
 A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind The Room is the first consumer. The signature gold control is modeled after a physical illuminated casino button: a fixed metallic bezel, recessed housing, independently moving cap, and slow, feathered light.
 
 ![Mechanical button material examples](reference/material-gallery.svg)
 
-## New: Mechanical Studio (v1.1 candidate)
+**Digital entertainment. Physical craftsmanship.** · [Design philosophy](docs/EXPERIENCE_ENGINE.md)
+
+## New: Instrument Studio (v1.2 candidate)
+
+[Interactive LED instrument studio](instruments.html) · [Hosted demo if Pages is enabled](https://forsalebyplus.github.io/Ben-And-Wicks-Design-System/instruments.html) · [Developer specification](docs/INSTRUMENTS.md)
+
+Original seven-segment geometry, smoked glass, five metal housings, six optical colors, independently controlled brightness and power. Use for scores, time, tokens and numeric instrumentation. The existing Mechanical Studio now has independently configurable concealed plate, revealed plate and bezel: 245 panel material combinations.
+
+```js
+import { createLedDisplay } from './web/led.js';
+const display = createLedDisplay({label:'ROUND BANK', value:'077', cells:3, color:'amber', bezel:'gold'});
+mount.append(display.element);
+// Authoritative update:
+display.update({value:'128'});
+```
+
+Load `web/led.css`. Both studios are self-contained HTML candidates; browser and native validation remain release gates.
+
+## Mechanical Studio (v1.2 candidate)
 
 **[Open the buzzer and answer-panel demo](mechanical.html)** · [Hosted playground, if GitHub Pages is enabled](https://forsalebyplus.github.io/Ben-And-Wicks-Design-System/mechanical.html) · [Developer specification](docs/MECHANICAL_STUDIO.md)
 

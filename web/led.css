@@ -1,0 +1,20 @@
+/* Ben&Wicks smoked-glass instrument. Original vector segments; no font or image dependencies. */
+.bw-instrument{box-sizing:border-box;position:relative;isolation:isolate;width:100%;max-width:600px;padding:5px;border-radius:20px;background:linear-gradient(180deg,#fff4bc 0%,#ca8c25 12%,#714005 24%,#e9bb53 84%,#ffdf8c 92%,#885007 100%);box-shadow:0 8px 15px #000a,inset 0 1px 2px #fff8,inset 0 -2px 3px #0008;--led:#ffb128;--core:#fff0b1;--spill:#ff8b13;--intensity:1;font-family:system-ui,sans-serif}
+.bw-instrument[data-bezel=rose]{background:linear-gradient(180deg,#ffe1d1 0%,#c98572 12%,#723b30 24%,#e8a793 84%,#ffceba 92%,#864a3a 100%)}
+.bw-instrument[data-bezel=chrome]{background:linear-gradient(180deg,#ffffff 0%,#9aabb9 12%,#3a424a 24%,#c5d0d9 84%,#f0f6fc 92%,#616e79 100%)}
+.bw-instrument[data-bezel=bronze]{background:linear-gradient(180deg,#ebc28c 0%,#966339 12%,#46301b 24%,#bd8a52 84%,#e0ae76 92%,#654225 100%)}
+.bw-instrument[data-bezel=nickel]{background:linear-gradient(180deg,#aeb7c4 0%,#535c69 12%,#181b22 24%,#717a88 84%,#aeb8c4 92%,#323843 100%)}
+.bw-instrument[data-color=ruby]{--led:#ff4353;--core:#ffd1c9;--spill:#ff193b}
+.bw-instrument[data-color=emerald]{--led:#39e87f;--core:#c7ffce;--spill:#09c75a}
+.bw-instrument[data-color=sapphire]{--led:#43adff;--core:#d7f1ff;--spill:#1786ff}
+.bw-instrument[data-color=ice]{--led:#d1eeff;--core:#ffffff;--spill:#8ab6ee}
+.bw-instrument[data-color=violet]{--led:#bd80ff;--core:#f2d9ff;--spill:#943fff}
+.bw-instrument .bw-glass{box-sizing:border-box;position:relative;overflow:hidden;background:linear-gradient(160deg,#29272b 0%,#100d12 23%,#070609 66%,#161217 100%);border:2px solid #130e12;border-radius:15px;padding:12px 16px 15px;box-shadow:inset 0 6px 12px #000e,inset 0 -1px 2px #fff2}
+.bw-instrument .bw-glass::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(169deg,#fff1 0%,#fff0 34%,#fff0 73%,#fff06 74%,transparent 91%);border-radius:inherit}
+.bw-instrument .bw-instrument-label{color:#c5b9a6;font-size:clamp(9px,2.5vw,12px);letter-spacing:.19em;text-transform:uppercase;text-align:center;font-weight:650;margin:0 0 9px}
+.bw-instrument svg{display:block;overflow:visible;width:100%;height:auto;max-height:150px}
+.bw-instrument .bw-seg{fill:#242024;stroke:#3a3030;stroke-width:.35;opacity:.65}
+.bw-instrument .bw-seg.on{fill:var(--led);stroke:var(--core);stroke-width:.65;opacity:var(--intensity);filter:drop-shadow(0 0 2px var(--spill)) drop-shadow(0 0 5px color-mix(in srgb,var(--spill) 68%,transparent))}
+.bw-instrument[data-power=false] .bw-seg.on{fill:#242024;stroke:#3a3030;opacity:.65;filter:none}
+.bw-instrument .bw-overflow{color:#d9b28b;font-size:10px;text-align:center;margin-top:4px}
+.bw-instrument .bw-overflow[hidden]{display:none}

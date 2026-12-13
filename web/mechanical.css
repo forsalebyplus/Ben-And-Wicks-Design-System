@@ -47,3 +47,22 @@
 .bw-answer .bw-answer-side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff2,transparent 32%,transparent 70%,#0002);pointer-events:none}
 .bw-answer[data-motion=false] .bw-answer-rotor{transition:none}
 @media(prefers-reduced-motion:reduce){.bw-buzzer .bw-halo,.bw-buzzer .bw-dome::before{animation:none}.bw-buzzer .bw-dome,.bw-buzzer .bw-ring,.bw-answer .bw-answer-rotor{transition:none}}
+
+/* v1.2: independent concealed/revealed enamel and bezel; original defaults preserved. */
+.bw-answer[data-bezel=rose]{--panel-gold:linear-gradient(180deg,#ffe1d1 0%,#c98572 12%,#723b30 24%,#e8a793 84%,#ffceba 92%,#864a3a 100%)}
+.bw-answer[data-bezel=chrome]{--panel-gold:linear-gradient(180deg,#ffffff 0%,#9aabb9 12%,#3a424a 24%,#c5d0d9 84%,#f0f6fc 92%,#616e79 100%)}
+.bw-answer[data-bezel=bronze]{--panel-gold:linear-gradient(180deg,#ebc28c 0%,#966339 12%,#46301b 24%,#bd8a52 84%,#e0ae76 92%,#654225 100%)}
+.bw-answer[data-bezel=nickel]{--panel-gold:linear-gradient(180deg,#aeb7c4 0%,#535c69 12%,#181b22 24%,#717a88 84%,#aeb8c4 92%,#323843 100%)}
+.bw-answer[data-revealed-face=burgundy] .bw-answer-back{background:linear-gradient(165deg,#982e43 0%,#4b0c19 34%,#26040c 88%,#661425 100%);color:#ffe5ac}
+.bw-answer[data-concealed-face=gold] .bw-answer-front{background:linear-gradient(165deg,#fff0be 0%,#d5aa51 34%,#a87824 88%,#c38c2e 100%);color:#351805}
+.bw-answer[data-concealed-face=ruby] .bw-answer-front{background:linear-gradient(165deg,#e96976 0%,#b82135 34%,#650815 88%,#9d1025 100%);color:#fff2dd}
+.bw-answer[data-revealed-face=ruby] .bw-answer-back{background:linear-gradient(165deg,#e96976 0%,#b82135 34%,#650815 88%,#9d1025 100%);color:#fff2dd}
+.bw-answer[data-concealed-face=emerald] .bw-answer-front{background:linear-gradient(165deg,#64c68b 0%,#218447 34%,#074529 88%,#16773c 100%);color:#f2ffe6}
+.bw-answer[data-revealed-face=emerald] .bw-answer-back{background:linear-gradient(165deg,#64c68b 0%,#218447 34%,#074529 88%,#16773c 100%);color:#f2ffe6}
+.bw-answer[data-concealed-face=sapphire] .bw-answer-front{background:linear-gradient(165deg,#71bdf1 0%,#2463b2 34%,#102b68 88%,#195296 100%);color:#f1f7ff}
+.bw-answer[data-revealed-face=sapphire] .bw-answer-back{background:linear-gradient(165deg,#71bdf1 0%,#2463b2 34%,#102b68 88%,#195296 100%);color:#f1f7ff}
+.bw-answer[data-concealed-face=violet] .bw-answer-front{background:linear-gradient(165deg,#ce91ee 0%,#8a37b4 34%,#40145c 88%,#71309a 100%);color:#fff1ff}
+.bw-answer[data-revealed-face=violet] .bw-answer-back{background:linear-gradient(165deg,#ce91ee 0%,#8a37b4 34%,#40145c 88%,#71309a 100%);color:#fff1ff}
+.bw-answer[data-concealed-face=graphite] .bw-answer-front{background:linear-gradient(165deg,#8e929b 0%,#424752 34%,#171a21 88%,#30343e 100%);color:#fff1d7}
+.bw-answer[data-revealed-face=graphite] .bw-answer-back{background:linear-gradient(165deg,#8e929b 0%,#424752 34%,#171a21 88%,#30343e 100%);color:#fff1d7}
+.bw-answer .bw-answer-points{border-left:1px solid currentColor;border-color:color-mix(in srgb,currentColor 32%,transparent)}
