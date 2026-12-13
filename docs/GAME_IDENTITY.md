@@ -13,3 +13,8 @@ The approved mock is a visual direction, not pixel-accurate production code. Thi
 - Integration: game supplies its own geometry, art, placement, theme overrides, cue timing and actions. Shared components render and respond to those inputs. Reusable generic marquee profiles favor rounded geometry; custom logo/brand silhouettes remain unrestricted.
 
 No automatic reskin, logo replacement, stage standardization or gameplay rewrite. New component adoption requires screenshot comparison, interaction regression, platform and accessibility validation.
+
+
+### MTR curtain presentation — owner clarification
+
+MTR's intended presentation uses static curtain scenery and occasionally dissolves/fades to a fully closed curtain scene. Preserve these game-owned compositions and their existing presentation. Do not infer that an existing sliding Curtain helper in the source is the intended or active screen transition. No shared curtain component, fabric simulation or opening/closing animation is required. Generic crossfade/dissolve and fade-to-black are reusable motion primitives; a dedicated crossfade between arbitrary artwork layers is not yet implemented by the shared lighting controller. Game code determines when to change scenes. Respect reduced-motion preferences and keep essential accessible content independent of decorative scene transitions.
