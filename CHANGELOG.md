@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7 candidate
+- Configurable marquee profiles, border materials and slow decorative illumination.
+- Standalone studio, reusable vector component, tokens, docs and browser test script.
+- Approved button and private game projects unchanged; validation pending.
+
 ## 1.6 candidate
 - Custom date and time pickers, local file drop, photo selection and configurable code cards.
 - Split-flap display and full-card motion with shared material tokens.

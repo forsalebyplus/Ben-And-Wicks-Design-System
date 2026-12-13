@@ -1,0 +1,18 @@
+/* Ben&Wicks restrained theatrical marquee; independent frame, face and lighting. */
+.bw-marquee{width:100%;position:relative;isolation:isolate;--lamp:#ffcf85;--glow:.75;--cycle:8.2s;--ink:#ffe6b0;--bw-title:Georgia,serif}
+.bw-marquee svg{width:100%;height:auto;display:block;overflow:visible}
+.bw-marquee .bw-lamp{fill:var(--lamp);opacity:calc(.42 + var(--glow)*.58);filter:drop-shadow(0 0 calc(2px + var(--glow)*4px) var(--lamp));}
+.bw-marquee .bw-lamp-core{fill:#fff8e8;opacity:.65}
+.bw-marquee[data-effect=off] .bw-lamp{fill:#665b50;filter:none;opacity:.5}
+.bw-marquee[data-effect=off] .bw-lamp-core{opacity:.13}
+.bw-marquee[data-effect=breathe] .bw-lamp{animation:bw-marquee-breathe var(--cycle) ease-in-out infinite}
+.bw-marquee[data-effect=chase] .bw-lamp{animation:bw-marquee-travel var(--cycle) ease-in-out infinite;animation-delay:var(--delay)}
+.bw-marquee[data-effect=alternate] .bw-lamp{animation:bw-marquee-breathe var(--cycle) ease-in-out infinite;animation-delay:var(--delay)}
+.bw-marquee[data-paused=true] .bw-lamp{animation:none}
+.bw-marquee .bw-marquee-text{position:absolute;inset:24% 12%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;color:var(--ink);pointer-events:none;min-width:0}
+.bw-marquee .bw-marquee-title{font-family:var(--bw-title);font-weight:750;line-height:1.1;font-size:clamp(14px,5cqw,32px);letter-spacing:.055em;overflow-wrap:anywhere;max-width:100%;margin:0}
+.bw-marquee .bw-marquee-subtitle{font-family:var(--bw-font-utility,system-ui,sans-serif);font-size:clamp(9px,2.2cqw,14px);letter-spacing:.13em;font-weight:650;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+.bw-marquee{container-type:inline-size}.bw-marquee[data-type=broadcast]{--bw-title:var(--bw-font-broadcast,Arial,sans-serif)}.bw-marquee[data-type=modern]{--bw-title:var(--bw-font-utility,system-ui,sans-serif)}.bw-marquee[data-type=theatrical]{--bw-title:var(--bw-font-display,Georgia,serif)}
+@keyframes bw-marquee-breathe{0%,100%{opacity:calc(.42 + var(--glow)*.22)}50%{opacity:calc(.42 + var(--glow)*.58)}}
+@keyframes bw-marquee-travel{0%,100%{opacity:calc(.42 + var(--glow)*.22)}18%{opacity:calc(.42 + var(--glow)*.58)}40%,78%{opacity:calc(.42 + var(--glow)*.22)}}
+@media(prefers-reduced-motion:reduce){.bw-marquee .bw-lamp{animation:none!important}}@media(forced-colors:active){.bw-marquee .bw-marquee-text{color:CanvasText;background:Canvas}.bw-marquee .bw-lamp{filter:none;animation:none}}

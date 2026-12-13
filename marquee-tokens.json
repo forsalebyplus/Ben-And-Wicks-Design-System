@@ -1,0 +1,132 @@
+{
+  "version": "1.7-candidate",
+  "shapes": {
+    "classic": "M45 22H555Q578 22 578 45V155Q578 178 555 178H45Q22 178 22 155V45Q22 22 45 22Z",
+    "capsule": "M100 22H500A78 78 0 0 1 500 178H100A78 78 0 0 1 100 22Z",
+    "beveled": "M48 22H552L578 48V152L552 178H48L22 152V48Z",
+    "arch": "M22 178V82Q22 22 100 22H500Q578 22 578 82V178Z",
+    "square": "M22 22H578V178H22Z"
+  },
+  "metals": {
+    "gold": [
+      "#e6ce9a",
+      "#9c793f",
+      "#68502a",
+      "#bd9d63",
+      "#dfc28d"
+    ],
+    "chrome": [
+      "#e3e8ec",
+      "#929ba4",
+      "#565d66",
+      "#b0b9c1",
+      "#d9dfe5"
+    ],
+    "rose": [
+      "#e4c0b2",
+      "#a97969",
+      "#6e4942",
+      "#c29486",
+      "#e0b6a7"
+    ],
+    "bronze": [
+      "#d7b58a",
+      "#946b43",
+      "#503827",
+      "#b38b5c",
+      "#cda77b"
+    ],
+    "nickel": [
+      "#a1a7af",
+      "#51565f",
+      "#292d34",
+      "#717781",
+      "#a1a7af"
+    ]
+  },
+  "lights": {
+    "warm": "#ffcf85",
+    "white": "#eaf2ff",
+    "amber": "#ffb648",
+    "ruby": "#ee767b",
+    "emerald": "#85d9a0",
+    "sapphire": "#83bafa",
+    "violet": "#c8a2ed"
+  },
+  "faces": {
+    "burgundy": [
+      "#982e43",
+      "#4b0c19",
+      "#26040c",
+      "#661425",
+      "#ffe5ac"
+    ],
+    "gold": [
+      "#fff0be",
+      "#d5aa51",
+      "#a87824",
+      "#c38c2e",
+      "#351805"
+    ],
+    "ruby": [
+      "#e96976",
+      "#b82135",
+      "#650815",
+      "#9d1025",
+      "#fff2dd"
+    ],
+    "emerald": [
+      "#64c68b",
+      "#218447",
+      "#074529",
+      "#16773c",
+      "#f2ffe6"
+    ],
+    "sapphire": [
+      "#71bdf1",
+      "#2463b2",
+      "#102b68",
+      "#195296",
+      "#f1f7ff"
+    ],
+    "violet": [
+      "#ce91ee",
+      "#8a37b4",
+      "#40145c",
+      "#71309a",
+      "#fff1ff"
+    ],
+    "graphite": [
+      "#8e929b",
+      "#424752",
+      "#171a21",
+      "#30343e",
+      "#fff1d7"
+    ],
+    "white": [
+      "#ffffff",
+      "#f9fafb",
+      "#dce1e6",
+      "#f2f4f6",
+      "#101216"
+    ],
+    "black": [
+      "#26272b",
+      "#101114",
+      "#030405",
+      "#16171a",
+      "#ffffff"
+    ]
+  },
+  "defaults": {
+    "shape": "classic",
+    "border": "bulbs",
+    "bezel": "gold",
+    "face": "burgundy",
+    "light": "warm",
+    "effect": "steady",
+    "spacing": 24,
+    "brightness": 0.75,
+    "cycleMs": 8200
+  }
+}
