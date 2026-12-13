@@ -14,3 +14,7 @@ Load web/production.css and wrap controls in .bw-console with data-metal=nickel|
 Accessibility: labels, native keyboard ranges, visible focus, explicit mute/solo states, reduced motion on needle, no frame-by-frame live region. Native/TV remote operation, contrast, pointer behavior and assistive-technology verification remain release gates. Keep actual playback/mixing in the sensory engine. No private assets or game changes.
 
 Run `python tools/test_production.py` with Playwright Chromium. Test file supplied; execution and full device validation pending.
+
+## Fader cap options
+
+`createFader({capStyle:'metal'|'transparent'|'solid'})` and `fader.setCapStyle(style)` preserve gain and input semantics. `mixer.setCapStyle(style)` updates all strips including master. Solid button faces are selected through `data-cap-face=black|gold|white|ruby|sapphire|emerald` on the console scope; the transparent cap is translucent with a reference line. Existing metal treatment remains default. Browser-native range thumb styling varies by engine; verify actual WebKit/Chromium/Firefox rendering and accessibility before release.

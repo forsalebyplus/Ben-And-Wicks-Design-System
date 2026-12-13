@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.11 candidate
+- Configurable fader caps (metal, transparent, solid button) and six solid faces.
+- Navigation and feedback studio with tabs, confirmation dialogs, action popovers, notifications, progress and three scoped appearances.
+- Web sources, docs and test script; browser/native validation pending.
+
 ## 1.10 candidate
 - Restrained production console with reusable rotary, fader, peak, analog-style VU, segmented switches and mixer components.
 - Standalone studio, API docs and browser test script; actual DSP and device validation pending.

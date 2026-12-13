@@ -10,6 +10,7 @@
 | Extended forms | [pickers.html](../pickers.html) | web/materials.css, web/pickers.css, web/pickers.js | PICKERS_AND_FLIPBOARDS.md |
 | Flipboards | [flipboards.html](../flipboards.html) | web/materials.css, web/flipboards.css, web/flipboards.js | PICKERS_AND_FLIPBOARDS.md |
 | Marquees | [marquees.html](../marquees.html) | web/marquee.css, web/marquee.js | MARQUEES.md |
+| Navigation & feedback | [navigation.html](../navigation.html) | web/navigation.css, web/navigation.js | NAVIGATION.md |
 | Production console | [production.html](../production.html) | web/production.css, web/production.js | PRODUCTION.md |
 | Refined audio monitor | [audio-monitor.html](../audio-monitor.html) | web/audio-monitor.css, web/audio-monitor.js | AUDIO_MONITOR.md |
 

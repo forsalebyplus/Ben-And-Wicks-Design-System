@@ -1,0 +1,26 @@
+let sequence=0;
+const node=(tag,cls='',value='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=value;return e};
+const btn=(text,action)=>{const e=node('button','',text);e.type='button';e.addEventListener('click',action);return e};
+export function createTabs({label='Sections',items=[],selected=items[0]?.id,onChange=()=>{}}={}){
+ const element=node('div'),bar=node('div','bw-tabs'),panels=node('div'),uid='bw-tabs-'+(++sequence);bar.setAttribute('role','tablist');bar.setAttribute('aria-label',label);element.append(bar,panels);
+ let value=selected;const entries=items.map((item,i)=>{const t=btn(item.label,()=>select(item.id,true)),p=node('section','bw-tab-panel');t.id=uid+'-tab-'+i;p.id=uid+'-panel-'+i;t.setAttribute('role','tab');t.setAttribute('aria-controls',p.id);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',t.id);p.tabIndex=0;if(item.content instanceof Node)p.append(item.content);else p.textContent=String(item.content??'');bar.append(t);panels.append(p);return{item,t,p}});
+ function select(id,notify=false,focus=false){if(!entries.some(e=>e.item.id===id))return;value=id;entries.forEach(e=>{const active=e.item.id===id;e.t.setAttribute('aria-selected',String(active));e.t.tabIndex=active?0:-1;e.p.hidden=!active;if(active&&focus)e.t.focus()});if(notify)onChange(id)}
+ entries.forEach((e,i)=>e.t.addEventListener('keydown',ev=>{let j={ArrowRight:(i+1)%entries.length,ArrowLeft:(i+entries.length-1)%entries.length,Home:0,End:entries.length-1}[ev.key];if(j===undefined)return;ev.preventDefault();select(entries[j].item.id,true,true)}));select(entries.some(e=>e.item.id===selected)?selected:items[0]?.id);
+ return{element,select,getValue:()=>value};
+}
+export function createConfirmDialog({title='Confirm action',message='Continue?',confirmLabel='Confirm',cancelLabel='Cancel',onResult=()=>{}}={}){
+ const element=node('dialog'),id='bw-dialog-'+(++sequence),h=node('h2','',title),p=node('p','',message),actions=node('div','bw-actions');h.id=id+'-title';p.id=id+'-desc';element.setAttribute('aria-labelledby',h.id);element.setAttribute('aria-describedby',p.id);let trigger=null;
+ const cancel=btn(cancelLabel,()=>element.close('cancel')),confirm=btn(confirmLabel,()=>element.close('confirm'));confirm.dataset.primary='true';actions.append(cancel,confirm);element.append(h,p,actions);
+ element.addEventListener('cancel',e=>{e.preventDefault();element.close('cancel')});element.addEventListener('close',()=>{if(trigger?.isConnected)trigger.focus();onResult(element.returnValue==='confirm')});
+ function open(){if(element.open)return;trigger=document.activeElement;element.returnValue='cancel';element.showModal();cancel.focus()}return{element,open,close:()=>element.close('cancel')};
+}
+export function createToastRegion(){const element=node('div');const announce=node('div');announce.setAttribute('role','status');announce.setAttribute('aria-live','polite');announce.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';element.append(announce);
+ function show({kind='info',title='Notice',message=''}={}){const item=node('div','bw-toast'),copy=node('div','bw-toast-copy'),h=node('strong','',title),p=node('span','',message);item.dataset.kind=['info','success','warning','error'].includes(kind)?kind:'info';copy.append(h,p);const close=btn('Dismiss',()=>{const hadFocus=item.contains(document.activeElement);item.remove();if(hadFocus&&returnFocus?.isConnected)returnFocus.focus()});const returnFocus=document.activeElement;close.setAttribute('aria-label','Dismiss '+title);item.append(copy,close);element.append(item);announce.textContent=title+'. '+message;return()=>item.remove()}return{element,show};
+}
+export function createProgress({label='Progress',value=0}={}){const element=node('div'),head=node('div','bw-progress-label'),name=node('span','',label),read=node('span'),bar=node('div','bw-progress'),fill=node('div');head.append(name,read);bar.append(fill);element.append(head,bar);bar.setAttribute('role','progressbar');bar.setAttribute('aria-label',label);bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');function update(v){v=Number.isFinite(+v)?Math.min(100,Math.max(0,+v)):0;fill.style.width=v+'%';read.textContent=Math.round(v)+'%';bar.setAttribute('aria-valuenow',String(v))}update(value);return{element,update};
+}
+export function createActionPopover({label='Actions',items=[]}={}){const element=node('div','bw-pop'),panel=node('div','bw-pop-panel'),id='bw-pop-'+(++sequence),trigger=btn(label,()=>setOpen(panel.hidden));panel.id=id;panel.hidden=true;trigger.setAttribute('aria-controls',id);trigger.setAttribute('aria-expanded','false');element.append(trigger,panel);
+ function setOpen(open,focus=false){panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));if(open)panel.querySelector('button')?.focus();else if(focus)trigger.focus()}
+ items.forEach(item=>panel.append(btn(item.label,()=>{setOpen(false,true);item.onSelect?.()})));
+ element.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();setOpen(false,true)}});element.addEventListener('focusout',e=>{if(!element.contains(e.relatedTarget))setOpen(false)});return{element,close:()=>setOpen(false,true)};
+}

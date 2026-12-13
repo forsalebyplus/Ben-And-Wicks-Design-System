@@ -40,3 +40,15 @@
 .bw-console .bw-segments{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
 @media(prefers-reduced-motion:reduce){.bw-console .bw-needle{transition:none}}
 @media(forced-colors:active){.bw-console .bw-fader input{appearance:auto}.bw-console .bw-channel{border:1px solid CanvasText}.bw-console button[aria-pressed=true]{outline:2px solid Highlight}}
+
+/* Cap styles are independent of the stationary rail and gain state. */
+.bw-console{--fader-cap:linear-gradient(160deg,#35373c,#14151a 65%,#292b30);--fader-cap-ink:#f3e9d4;--fader-cap-rim:#a5a19a}
+.bw-console[data-cap-face=gold]{--fader-cap:linear-gradient(160deg,#f5d98e,#c99b40 55%,#e4b967);--fader-cap-ink:#38240e;--fader-cap-rim:#e5c587}
+.bw-console[data-cap-face=white]{--fader-cap:linear-gradient(160deg,#fff,#e6e8eb 55%,#f6f7f8);--fader-cap-ink:#17191d;--fader-cap-rim:#b9bec4}
+.bw-console[data-cap-face=ruby]{--fader-cap:linear-gradient(160deg,#a63848,#650f20 65%,#912639);--fader-cap-ink:#fff0e3;--fader-cap-rim:#d18b90}
+.bw-console[data-cap-face=sapphire]{--fader-cap:linear-gradient(160deg,#376da9,#12345e 65%,#24578f);--fader-cap-ink:#f2f7ff;--fader-cap-rim:#8aaed8}
+.bw-console[data-cap-face=emerald]{--fader-cap:linear-gradient(160deg,#387c52,#123e28 65%,#26613d);--fader-cap-ink:#f2fff5;--fader-cap-rim:#8dbfa0}
+.bw-console .bw-fader[data-cap=solid] input::-webkit-slider-thumb{background:var(--fader-cap);border:2px solid var(--fader-cap-rim);border-radius:8px;box-shadow:inset 0 1px 2px #fff4,0 3px 5px #000a}
+.bw-console .bw-fader[data-cap=solid] input::-moz-range-thumb{background:var(--fader-cap);border:2px solid var(--fader-cap-rim);border-radius:8px;box-shadow:inset 0 1px 2px #fff4,0 3px 5px #000a}
+.bw-console .bw-fader[data-cap=transparent] input::-webkit-slider-thumb{background:linear-gradient(180deg,#ffffff24 0%,#ffffff08 45%,#e7dac4 46%,#e7dac4 54%,#ffffff08 55%,#ffffff18 100%);border:1px solid #b4ab9d;box-shadow:0 2px 4px #0008}
+.bw-console .bw-fader[data-cap=transparent] input::-moz-range-thumb{background:linear-gradient(180deg,#ffffff24 0%,#ffffff08 45%,#e7dac4 46%,#e7dac4 54%,#ffffff08 55%,#ffffff18 100%);border:1px solid #b4ab9d;box-shadow:0 2px 4px #0008}
