@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3 candidate
+- Interactive typography profiles on shared button and panel components.
+- Opt-in scoped typography styles, semantic role tokens and candidate OFL font manifest.
+- Original button and LED geometry unchanged; final typeface selection pending.
+
 ## 1.2 candidate — neutral plates
 - Added independent porcelain white and piano black answer faces with contrasting type, expanding to 405 combinations. Original defaults preserved.
 

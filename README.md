@@ -1,6 +1,6 @@
 # Ben&Wicks Design System
 
-**Mechanical UI • v1.2 candidate (approved button v1.0.0 preserved)**
+**Mechanical UI • v1.3 candidate (approved button v1.0.0 preserved)**
 
 A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind The Room is the first consumer. The signature gold control is modeled after a physical illuminated casino button: a fixed metallic bezel, recessed housing, independently moving cap, and slow, feathered light.
 
@@ -8,7 +8,13 @@ A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind 
 
 **Digital entertainment. Physical craftsmanship.** · [Design philosophy](docs/EXPERIENCE_ENGINE.md)
 
-## New: Instrument Studio (v1.2 candidate)
+## New: Typography Studio (v1.3 candidate)
+
+[Interactive Typography Studio](typography.html) · [Semantic role specification](docs/TYPOGRAPHY.md) · [Font provenance](typography-fonts.json)
+
+Compare Classic, Theatrical, Broadcast and Modern directions on the actual mechanical button and answer-panel components. Adjust font weights, letter spacing, answer size, capitalization and real labels. Exact Cinzel/Barlow candidate fonts can be loaded explicitly for the preview; the initial studio works offline with system fallbacks. No font redistribution or automatic runtime font requests. The approved button defaults remain unchanged. Typography approval and native validation are pending.
+
+## Instrument Studio (v1.2 candidate)
 
 [Interactive LED instrument studio](instruments.html) · [Hosted demo if Pages is enabled](https://forsalebyplus.github.io/Ben-And-Wicks-Design-System/instruments.html) · [Developer specification](docs/INSTRUMENTS.md)
 

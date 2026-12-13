@@ -1,0 +1,55 @@
+{
+  "version": "1.3-candidate",
+  "profiles": {
+    "classic": {
+      "display": "Georgia, serif",
+      "broadcast": "Arial, sans-serif",
+      "control": "system-ui, sans-serif",
+      "utility": "system-ui, sans-serif"
+    },
+    "theatrical": {
+      "display": "Cinzel, Georgia, serif",
+      "broadcast": "'Barlow Condensed', Arial, sans-serif",
+      "control": "'Barlow Semi Condensed', system-ui, sans-serif",
+      "utility": "Barlow, system-ui, sans-serif"
+    },
+    "broadcast": {
+      "display": "'Barlow Condensed', Arial, sans-serif",
+      "broadcast": "'Barlow Condensed', Arial, sans-serif",
+      "control": "'Barlow Semi Condensed', system-ui, sans-serif",
+      "utility": "Barlow, system-ui, sans-serif"
+    },
+    "modern": {
+      "display": "Barlow, system-ui, sans-serif",
+      "broadcast": "'Barlow Semi Condensed', Arial, sans-serif",
+      "control": "Barlow, system-ui, sans-serif",
+      "utility": "Barlow, system-ui, sans-serif"
+    }
+  },
+  "roles": {
+    "display": {
+      "weight": 700,
+      "lineHeight": 1.15,
+      "trackingEm": 0.04
+    },
+    "broadcast": {
+      "weight": 700,
+      "lineHeight": 1.18,
+      "trackingEm": 0
+    },
+    "control": {
+      "weight": 800,
+      "lineHeight": 1.2,
+      "trackingEm": 0
+    },
+    "utility": {
+      "weight": 500,
+      "lineHeight": 1.45,
+      "trackingEm": 0
+    },
+    "instrument": {
+      "implementation": "original seven-segment vector",
+      "fontFamily": null
+    }
+  }
+}

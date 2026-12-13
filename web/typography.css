@@ -1,0 +1,13 @@
+/* Opt-in semantic typography. No network requests and no changes to V4 default controls. */
+.bw-type-scope[data-type-profile=classic]{--bw-font-display:Georgia, serif;--bw-font-broadcast:Arial, sans-serif;--bw-font-control:system-ui, sans-serif;--bw-font-utility:system-ui, sans-serif}
+.bw-type-scope[data-type-profile=theatrical]{--bw-font-display:Cinzel, Georgia, serif;--bw-font-broadcast:'Barlow Condensed', Arial, sans-serif;--bw-font-control:'Barlow Semi Condensed', system-ui, sans-serif;--bw-font-utility:Barlow, system-ui, sans-serif}
+.bw-type-scope[data-type-profile=broadcast]{--bw-font-display:'Barlow Condensed', Arial, sans-serif;--bw-font-broadcast:'Barlow Condensed', Arial, sans-serif;--bw-font-control:'Barlow Semi Condensed', system-ui, sans-serif;--bw-font-utility:Barlow, system-ui, sans-serif}
+.bw-type-scope[data-type-profile=modern]{--bw-font-display:Barlow, system-ui, sans-serif;--bw-font-broadcast:'Barlow Semi Condensed', Arial, sans-serif;--bw-font-control:Barlow, system-ui, sans-serif;--bw-font-utility:Barlow, system-ui, sans-serif}
+.bw-type-scope{--bw-title-weight:700;--bw-broadcast-weight:700;--bw-control-weight:800;--bw-utility-weight:500;--bw-tracking:0em;--bw-control-size:21px;--bw-answer-size:21px;--bw-case:none;font-synthesis:none}
+.bw-type-scope .bw-display-type{font-family:var(--bw-font-display);font-weight:var(--bw-title-weight);letter-spacing:var(--bw-tracking);line-height:1.15}
+.bw-type-scope .bw-broadcast-type{font-family:var(--bw-font-broadcast);font-weight:var(--bw-broadcast-weight);letter-spacing:var(--bw-tracking);line-height:1.18;text-transform:var(--bw-case)}
+.bw-type-scope .bw-control .bw-label{font-family:var(--bw-font-control);font-weight:var(--bw-control-weight);font-size:var(--bw-control-size);letter-spacing:var(--bw-tracking);text-transform:var(--bw-case)}
+.bw-type-scope .bw-answer-front,.bw-type-scope .bw-answer-back{font-family:var(--bw-font-broadcast);font-weight:var(--bw-broadcast-weight);letter-spacing:var(--bw-tracking)}
+.bw-type-scope .bw-answer-back .bw-answer-text{font-size:var(--bw-answer-size);text-transform:var(--bw-case)}
+.bw-type-scope .bw-utility-type{font-family:var(--bw-font-utility);font-weight:var(--bw-utility-weight);line-height:1.45}
+.bw-type-scope .bw-answer-points{font-variant-numeric:tabular-nums}

@@ -1,0 +1,31 @@
+{
+  "status": "candidate; not approved or distributed",
+  "families": [
+    {
+      "name": "Cinzel",
+      "source": "https://github.com/google/fonts/tree/main/ofl/cinzel",
+      "license": "OFL-1.1",
+      "notice": "https://github.com/google/fonts/blob/main/ofl/cinzel/OFL.txt"
+    },
+    {
+      "name": "Barlow",
+      "source": "https://github.com/google/fonts/tree/main/ofl/barlow",
+      "license": "OFL-1.1",
+      "notice": "https://github.com/google/fonts/blob/main/ofl/barlow/OFL.txt"
+    },
+    {
+      "name": "Barlow Condensed",
+      "source": "https://github.com/google/fonts/tree/main/ofl/barlowcondensed",
+      "license": "OFL-1.1",
+      "notice": "https://github.com/google/fonts/blob/main/ofl/barlowcondensed/OFL.txt"
+    },
+    {
+      "name": "Barlow Semi Condensed",
+      "source": "https://github.com/google/fonts/tree/main/ofl/barlowsemicondensed",
+      "license": "OFL-1.1",
+      "notice": "https://github.com/google/fonts/blob/main/ofl/barlowsemicondensed/OFL.txt"
+    }
+  ],
+  "preview": "Explicit opt-in Google Fonts CSS only; no font files included.",
+  "productionGate": "Select approved family and weights, pin upstream commit and checksums, retain copyright and OFL text, bundle or self-host, verify coverage and metrics. No CDN at runtime."
+}
