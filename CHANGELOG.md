@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10 candidate
+- Restrained production console with reusable rotary, fader, peak, analog-style VU, segmented switches and mixer components.
+- Standalone studio, API docs and browser test script; actual DSP and device validation pending.
+
 ## 1.9 candidate
 - Independent transparent dashed, outline, bare and solid empty code-card treatments.
 - Rounded marquee profile refinement and documented game-owned identity boundary.

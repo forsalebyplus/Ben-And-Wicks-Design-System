@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ben&amp;Wicks Production Console</title><style>/* Production instrumentation: restrained satin metal, real native controls. */
+.bw-console{--console-metal:linear-gradient(165deg,#c9b99d,#807565 25%,#4c453c 60%,#a49a8a);--console-accent:#dfc18e;--console-ink:#ede7db;--console-panel:#252427;color:var(--console-ink);font:13px/1.4 var(--bw-font-utility,system-ui,sans-serif);color-scheme:dark}
+.bw-console[data-metal=chrome]{--console-metal:linear-gradient(165deg,#e3e7eb,#8a929b 30%,#4f555d 60%,#a5abb1);--console-accent:#e1e6ed}
+.bw-console[data-metal=nickel]{--console-metal:linear-gradient(165deg,#92969e,#52565e 30%,#272b30 60%,#767c85);--console-accent:#d1d5dc}
+.bw-console *{box-sizing:border-box}
+.bw-console button,.bw-console input,.bw-console select{font:inherit}
+.bw-console button{border:1px solid #93856f;border-radius:7px;color:var(--console-ink);background:#302e31;min-height:44px;padding:6px 10px;cursor:pointer}
+.bw-console button[aria-pressed=true]{background:#5b462b;border:2px solid #e5c58d;color:#fff0d3;font-weight:700}
+.bw-console :is(button,input,select):focus-visible{outline:3px solid #ffe4ad;outline-offset:4px}
+.bw-console .bw-channel{min-width:0;background:linear-gradient(155deg,#2d2b2e,#1c1b1e);border:1px solid #7d7466;border-radius:10px;padding:12px 7px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.bw-console .bw-channel[data-muted=true]{border-color:#b17c75}
+.bw-console .bw-strip-title{font-size:11px;letter-spacing:1.2px;font-weight:700;text-align:center;overflow-wrap:anywhere}
+.bw-console .bw-state{min-height:19px;font-size:11px;color:#c8bcaa;text-align:center}
+.bw-console .bw-control-label{font-size:11px;color:#d4cabb;text-align:center;font-weight:650}
+.bw-console .bw-readout{font-size:12px;font-variant-numeric:tabular-nums;color:#f0e3ce;min-height:18px;text-align:center}
+.bw-console .bw-rotary{display:grid;justify-items:center;gap:4px;width:100%;max-width:142px}
+.bw-console .bw-dial{width:100%;max-width:110px;aspect-ratio:1;touch-action:none;cursor:ns-resize}
+.bw-console .bw-dial svg{width:100%;height:100%;display:block}
+.bw-console .bw-rotary input{width:100%;min-height:28px;accent-color:#c5ab7d;margin:0}
+.bw-console .bw-fader{display:grid;justify-items:center;gap:5px;min-width:0}
+.bw-console .bw-fader-rail{display:flex;align-items:stretch;gap:6px;height:180px}
+.bw-console .bw-fader-scale{display:flex;flex-direction:column;justify-content:space-between;color:#bfb8ad;font-size:10px;font-variant-numeric:tabular-nums;padding:12px 0}
+.bw-console .bw-fader input{writing-mode:vertical-lr;direction:rtl;width:44px;height:180px;margin:0;appearance:none;background:transparent;cursor:ns-resize}
+.bw-console .bw-fader input::-webkit-slider-runnable-track{width:8px;border-radius:4px;background:#09090b;border:1px solid #605d60;box-shadow:inset 0 2px 4px #000}
+.bw-console .bw-fader input::-webkit-slider-thumb{appearance:none;width:36px;height:24px;background:linear-gradient(#c2bdb6 0%,#817d79 20%,#4e4c4c 47%,#ede7db 48%,#ede7db 54%,#555253 55%,#837e79 85%,#aaa5a0);border:1px solid #b3aaa0;border-radius:5px;margin-left:-15px;box-shadow:0 3px 5px #0009}
+.bw-console .bw-fader input::-moz-range-track{width:8px;border-radius:4px;background:#09090b;border:1px solid #605d60}
+.bw-console .bw-fader input::-moz-range-thumb{width:34px;height:23px;border:1px solid #b3aaa0;border-radius:5px;background:linear-gradient(#c2bdb6,#555253 47%,#ede7db 48%,#ede7db 54%,#555253 55%,#aaa5a0)}
+.bw-console .bw-meter-column{display:flex;flex-direction:column-reverse;gap:3px;width:11px;padding:8px 0}
+.bw-console .bw-segment{height:6px;border-radius:1px;background:#3c393c;flex:1}
+.bw-console .bw-segment[data-lit=true]{background:#79c68d}
+.bw-console .bw-segment[data-zone=warn][data-lit=true]{background:#e0b45e}
+.bw-console .bw-segment[data-zone=hot][data-lit=true]{background:#e27c75}
+.bw-console .bw-strip-buttons{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;width:100%}
+.bw-console .bw-strip-buttons button{min-width:44px;padding:6px}
+.bw-console .bw-mixer{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;align-items:start}
+.bw-console .bw-vu{background:var(--console-metal);padding:5px;border-radius:10px;box-shadow:0 4px 8px #0008}
+.bw-console .bw-vu svg{display:block;width:100%;height:auto;border-radius:6px;background:#211d1a}
+.bw-console .bw-vu .bw-needle{transform-origin:150px 146px;transition:transform 120ms linear}
+.bw-console .bw-vu-label{font-size:12px;text-align:center;margin:6px;color:#e6ddce}
+.bw-console .bw-segments{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+@media(prefers-reduced-motion:reduce){.bw-console .bw-needle{transition:none}}
+@media(forced-colors:active){.bw-console .bw-fader input{appearance:auto}.bw-console .bw-channel{border:1px solid CanvasText}.bw-console button[aria-pressed=true]{outline:2px solid Highlight}}
+
+*{box-sizing:border-box}body{margin:0;background:#171417;color:#eee7db;font:14px/1.5 system-ui}header,main,footer{max-width:1050px;margin:auto;padding:22px}h1{font:700 37px Georgia;color:#ede0c7;margin:6px 0}h2{font:700 21px Georgia;color:#e8d9bf;margin:5px 0 14px}a{color:#dec393}.kicker{font-size:10px;letter-spacing:2px;color:#c6ab7b}.card{background:#211f22;border:1px solid #776b5b;border-radius:13px;padding:16px;margin:14px 0}.panel{display:grid;grid-template-columns:1fr 1fr;gap:12px}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}label{display:grid;gap:5px;color:#d8cbb9}select{background:#29272a;border:1px solid #92836e;border-radius:7px;color:#eee7db;padding:10px;min-height:44px}pre{background:#151316;padding:12px;border-radius:7px;overflow:auto;font-size:11px}.note{color:#c5b9a7;font-size:12px}@media(max-width:550px){main,header,footer{padding:12px}.panel{grid-template-columns:1fr}.card{padding:10px}}</style></head><body><header><div class="kicker">BEN&amp;WICKS / PRODUCTION INSTRUMENTS</div><h1>Production Console</h1><p>Precision controls, satin materials, restrained feedback.</p><nav><a href="audio-monitor.html">Digital monitor</a> · <a href="forms.html">Forms</a> · <a href="index.html">Controls</a></nav></header><main class="bw-console" id="console" data-metal="nickel"><section class="card"><h2>Audio bus mixer</h2><div id="mixer"></div><div class="toolbar"><button id="play">Start signal simulation</button><label>Finish<select id="metal"><option value="nickel">Black nickel</option><option value="chrome">Brushed silver</option><option value="gold">Soft gold</option></select></label><span id="status" role="status">Simulation paused</span></div><p class="note">Drag knobs vertically or use their accessible sliders. Faders, mute, solo and output mode affect simulated signal levels. No audio output, microphone or uploaded tracks.</p></section><section class="card"><h2>Analog-style output meters</h2><div class="panel" id="meters"></div><p class="note" id="levels"></p><p class="note">Illustrative relative VU scale: demo maps −18 dBFS to 0 VU. Not calibrated RMS or hardware-standard VU ballistics.</p></section><section class="card"><h2>Control state</h2><pre id="state"></pre></section></main><footer class="note">Candidate implementation · keyboard-accessible native ranges · no external dependencies · device and assistive-technology validation pending.</footer><script>const clamp=(v,lo,hi,f=lo)=>Number.isFinite(Number(v))?Math.max(lo,Math.min(hi,Number(v))):f;
+const elem=(tag,cls='',text='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
+const NS='http://www.w3.org/2000/svg';let serial=0;
+function vec(tag,attrs={}){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e}
+function text(svg,x,y,s,size=9,fill='#d6cbbc'){const t=vec('text',{x,y,'text-anchor':'middle','font-size':size,fill});t.textContent=s;svg.append(t);return t}
+function button(label,action,aria=label){const b=elem('button','',label);b.type='button';b.setAttribute('aria-label',aria);b.onclick=action;return b}
+function range({label,min,max,step,value,onInput}){const i=elem('input');i.type='range';i.min=min;i.max=max;i.step=step;i.value=value;i.setAttribute('aria-label',label);i.oninput=()=>onInput(Number(i.value));return i}
+function createRotary({label='Pan',min=-100,max=100,step=1,value=0,format=v=>v===0?'C':Math.abs(v)+(v<0?' L':' R'),onChange=()=>{}}={}){
+ if(!(max>min&&step>0))throw Error('Invalid rotary range');
+ const element=elem('div','bw-rotary'),title=elem('div','bw-control-label',label),read=elem('div','bw-readout'),dial=elem('div','bw-dial'),s=vec('svg',{viewBox:'0 0 120 120','aria-hidden':'true'}),id='bw-knob-'+(++serial),defs=vec('defs'),g=vec('linearGradient',{id,x1:0,y1:0,x2:1,y2:1});
+ ['#b8b4ae','#777471','#3a393b','#8b8781'].forEach((c,i)=>g.append(vec('stop',{offset:i/3,'stop-color':c})));defs.append(g);s.append(defs);
+ for(let i=0;i<=18;i++){const a=-135+i*15;s.append(vec('line',{x1:60,y1:8,x2:60,y2:i%3===0?16:13,stroke:i%3===0?'#c8b99f':'#888078','stroke-width':i%3===0?1.5:1,transform:'rotate('+a+' 60 60)'}))}
+ s.append(vec('circle',{cx:60,cy:60,r:42,fill:'url(#'+id+')',stroke:'#a8a39b','stroke-width':.8}),vec('circle',{cx:60,cy:60,r:36,fill:'#111113',stroke:'#0b0b0d','stroke-width':2}));
+ const cap=vec('g');cap.append(vec('circle',{cx:60,cy:60,r:33,fill:'#353437',stroke:'#77726e','stroke-width':1}));for(let i=0;i<36;i++)cap.append(vec('line',{x1:60,y1:28,x2:60,y2:33,stroke:'#6e6a66','stroke-width':1.5,transform:'rotate('+i*10+' 60 60)'}));cap.append(vec('circle',{cx:60,cy:60,r:27,fill:'#2c2b2e',stroke:'#4d4b4b','stroke-width':.8}),vec('line',{x1:60,y1:33,x2:60,y2:45,stroke:'#e3d2b0','stroke-width':3.5,'stroke-linecap':'round'}));s.append(cap);dial.append(s);
+ let v=clamp(value,min,max);const input=range({label,min,max,step,value:v,onInput:n=>setValue(n,true)});element.append(title,dial,input,read);
+ function setValue(n,notify=false){v=clamp(min+Math.round((clamp(n,min,max)-min)/step)*step,min,max);input.value=v;const f=format(v);input.setAttribute('aria-valuetext',f);read.textContent=f;cap.setAttribute('transform','rotate('+(-135+(v-min)/(max-min)*270)+' 60 60)');if(notify)onChange(v)}
+ let drag=null;dial.onpointerdown=e=>{if(e.button!==0)return;drag={id:e.pointerId,y:e.clientY,value:v};dial.setPointerCapture(e.pointerId);input.focus({preventScroll:true});e.preventDefault()};dial.onpointermove=e=>{if(drag?.id===e.pointerId)setValue(drag.value+(drag.y-e.clientY)*(max-min)/150,true)};dial.onpointerup=dial.onpointercancel=()=>{drag=null};dial.onlostpointercapture=()=>{drag=null};setValue(v);return{element,input,setValue,getValue:()=>v}
+}
+function createPeakColumn(){const element=elem('div','bw-meter-column');element.setAttribute('aria-hidden','true');const cells=Array.from({length:20},(_,i)=>{const e=elem('span','bw-segment');e.dataset.zone=i>=18?'hot':i>=15?'warn':'normal';element.append(e);return e});function update(db){db=clamp(db,-120,0,-120);cells.forEach((e,i)=>e.dataset.lit=String(db>=-60+i*60/19))}update(-120);return{element,update}}
+function createFader({label='Level',value=-6,min=-60,max=6,step=1,onChange=()=>{}}={}){
+ if(!(max>min&&step>0))throw Error('Invalid fader range');const element=elem('div','bw-fader'),name=elem('div','bw-control-label',label),rail=elem('div','bw-fader-rail'),scale=elem('div','bw-fader-scale'),read=elem('div','bw-readout'),meter=createPeakColumn();
+ for(let i=0;i<7;i++){const mark=Math.round(max-i*(max-min)/6);scale.append(elem('span','',mark===min?'MIN':String(mark)))}
+ let v=clamp(value,min,max);const input=range({label,min,max,step,value:v,onInput:n=>setValue(n,true)});input.setAttribute('aria-orientation','vertical');rail.append(scale,input,meter.element);element.append(name,rail,read);
+ function setValue(n,notify=false){v=clamp(min+Math.round((clamp(n,min,max)-min)/step)*step,min,max);input.value=v;read.textContent=v===min?'−∞':(v>0?'+':'')+v+' dB';input.setAttribute('aria-valuetext',read.textContent);if(notify)onChange(v)}setValue(v);return{element,input,setValue,getValue:()=>v,updatePeak:meter.update}
+}
+function createAnalogMeter({label='Output',value=-20}={}){
+ const element=elem('div','bw-vu'),s=vec('svg',{viewBox:'0 0 300 160',role:'img','aria-label':label+' level'}),defs=vec('defs'),id='bw-vu-'+(++serial),g=vec('linearGradient',{id,x1:0,y1:0,x2:0,y2:1});['#e1cb9f','#c9ac78','#b18d57'].forEach((c,i)=>g.append(vec('stop',{offset:i/2,'stop-color':c})));defs.append(g);s.append(defs,vec('rect',{x:5,y:5,width:290,height:150,rx:6,fill:'url(#'+id+')'}));
+ const angle=v=>-58+(v+20)/23*116;
+ for(let i=0;i<=23;i++){const v=i-20,a=angle(v),major=[-20,-10,-7,-5,-3,0,3].includes(v);s.append(vec('line',{x1:150,y1:33,x2:150,y2:major?45:39,stroke:v>=0?'#9b302c':'#4b3926','stroke-width':major?2:1,transform:'rotate('+a+' 150 146)'}));if(major){const rad=a*Math.PI/180;text(s,150+91*Math.sin(rad),146-91*Math.cos(rad),v>0?'+'+v:v,9,v>=0?'#8b2926':'#493622')}}
+ text(s,150,111,'VU',21,'#4d3923');text(s,150,126,'RELATIVE LEVEL',8,'#5b442a');
+ const needle=vec('line',{x1:150,y1:146,x2:150,y2:35,stroke:'#9b332c','stroke-width':2.3,'stroke-linecap':'round',class:'bw-needle'});s.append(needle,vec('circle',{cx:150,cy:146,r:6,fill:'#4d3a29'}));element.append(s,elem('div','bw-vu-label',label));
+ function update(v){v=clamp(v,-20,3,-20);needle.style.transform='rotate('+angle(v)+'deg)';s.setAttribute('aria-label',label+' relative level '+v.toFixed(1)+' VU')}update(value);return{element,update}
+}
+function createSegmentedSwitch({label='Mode',options=['Stereo','Mono'],value=options[0],onChange=()=>{}}={}){
+ const element=elem('div','bw-segments');element.setAttribute('role','group');element.setAttribute('aria-label',label);let selected=value;const buttons=options.map(o=>button(o,()=>setValue(o,true),label+': '+o));element.append(...buttons);function setValue(v,notify=false){if(!options.includes(v))return;selected=v;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(options[i]===v)));if(notify)onChange(v)}setValue(options.includes(value)?value:options[0]);return{element,setValue,getValue:()=>selected}
+}
+function createMixer({channels=[{id:'music',label:'Music',gain:-12},{id:'effects',label:'Effects',gain:-6},{id:'voice',label:'Voice',gain:-3},{id:'ambient',label:'Ambient',gain:-18}],onChange=()=>{}}={}){
+ const element=elem('div','bw-mixer'),strips=new Map();let masterGain=-6,mode='Stereo';
+ function snapshot(){return{channels:[...strips].map(([id,s])=>({id,gain:s.gain,pan:s.pan,muted:s.muted,solo:s.solo})),masterGain,mode}}
+ function notify(){refresh();onChange(snapshot())}
+ function refresh(){const solo=[...strips.values()].some(s=>s.solo);for(const s of strips.values()){const inactive=s.muted||(solo&&!s.solo);s.element.dataset.muted=String(inactive);s.state.textContent=s.muted?'MUTED':solo&&!s.solo?'SOLO EXCLUDED':s.solo?'SOLO':'ACTIVE';s.mute.setAttribute('aria-pressed',String(s.muted));s.soloButton.setAttribute('aria-pressed',String(s.solo))}}
+ for(const c of channels){const strip=elem('div','bw-channel'),title=elem('div','bw-strip-title',c.label),state=elem('div','bw-state');const data={element:strip,state,gain:clamp(c.gain??-6,-60,6),pan:0,muted:false,solo:false};const knob=createRotary({label:c.label+' pan',onChange:v=>{data.pan=v;notify()}}),fader=createFader({label:c.label+' level',value:data.gain,onChange:v=>{data.gain=v;notify()}}),buttons=elem('div','bw-strip-buttons');data.mute=button('M',()=>{data.muted=!data.muted;notify()},c.label+' mute');data.soloButton=button('S',()=>{data.solo=!data.solo;notify()},c.label+' solo');data.fader=fader;buttons.append(data.mute,data.soloButton);strip.append(title,knob.element,fader.element,buttons,state);element.append(strip);strips.set(c.id,data)}
+ const master=elem('div','bw-channel'),masterFader=createFader({label:'Master level',value:masterGain,onChange:v=>{masterGain=v;notify()}}),modeSwitch=createSegmentedSwitch({label:'Output mode',onChange:v=>{mode=v;notify()}});master.append(elem('div','bw-strip-title','MASTER'),masterFader.element,modeSwitch.element);element.append(master);refresh();
+ function updateMeters(levels={},masterDb=-120){for(const [id,s] of strips)s.fader.updatePeak(levels[id]??-120);masterFader.updatePeak(masterDb)}
+ return{element,getState:snapshot,updateMeters}
+}
+
+const $=id=>document.getElementById(id),mixer=createMixer({onChange:()=>draw()});$('mixer').append(mixer.element);const left=createAnalogMeter({label:'LEFT'}),right=createAnalogMeter({label:'RIGHT'});$('meters').append(left.element,right.element);
+let running=false,frame=0,phase=0,last=0;const db=a=>a>0?20*Math.log10(a):-120;const amp=d=>d<=-60?0:Math.pow(10,d/20);
+function draw(){const s=mixer.getState(),solo=s.channels.some(c=>c.solo),levels={};let l=0,r=0;s.channels.forEach((c,i)=>{const source=(.18+.06*i)*(.8+.18*Math.sin(phase*(.8+i*.4)+i));const a=c.muted||(solo&&!c.solo)?0:source*amp(c.gain);levels[c.id]=db(a);const p=(c.pan+100)/200;l+=a*a*Math.cos(p*Math.PI/2)**2;r+=a*a*Math.sin(p*Math.PI/2)**2});let la=Math.sqrt(l)*amp(s.masterGain),ra=Math.sqrt(r)*amp(s.masterGain);if(s.mode==='Mono'){la=ra=Math.sqrt((la*la+ra*ra)/2)}const ld=db(la),rd=db(ra);mixer.updateMeters(levels,Math.max(ld,rd));left.update(ld+18);right.update(rd+18);$('levels').textContent='L '+ld.toFixed(1)+' dBFS / R '+rd.toFixed(1)+' dBFS'+(Math.max(ld,rd)>=0?' · SIMULATED FULL SCALE':'');$('state').textContent=JSON.stringify(s,null,2)}
+function tick(t){if(!running)return;if(t-last>65){phase+=.15;last=t;draw()}frame=requestAnimationFrame(tick)}$('play').onclick=()=>{running=!running;$('play').textContent=running?'Pause signal simulation':'Start signal simulation';$('status').textContent=running?'Simulating':'Simulation paused';if(running)frame=requestAnimationFrame(tick);else cancelAnimationFrame(frame)};$('metal').onchange=()=>{$('console').dataset.metal=$('metal').value};window.addEventListener('pagehide',()=>{running=false;cancelAnimationFrame(frame)});draw();</script></body></html>
