@@ -442,5 +442,101 @@
     ],
     "native": "Native implementation pending",
     "browser": "Full browser/device validation not established"
+  },
+  {
+    "id": "completion",
+    "title": "Component completion",
+    "group": "Controls",
+    "preview": "completion.html",
+    "components": [
+      "Top/bottom/side navigation",
+      "Bottom sheet",
+      "Fullscreen overlay",
+      "Help disclosure",
+      "Context actions",
+      "Skeleton",
+      "Horizontal fader",
+      "Expandable list",
+      "Directional focus",
+      "Responsive grid"
+    ],
+    "status": "web candidates; platform focus validation pending",
+    "files": [
+      "web/completion.js",
+      "web/completion.css",
+      "docs/COMPLETION.md",
+      "tools/test_completion.mjs"
+    ],
+    "native": "Partial native equivalents",
+    "browser": "Pure directional check passed; browser/device pending"
+  },
+  {
+    "id": "experience",
+    "title": "Sensory & asset lab",
+    "group": "Experience",
+    "preview": "experience.html",
+    "components": [
+      "Opt-in haptics",
+      "Asset cache",
+      "Asset leases",
+      "Persistent regions",
+      "Sensory adapters",
+      "Interruption policy"
+    ],
+    "status": "injected adapter checks passed; actual hardware pending",
+    "files": [
+      "web/experience.js",
+      "docs/COMPLETION.md",
+      "tools/test_completion.mjs",
+      "native/Experience.tsx"
+    ],
+    "native": "Preparation and injected haptic candidates",
+    "browser": "Browser/real device validation pending"
+  },
+  {
+    "id": "sequencer",
+    "title": "Production sequencer",
+    "group": "Experience",
+    "preview": "sequencer.html",
+    "components": [
+      "Timeline clip drag",
+      "Numeric cue timing",
+      "Add/remove",
+      "Cue sheet JSON",
+      "Silent scrub",
+      "Playback"
+    ],
+    "status": "web editor candidate; audio/haptic logs only",
+    "files": [
+      "web/sequencer.js",
+      "web/cue-director.js",
+      "docs/COMPLETION.md",
+      "tools/test_completion.mjs"
+    ],
+    "native": "Native editor pending",
+    "browser": "Pure sheet checks passed; browser pending"
+  },
+  {
+    "id": "reference",
+    "title": "Component reference",
+    "group": "Foundations",
+    "preview": "component-reference.html",
+    "components": [
+      "Individual reference pages",
+      "Live isolated examples",
+      "API/source",
+      "Native sample links",
+      "Readiness"
+    ],
+    "status": "individual interactive examples for selected factories; others link original collection",
+    "files": [
+      "component-registry.json",
+      "docs/RELEASE_READINESS.md",
+      "docs/NATIVE.md",
+      "native/NativeDemo.tsx",
+      "CLAUDE.md"
+    ],
+    "native": "Candidate source only",
+    "browser": "Reference browser validation pending"
   }
 ]

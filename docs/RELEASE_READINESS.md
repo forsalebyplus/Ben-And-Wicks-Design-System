@@ -1,0 +1,21 @@
+# Release readiness — v1.26.0-rc.1 checkpoint
+
+This is a release-candidate **engineering checkpoint**, not a validated production release. No Git tag or published package is asserted. See release-readiness.json for machine-readable gates.
+
+## What was added
+- v1.21: web completion collection (navigation, sheet/fullscreen overlay, help/context disclosure, skeleton, horizontal fader, expandable list, directional focus, responsive/safe-area styles).
+- v1.22: capability-aware opt-in haptic adapter, asset cache leases, persistent region manager, sensory adapters and visibility interruption policy.
+- v1.23: visual cue sheet editor with clip drag, numeric timing, add/remove, JSON import/export and silent audition.
+- v1.24: native theme and initial component library, Expo sample source, prepared-screen and build primitives, injected haptics.
+- v1.25: centralized catalog expanded; component reference pages and selected isolated module previews with editable props.
+- RC: persistent Claude contract, implementation brief, migration guide, readiness manifest, test runner.
+
+## Evidence
+Pure checks executed in the connector's JS runtime: exact source parsing for new web modules/demos, directional choice, cue sheet move/export, asset cache deduplication/lease protection/eviction, haptic opt-in. Prior core, advanced form and cue director deterministic checks also passed. Browser regression scripts exist; full browser suite and native builds have not been executed in this environment. Do not infer those results. Native components are source candidates, many are approximations and remaining native parity is substantial. No sample-accurate sound sync. Isolated examples are candidates until verified. No changes to existing private application repos. No hosted Pages deployment verified.
+
+## Exit gates
+- Run generator checks, pure tests and entire browser regression suite; record failures and fix. Add browser tests for new completion/sequencer/reference paths and test all states/props.
+- Compile native source in consuming Expo versions, test iOS/Android/iPad/tvOS and remote navigation, screen reader, reduced motion, audio session and real hardware haptics.
+- Finish native parity: see docs/NATIVE.md. Complete older per-component example audit and core migration with screenshots. Complete production sequencer advanced editing and actual sound audition where required.
+- Verify device performance, accessibility/contrast, rapid updates, asset memory bounds, timing and interruptions. Ensure user preferences are respected. Validate all art/font/audio rights, packaging and license selection.
+- Obtain owner visual/behavioral sign-off. Pin immutable commit/tag only after gate review. No production integration or release declaration until approval.

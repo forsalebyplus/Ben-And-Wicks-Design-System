@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.26.0-rc.1 checkpoint (blocked for production)
+- RC readiness manifest, test runner, CLAUDE.md, implementation brief and migration guide.
+- v1.25: component reference browser, isolated examples for selected factories, expanded studio catalog.
+- v1.24: native candidate theme, components, prepared-screen and haptic adapters, Expo demo source.
+- v1.23: cue sheet editor with clip drag, numeric timing and JSON.
+- v1.22: optional haptics, asset leases, persistent regions, sensory adapter bridges.
+- v1.21: navigation, overlays, skeleton, horizontal fader, expandable list and layout/focus primitives.
+- Full native parity, browser/device validation and release approval remain outstanding.
+
 ## 1.20 candidate
 - Consolidated core token registry with distinct legacy material families and opt-in semantic defaults.
 - Layered theme resolver, user preference precedence, TypeScript contracts, JSON schema, generated token module and scoped bridges.

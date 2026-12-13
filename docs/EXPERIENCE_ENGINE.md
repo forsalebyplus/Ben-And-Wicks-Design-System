@@ -40,3 +40,6 @@ Production profiles: Utility, Polished, Broadcast and Showtime are presentation 
 
 
 Delivery contract: every implemented shared component ships with a full working demo, reusable source, copy-ready integration example, configuration and state documentation, and regression coverage. A visual mock or proposed API alone does not count as complete. Audit previously published collections for missing examples before final handoff.
+
+
+RC checkpoint: [Release readiness](RELEASE_READINESS.md) controls adoption. [Claude handoff](CLAUDE_HANDOFF.md) and [migration guide](MIGRATION.md) preserve existing app identities and behaviors; native and device validation are not implied by source publication.

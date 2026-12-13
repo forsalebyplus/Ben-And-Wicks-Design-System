@@ -4,6 +4,10 @@ Start with [the centralized Design Studio](../studio.html). See [Studio guide](S
 
 | Studio | Standalone | Reusable source | Documentation |
 |---|---|---|---|
+| Component reference | [component-reference.html](../component-reference.html) | component-registry.json | RELEASE_READINESS.md |
+| Component completion | [completion.html](../completion.html) | web/completion.js, web/completion.css | COMPLETION.md |
+| Sensory and asset lab | [experience.html](../experience.html) | web/experience.js | COMPLETION.md |
+| Production sequencer | [sequencer.html](../sequencer.html) | web/sequencer.js | COMPLETION.md |
 | Core theme lab | [core.html](../core.html) | web/core.js, web/core.css, core/tokens.json | CORE.md |
 | Mechanical controls | [index.html](../index.html) | web/button.css, web/button.js | INTEGRATION.md |
 | Buzzers / answer panels | [mechanical.html](../mechanical.html) | web/mechanical.css, web/mechanical.js | MECHANICAL_STUDIO.md, INSTRUMENTS.md |

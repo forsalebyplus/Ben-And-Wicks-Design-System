@@ -1,0 +1,57 @@
+{
+  "version": "1.26.0-rc.1-checkpoint",
+  "status": "blocked-for-production",
+  "date": "2026-12-13",
+  "scope": "Public design-system source; no private game changes",
+  "verified": [
+    {
+      "gate": "Approved button baseline",
+      "status": "passed",
+      "evidence": "web/button.css and web/button.js unchanged in v1.20; compare immutable git blobs on RC verification"
+    },
+    {
+      "gate": "Pure core and scheduler checks",
+      "status": "passed-limited",
+      "evidence": "Deterministic in-isolate checks; full node runner not executed"
+    },
+    {
+      "gate": "Completion primitives",
+      "status": "passed-limited",
+      "evidence": "Syntax, directional focus, cue movement/export, asset lease/eviction, opt-in haptic adapter checks"
+    }
+  ],
+  "blocked": [
+    {
+      "gate": "Complete native parity",
+      "reason": "Native candidates added; many prior components, audio/lighting and full remote behavior still missing."
+    },
+    {
+      "gate": "Browser regression suite",
+      "reason": "Test scripts supplied, but full checkout cannot be fetched in current container; GitHub connector is source-only here. Run QA locally."
+    },
+    {
+      "gate": "Native compilation and devices",
+      "reason": "No target Expo/tvOS/iOS/Android project builds or device/AT results."
+    },
+    {
+      "gate": "Cross-modal timing",
+      "reason": "Adapter orchestration implemented; no sample-accurate audio clock or verified device synchronization."
+    },
+    {
+      "gate": "Design Studio individual coverage",
+      "reason": "Isolated candidate demos for selected components, others collection-level; full per-state/config audit required."
+    },
+    {
+      "gate": "Legacy core migration",
+      "reason": "Legacy CSS masters intentionally unchanged; not all components consume unified variables."
+    },
+    {
+      "gate": "Accessibility and performance",
+      "reason": "Contrast, keyboard, TV focus, screen readers, reduced motion, memory and frame-time gates require execution."
+    },
+    {
+      "gate": "Hosting/licensing",
+      "reason": "GitHub Pages not verified; license and asset/font rights must be approved."
+    }
+  ]
+}

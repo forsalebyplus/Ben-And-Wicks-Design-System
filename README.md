@@ -1,12 +1,18 @@
 # Ben&Wicks Design System
 
-**Mechanical UI • v1.20 candidate (approved button v1.0.0 preserved)**
+**Mechanical UI • v1.26.0-rc.1 checkpoint (approved button v1.0.0 preserved)**
 
 A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind The Room is the first consumer. The signature gold control is modeled after a physical illuminated casino button: a fixed metallic bezel, recessed housing, independently moving cap, and slow, feathered light.
 
 ![Mechanical button material examples](reference/material-gallery.svg)
 
 **Digital entertainment. Physical craftsmanship.** · [Design philosophy](docs/EXPERIENCE_ENGINE.md)
+
+## RC engineering checkpoint — production release blocked
+
+[Release readiness](docs/RELEASE_READINESS.md) · [Claude instructions](CLAUDE.md) · [Implementation handoff](docs/CLAUDE_HANDOFF.md) · [Migration guide](docs/MIGRATION.md). Web completion, sensory/asset lab, visual sequencer, native candidate and individual component reference added. This checkpoint is not a validated production release. Run tools/run_rc.py and target-app native/device tests before adoption.
+
+[Component reference](component-reference.html) · [Native candidate](docs/NATIVE.md) · [Production sequencer](sequencer.html) · [Sensory & Asset Lab](experience.html) · [Component Completion](completion.html).
 
 ## Ben&Wicks Core (v1.20 candidate)
 
