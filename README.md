@@ -1,10 +1,34 @@
 # Ben&Wicks Design System
 
-**Mechanical controls • v1.0.0**
+**Mechanical UI • v1.1 candidate (approved button v1.0.0 preserved)**
 
 A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind The Room is the first consumer. The signature gold control is modeled after a physical illuminated casino button: a fixed metallic bezel, recessed housing, independently moving cap, and slow, feathered light.
 
 ![Mechanical button material examples](reference/material-gallery.svg)
+
+## New: Mechanical Studio (v1.1 candidate)
+
+**[Open the buzzer and answer-panel demo](mechanical.html)** · [Hosted playground, if GitHub Pages is enabled](https://forsalebyplus.github.io/Ben-And-Wicks-Design-System/mechanical.html) · [Developer specification](docs/MECHANICAL_STUDIO.md)
+
+The original approved button stays unchanged. The new studio extends its physical design philosophy to circular buzzers and rotating answer plates: five face colors, five fixed metal bezels, slow diffused lighting, server-controlled ready/pending/won/locked states, and a mechanical 520 ms panel flip.
+
+```js
+import { createBuzzer, createAnswerPanel } from './web/mechanical.js';
+const buzzer = createBuzzer({
+  face: 'ruby', bezel: 'gold', state: 'ready',
+  onBuzz: () => {
+    buzzer.update({state: 'pending'});
+    sendBuzzIntent();
+  }
+});
+const panel = createAnswerPanel({rank: 1});
+mount.append(buzzer.element, panel.element);
+// After authoritative public events:
+buzzer.update({state: 'won'});
+panel.update({revealed: true, answer: 'PIZZA', points: 28});
+```
+
+Load `web/mechanical.css` alongside the module. The standalone demo includes both. These are procedural visual candidates, not replacement production artwork. The original MTR artwork remains the reference; native integration, browser execution and visual approval remain release gates. Run `python tools/test_mechanical.py` for the included browser checks.
 
 ## Try the demo
 

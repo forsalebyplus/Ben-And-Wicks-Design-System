@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ben&amp;Wicks Mechanical Studio</title><style>/* Ben&Wicks Mechanical UI — original procedural material study. No external assets. */
+.bw-buzzer,.bw-answer{box-sizing:border-box;isolation:isolate;position:relative;font-family:system-ui,sans-serif}
+.bw-buzzer{--hot:#ff363d;--mid:#ce071b;--deep:#57020a;--light:#ffb9b5;--rim:conic-gradient(from 12deg,#b77b22,#fff3b5 11%,#d29c42 21%,#68400c 32%,#ffdc83 44%,#be8328 56%,#fff2af 65%,#8a5413 78%,#edbe61 90%,#b77b22);display:block;width:min(100%,var(--diameter,260px));aspect-ratio:1;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bw-buzzer[data-face=sapphire]{--hot:#269cff;--mid:#075ec7;--deep:#041d53;--light:#b9e9ff}
+.bw-buzzer[data-face=emerald]{--hot:#43e66c;--mid:#0b9a42;--deep:#053c1d;--light:#bfffca}
+.bw-buzzer[data-face=violet]{--hot:#c76bff;--mid:#8429c7;--deep:#3d0a61;--light:#e9c8ff}
+.bw-buzzer[data-face=gold]{--hot:#ffd66b;--mid:#d98d10;--deep:#653507;--light:#fff1be}
+.bw-buzzer[data-bezel=chrome]{--rim:conic-gradient(from 12deg,#78818b,#fff 11%,#c4ccd5 21%,#333b44 32%,#f1f5fa 44%,#89939e 56%,#fff 65%,#414b55 78%,#d6e0e8 90%,#78818b)}
+.bw-buzzer[data-bezel=rose]{--rim:conic-gradient(from 12deg,#aa6250,#ffe7d8 11%,#dd9882 21%,#71392e 32%,#ffd1bd 44%,#c27f6c 56%,#ffebdd 65%,#865043 78%,#edb19c 90%,#aa6250)}
+.bw-buzzer[data-bezel=bronze]{--rim:conic-gradient(from 12deg,#8b5d32,#efc18a 11%,#b5824b 21%,#49301a 32%,#deb17a 44%,#996c3e 56%,#f2ca94 65%,#664222 78%,#c59662 90%,#8b5d32)}
+.bw-buzzer[data-bezel=nickel]{--rim:conic-gradient(from 12deg,#525966,#b8c1ce 11%,#727b88 21%,#14171c 32%,#a1aab8 44%,#505763 56%,#c0c7d1 65%,#292d35 78%,#838b98 90%,#525966)}
+.bw-buzzer .bw-halo,.bw-buzzer .bw-rim,.bw-buzzer .bw-well,.bw-buzzer .bw-dome,.bw-buzzer .bw-ring{position:absolute;display:block;border-radius:50%;pointer-events:none}
+.bw-buzzer .bw-halo{inset:3%;background:var(--hot);filter:blur(19px);opacity:.16;z-index:-1;animation:bw-buzzer-breathe 8.2s ease-in-out infinite}
+.bw-buzzer .bw-rim{inset:0;background:var(--rim);box-shadow:0 7px 10px #000b,0 15px 30px #0008,inset 0 2px 2px #fff9,inset 0 -3px 5px #000a;border:1px solid #e8c982}
+.bw-buzzer .bw-rim::after{content:"";position:absolute;inset:2.2%;border-radius:50%;border:1px solid #fff7;box-shadow:inset 0 0 5px #fff3}
+.bw-buzzer .bw-well{inset:8.3%;background:linear-gradient(155deg,#60514c,#171216 32%,#050408 54%,#393039 78%,#100b0e);box-shadow:inset 0 5px 9px #000e,0 0 0 1px #2a1706,0 1px 2px #fff7}
+.bw-buzzer .bw-dome{inset:13%;background:radial-gradient(ellipse at 45% 34%,var(--hot),var(--mid) 48%,var(--deep) 85%);box-shadow:inset 0 2px 3px var(--light),inset 0 -5px 12px #0008,inset 0 0 5px var(--hot),0 3px 5px #000c;transition:transform 145ms ease-out,filter 145ms ease-out;overflow:hidden}
+.bw-buzzer .bw-dome::before{content:"";position:absolute;inset:3%;border-radius:50%;background:radial-gradient(ellipse at 38% 22%,var(--light),transparent 45%);filter:blur(9px);opacity:.27;animation:bw-buzzer-surface 8.2s ease-in-out infinite}
+.bw-buzzer .bw-dome::after{content:"";position:absolute;inset:6% 9% 38%;border-radius:50%;background:linear-gradient(160deg,#fff8,transparent 48%);filter:blur(4px);opacity:.28;transform:rotate(-22deg)}
+.bw-buzzer .bw-ring{inset:10.1%;border:2px solid var(--hot);opacity:.10;box-shadow:0 0 8px var(--hot),inset 0 0 9px var(--hot);transition:opacity 180ms}
+.bw-buzzer[data-held=true] .bw-dome{transform:scale(.94);filter:brightness(.78);transition-duration:70ms}
+.bw-buzzer[data-state=pending] .bw-ring{opacity:.55}
+.bw-buzzer[data-state=won] .bw-ring{opacity:1}
+.bw-buzzer[data-state=won] .bw-halo{opacity:.55;animation:none}
+.bw-buzzer[data-state=won] .bw-dome{filter:brightness(1.2)}
+.bw-buzzer[data-state=locked] .bw-dome,.bw-buzzer[data-state=idle] .bw-dome{filter:brightness(.46) saturate(.65)}
+.bw-buzzer[data-state=locked] .bw-halo,.bw-buzzer[data-state=idle] .bw-halo,.bw-buzzer[data-glow=false] .bw-halo{opacity:0;animation:none}
+.bw-buzzer[data-state=locked] .bw-dome::before,.bw-buzzer[data-state=idle] .bw-dome::before,.bw-buzzer[data-state=pending] .bw-dome::before,.bw-buzzer[data-state=won] .bw-dome::before,.bw-buzzer[data-glow=false] .bw-dome::before{animation:none;opacity:.2}
+.bw-buzzer[data-state=pending] .bw-halo{animation:none;opacity:.25}
+.bw-buzzer[aria-disabled=true]{cursor:default}
+.bw-buzzer:focus-visible{outline:2px solid #fff2b6;outline-offset:6px}
+@keyframes bw-buzzer-breathe{0%,100%{opacity:.12}50%{opacity:.36}}
+@keyframes bw-buzzer-surface{0%,100%{opacity:.18}50%{opacity:.48}}
+/* The optional skin consists of separately aligned original bezel and dome art. Never scale the bezel. */
+.bw-buzzer[data-skinned=true] .bw-rim{background:var(--housing-art) center/100% 100% no-repeat;border:0;box-shadow:none}
+.bw-buzzer[data-skinned=true] .bw-rim::after,.bw-buzzer[data-skinned=true] .bw-well{display:none}
+.bw-buzzer[data-skinned=true] .bw-dome{background:var(--dome-art) center/100% 100% no-repeat;box-shadow:none}
+.bw-answer{--panel-gold:linear-gradient(180deg,#fff0b4 0%,#b67a24 8%,#65400a 20%,#c49138 86%,#ffe1a0 94%,#875318 100%);width:100%;max-width:560px;height:clamp(72px,15vw,100px);border-radius:17px;padding:8px;background:var(--panel-gold);box-shadow:0 7px 15px #000b,0 0 24px #df9f2922;perspective:750px}
+.bw-answer .bw-answer-well{position:absolute;inset:7px;border-radius:10px;background:#13090b;box-shadow:inset 0 4px 10px #000}
+.bw-answer .bw-answer-rotor{position:absolute;inset:11px;border-radius:8px;transform-style:preserve-3d;transition:transform 520ms cubic-bezier(.45,.05,.25,1)}
+.bw-answer[data-revealed=true] .bw-answer-rotor{transform:rotateX(-180deg)}
+.bw-answer .bw-answer-side{box-sizing:border-box;position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 1px 2px #fff5,inset 0 -4px 7px #0008}
+.bw-answer .bw-answer-front{background:linear-gradient(165deg,#731b27,#390811 55%,#5b1721);color:#ffe1a0;font:bold clamp(28px,5vw,38px) Georgia,serif}
+.bw-answer .bw-answer-back{transform:rotateX(180deg);background:linear-gradient(165deg,#fff0be,#d5aa51 45%,#a87824);color:#351805;font-size:clamp(14px,3.7vw,22px);font-weight:800;justify-content:space-between;padding:0 16px;gap:12px}
+.bw-answer .bw-answer-text{min-width:0;overflow-wrap:anywhere;text-align:left;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bw-answer .bw-answer-points{flex:none;border-left:1px solid #81501a66;padding-left:14px;font-size:clamp(20px,4.5vw,30px);font-variant-numeric:tabular-nums}
+.bw-answer .bw-answer-side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff2,transparent 32%,transparent 70%,#0002);pointer-events:none}
+.bw-answer[data-motion=false] .bw-answer-rotor{transition:none}
+@media(prefers-reduced-motion:reduce){.bw-buzzer .bw-halo,.bw-buzzer .bw-dome::before{animation:none}.bw-buzzer .bw-dome,.bw-buzzer .bw-ring,.bw-answer .bw-answer-rotor{transition:none}}
+
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#40151d,#16070b 62%);color:#f6e7cb;font:15px/1.5 system-ui,sans-serif;min-height:100vh}header{max-width:1160px;margin:auto;padding:40px 24px 20px}header span,.eyebrow{color:#d6ad69;letter-spacing:2px;font-size:11px;font-weight:700}h1,h2{font-family:Georgia,serif;margin:8px 0;color:#ffe5ad}h1{font-size:clamp(32px,6vw,50px)}h2{font-size:26px}p{color:#d5bfaa;margin:8px 0 16px}a{color:#edca88}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1160px;margin:auto;padding:10px 24px 30px}section{min-width:0;padding:24px;border:1px solid #90653966;border-radius:18px;background:#240c11c9}.demo{display:grid;justify-items:center;align-content:center;min-height:330px;padding:24px 10px;background:radial-gradient(ellipse at center,#3c171e,#10080b);border:1px solid #90653944;border-radius:12px;margin:20px 0}.demo #buzzmount{width:100%;display:grid;place-items:center}.status{font-size:12px;letter-spacing:1px;color:#e6c78e;margin-top:22px;text-align:center}.panel-demo{min-height:330px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fields label{display:grid;gap:5px;color:#d7bf9b;font-size:12px}.fields .wide{grid-column:1/-1}select,input:not([type=checkbox]){width:100%;min-width:0;padding:10px;border-radius:8px;border:1px solid #926b42;background:#1c0b10;color:#ffe5b6;font:inherit}.check{display:flex;align-items:center;gap:8px;margin:16px 0;color:#d7bf9b}.utility{background:#44241b;color:#ffe6ad;border:1px solid #b3894c;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:600}.utility:focus-visible{outline:2px solid #fff1be;outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#100609;border:1px solid #624323;border-radius:8px;font-size:12px;color:#e5c797;min-height:85px}footer{max-width:1160px;margin:auto;padding:0 24px 30px;color:#bfa78a;font-size:12px}@media(max-width:760px){main{grid-template-columns:1fr;padding:8px 14px 24px}section{padding:17px}header{padding:24px 18px 10px}.demo{min-height:290px}.panel-demo{min-height:170px}}</style></head><body><header><span>BEN&amp;WICKS / DESIGN SYSTEM</span><h1>Mechanical Studio</h1><p>Production-grade interaction studies · v1.1 candidate</p><nav><a href="index.html">Original button lab</a> · <a href="https://github.com/forsalebyplus/Ben-And-Wicks-Design-System">Source &amp; documentation</a></nav></header>
+<main><section><div class="eyebrow">01 / MECHANICAL CONTROLS</div><h2>The contestant buzzer</h2><p>The metal housing remains fixed. Only the glass-like dome depresses. A slow feathered light gives the control depth; the game server determines the outcome.</p><div class="demo"><div id="buzzmount"></div><div id="status" role="status" class="status">READY — press to buzz</div></div><div class="fields"><label>Face<select id="face"><option value="ruby">Ruby</option><option value="sapphire">Sapphire</option><option value="emerald">Emerald</option><option value="gold">Gold</option><option value="violet">Violet</option></select></label><label>Bezel<select id="bezel"><option value="gold">Gold</option><option value="rose">Rose gold</option><option value="chrome">Chrome</option><option value="bronze">Bronze</option><option value="nickel">Black nickel</option></select></label><label>Server state<select id="state"><option value="ready">Ready</option><option value="idle">Idle</option><option value="pending">Pending</option><option value="won">Won</option><option value="locked">Locked out</option></select></label><label>Demo outcome<select id="outcome"><option value="won">Won</option><option value="locked">Locked out</option></select></label></div><label class="check"><input id="glow" type="checkbox" checked> Slow ambient glow</label><button class="utility" id="reset">Arm again</button><pre id="buzzcode"></pre><button class="utility" id="copyBuzz">Copy example</button></section>
+<section><div class="eyebrow">02 / MECHANICAL DISPLAYS</div><h2>The answer panel</h2><p>A stationary metal frame surrounds a two-sided rotating answer plate. Rank, answer and points remain real text. The sample answer is supplied only at reveal time.</p><div class="demo panel-demo" id="panelmount"></div><div class="fields"><label>Rank<input id="rank" type="number" min="1" max="8" value="1"></label><label>Points<input id="points" type="number" min="0" max="100" value="28"></label><label class="wide">Example answer<input id="answer" maxlength="65" value="PIZZA"></label></div><label class="check"><input id="motion" type="checkbox" checked> Mechanical flip motion</label><button id="reveal" class="utility">Reveal answer</button><pre id="panelcode"></pre><button class="utility" id="copyPanel">Copy example</button></section></main><footer>Original CSS and JavaScript · No runtime libraries or external images · Candidate visuals; native device and actual MTR artwork validation remain release gates.</footer><script>/** No runtime dependencies. Visual controls only; game state belongs to the caller. */
+const FACES=new Set(['ruby','sapphire','emerald','violet','gold']);
+const BEZELS=new Set(['gold','rose','chrome','bronze','nickel']);
+const STATES=new Set(['idle','ready','pending','won','locked']);
+function make(tag,cls){const e=document.createElement(tag);e.className=cls;return e}
+function decoration(cls){const e=make('span',cls);e.setAttribute('aria-hidden','true');return e}
+function cssUrl(value){return 'url('+JSON.stringify(String(value))+')'}
+/** onBuzz fires on intentional press-in, not on animation completion. Caller decides who wins. */
+function createBuzzer(initial={}){
+ const el=make('button','bw-buzzer');el.type='button';
+ for(const c of ['bw-halo','bw-rim','bw-well','bw-dome','bw-ring'])el.append(decoration(c));
+ let o={face:'ruby',bezel:'gold',state:'ready',label:'Buzz in',glow:true,...initial};
+ function clear(){el.dataset.held='false'}
+ function update(patch={}){
+  o={...o,...patch};const state=STATES.has(o.state)?o.state:'idle';
+  el.dataset.state=state;el.dataset.face=FACES.has(o.face)?o.face:'ruby';el.dataset.bezel=BEZELS.has(o.bezel)?o.bezel:'gold';el.dataset.glow=String(o.glow!==false);
+  el.setAttribute('aria-label',o.label+' — '+state);el.setAttribute('aria-disabled',String(state!=='ready'));
+  if(state==='idle'||state==='locked'||state==='won')clear();
+  const skinned=Boolean(o.housingArt&&o.domeArt);el.dataset.skinned=String(skinned);
+  if(skinned){el.style.setProperty('--housing-art',cssUrl(o.housingArt));el.style.setProperty('--dome-art',cssUrl(o.domeArt))}
+  else{el.style.removeProperty('--housing-art');el.style.removeProperty('--dome-art')}
+ }
+ function activate(){if(el.dataset.state!=='ready')return;el.dataset.held='true';o.onBuzz?.()}
+ el.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0||el.dataset.state!=='ready')return;el.setPointerCapture?.(e.pointerId);activate()});
+ for(const ev of ['pointerup','pointercancel','lostpointercapture','blur'])el.addEventListener(ev,clear);
+ el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)activate()}});
+ el.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();clear()}});
+ // Screen-reader/programmatic click fallback; ordinary pointer clicks must not dispatch again.
+ el.addEventListener('click',e=>{if(e.detail===0&&el.dataset.held!=='true'){activate();clear()}});
+ update();return {element:el,update};
+}
+/** Only supply answer and points after the authoritative public reveal. */
+function createAnswerPanel(initial={}){
+ const el=make('div','bw-answer');el.setAttribute('role','group');
+ const well=decoration('bw-answer-well'),rotor=decoration('bw-answer-rotor'),front=make('span','bw-answer-side bw-answer-front'),back=make('span','bw-answer-side bw-answer-back'),answer=make('span','bw-answer-text'),points=make('span','bw-answer-points');
+ back.append(answer,points);rotor.append(front,back);el.append(well,rotor);
+ let o={rank:1,revealed:false,motion:true};
+ function update(patch={}){
+  o={...o,...patch};const show=o.revealed===true;
+  // Never keep unrevealed answer data in this component's state or DOM.
+  if(!show){delete o.answer;delete o.points}
+  front.textContent=String(o.rank);answer.textContent=show?String(o.answer??''):'';points.textContent=show?String(o.points??''):'';
+  el.dataset.revealed=String(show);el.dataset.motion=String(o.motion!==false);
+  el.setAttribute('aria-label',show?'Answer '+o.rank+': '+answer.textContent+', '+points.textContent+' points':'Answer '+o.rank+', concealed');
+ }
+ update(initial);return {element:el,update};
+}
+
+
+const $=id=>document.getElementById(id);let generation=0, timer;
+const buzzer=createBuzzer({onBuzz:()=>{const n=++generation;setState('pending');clearTimeout(timer);timer=setTimeout(()=>{if(n===generation)setState($('outcome').value)},650)}});
+$('buzzmount').append(buzzer.element);
+function renderBuzz(){const o={face:$('face').value,bezel:$('bezel').value,state:$('state').value,glow:$('glow').checked};buzzer.update(o);$('status').textContent=({ready:'READY — press to buzz',idle:'IDLE — not armed',pending:'PENDING — waiting for the server',won:'WON — server confirmed',locked:'LOCKED OUT — another player won'})[o.state];$('buzzcode').textContent='const buzzer = createBuzzer('+JSON.stringify(o,null,2).slice(0,-1)+',\n  "onBuzz": sendBuzz\n});';$('buzzcode').textContent=$('buzzcode').textContent.replace('\n,',',')}
+function setState(state){$('state').value=state;renderBuzz()}
+for(const id of ['face','bezel','glow'])$(id).addEventListener('change',renderBuzz);
+$('state').addEventListener('change',()=>{generation++;clearTimeout(timer);renderBuzz()});
+$('reset').onclick=()=>{generation++;clearTimeout(timer);setState('ready')};
+renderBuzz();
+const panel=createAnswerPanel();$('panelmount').append(panel.element);let revealed=false;
+function renderPanel(){const o={rank:Math.min(8,Math.max(1,Number($('rank').value)||1)),revealed,motion:$('motion').checked,...(revealed?{answer:$('answer').value,points:Math.min(100,Math.max(0,Number($('points').value)||0))}:{})};panel.update(o);$('reveal').textContent=revealed?'Conceal answer':'Reveal answer';$('panelcode').textContent='panel.update('+JSON.stringify(o,null,2)+');'}
+$('reveal').onclick=()=>{revealed=!revealed;renderPanel()};for(const id of ['rank','points','answer','motion'])$(id).addEventListener('input',renderPanel);renderPanel();
+for(const [id,source] of [['copyBuzz','buzzcode'],['copyPanel','panelcode']])$(id).onclick=async()=>{try{await navigator.clipboard.writeText($(source).textContent);$(id).textContent='Copied'}catch{const range=document.createRange();range.selectNodeContents($(source));getSelection().removeAllRanges();getSelection().addRange(range);$(id).textContent='Selected — copy manually'}};
+</script></body></html>
