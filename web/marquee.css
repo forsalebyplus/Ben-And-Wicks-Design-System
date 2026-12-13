@@ -16,3 +16,10 @@
 @keyframes bw-marquee-breathe{0%,100%{opacity:calc(.42 + var(--glow)*.22)}50%{opacity:calc(.42 + var(--glow)*.58)}}
 @keyframes bw-marquee-travel{0%,100%{opacity:calc(.42 + var(--glow)*.22)}18%{opacity:calc(.42 + var(--glow)*.58)}40%,78%{opacity:calc(.42 + var(--glow)*.22)}}
 @media(prefers-reduced-motion:reduce){.bw-marquee .bw-lamp{animation:none!important}}@media(forced-colors:active){.bw-marquee .bw-marquee-text{color:CanvasText;background:Canvas}.bw-marquee .bw-lamp{filter:none;animation:none}}
+
+/* Marquee is the deliberate theatrical exception: larger glass lamps, warm halo, deeper trim. */
+.bw-marquee[data-presence=showtime] .bw-lamp{filter:drop-shadow(0 0 3px var(--lamp)) drop-shadow(0 0 calc(5px + 5px*var(--glow)) var(--lamp));}
+.bw-marquee[data-presence=showtime] .bw-lamp-core{opacity:.85}
+.bw-marquee[data-presence=showtime] .bw-marquee-title{text-shadow:0 2px 2px #0005}
+.bw-marquee[data-presence=showtime][data-effect=off] .bw-lamp{filter:none}
+.bw-marquee[data-presence=showtime][data-effect=off] .bw-lamp-core{opacity:.13}

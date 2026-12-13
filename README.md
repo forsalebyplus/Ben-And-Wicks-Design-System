@@ -1,6 +1,6 @@
 # Ben&Wicks Design System
 
-**Mechanical UI • v1.7 candidate (approved button v1.0.0 preserved)**
+**Mechanical UI • v1.8 candidate (approved button v1.0.0 preserved)**
 
 A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind The Room is the first consumer. The signature gold control is modeled after a physical illuminated casino button: a fixed metallic bezel, recessed housing, independently moving cap, and slow, feathered light.
 
@@ -8,7 +8,11 @@ A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind 
 
 **Digital entertainment. Physical craftsmanship.** · [Design philosophy](docs/EXPERIENCE_ENGINE.md)
 
-## New: Marquee Studio (v1.7 candidate)
+## Adaptive code entry and Showtime marquees (v1.8 candidate)
+
+The [Extended Form Studio](pickers.html) now supports adaptive 4–8 character room-code cards; the [Marquee Studio](marquees.html) adds a richer Showtime presence option. Both retain prior modes. Browser and native validation pending.
+
+## Marquee Studio (v1.7 candidate)
 
 [Marquee Studio](marquees.html) · [Developer specification](docs/MARQUEES.md)
 

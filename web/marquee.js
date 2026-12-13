@@ -10,21 +10,21 @@ export function createMarquee(initial={}){
  const frame=svg('path',{'stroke-linejoin':'round'}),rim=svg('path',{fill:'none',stroke:'#e1d4bb','stroke-opacity':.25,'stroke-width':1.1,'stroke-linejoin':'round'}),inset=svg('path',{fill:'none',stroke:'#100e12','stroke-linejoin':'round'}),track=svg('path',{fill:'none',stroke:'#161318','stroke-linejoin':'round'}),accent=svg('path',{fill:'none',stroke:'#bfa775','stroke-opacity':.48,'stroke-width':1,'stroke-linejoin':'round'}),bulbs=svg('g');
  s.append(frame,rim,inset,track,accent,bulbs);
  const text=el('div','bw-marquee-text'),title=el('div','bw-marquee-title'),subtitle=el('div','bw-marquee-subtitle');text.append(title,subtitle);element.append(s,text);
- let o={title:'MIND THE ROOM',subtitle:'THE FINAL FIVE',shape:'classic',border:'bulbs',bezel:'gold',face:'burgundy',light:'warm',effect:'steady',brightness:.75,spacing:24,cycleMs:8200,paused:false,type:'theatrical',...initial},layout='';
+ let o={title:'MIND THE ROOM',subtitle:'THE FINAL FIVE',shape:'classic',border:'bulbs',bezel:'gold',face:'burgundy',light:'warm',effect:'steady',brightness:.75,spacing:24,cycleMs:8200,paused:false,presence:'restrained',type:'theatrical',...initial},layout='';
  function stops(node,colors,offsets){node.replaceChildren(...colors.map((c,i)=>svg('stop',{offset:offsets[i],'stop-color':c})))}
  function update(patch={}){
   o={...o,...patch};const shape=own(SHAPES,o.shape,'classic'),border=['bulbs','double','inlay','plain','edge'].includes(o.border)?o.border:'bulbs',bezel=own(METALS,o.bezel,'gold'),f=own(FACES,o.face,'burgundy'),color=own(LIGHTS,o.light,'warm'),effect=['off','steady','breathe','chase','alternate'].includes(o.effect)?o.effect:'steady',spacing=bounded(o.spacing,18,46,24),cycle=bounded(o.cycleMs,5000,20000,8200),glow=bounded(o.brightness,0,1,.75);
-  const path=SHAPES[shape],a=FACES[f];stops(metal,METALS[bezel],[0,.23,.48,.84,1]);stops(face,a.slice(0,4),[0,.34,.88,1]);for(const p of [frame,rim,inset,track,accent])p.setAttribute('d',path);
-  frame.setAttribute('fill','url(#'+id+'-face)');frame.setAttribute('stroke','url(#'+id+'-metal)');frame.setAttribute('stroke-width',border==='plain'?8:border==='edge'?11:26);
-  inset.setAttribute('stroke-width',border==='bulbs'||border==='double'?17:border==='inlay'?11:0);
-  track.setAttribute('stroke-width',border==='bulbs'?14:0);track.setAttribute('stroke',border==='bulbs'?'#201b1b':'transparent');
+  const show=o.presence==='showtime',path=SHAPES[shape],a=FACES[f];element.dataset.presence=show?'showtime':'restrained';stops(metal,METALS[bezel],[0,.23,.48,.84,1]);stops(face,a.slice(0,4),[0,.34,.88,1]);for(const p of [frame,rim,inset,track,accent])p.setAttribute('d',path);
+  frame.setAttribute('fill','url(#'+id+'-face)');frame.setAttribute('stroke','url(#'+id+'-metal)');frame.setAttribute('stroke-width',border==='plain'?8:border==='edge'?11:show?32:26);
+  inset.setAttribute('stroke-width',border==='bulbs'||border==='double'?(show?21:17):border==='inlay'?11:0);
+  track.setAttribute('stroke-width',border==='bulbs'?(show?18:14):0);track.setAttribute('stroke',border==='bulbs'?'#201b1b':'transparent');
   rim.setAttribute('stroke-width',border==='plain'?1:1.2);
   accent.setAttribute('stroke',border==='edge'&&effect!=='off'?LIGHTS[color]:'#bfa775');accent.setAttribute('stroke-opacity',border==='edge'?String(.2+glow*.8):border==='double'||border==='inlay'?'.8':'0');accent.setAttribute('stroke-width',border==='edge'?3:1.6);
-  const key=[shape,border,spacing,cycle,effect].join(':');
+  const key=[shape,border,spacing,cycle,effect,show].join(':');
   if(layout!==key){layout=key;bulbs.replaceChildren();if(border==='bulbs'){
    // Geometry is computed from the actual outline path. SVG path geometry is supported in modern browsers.
    const length=frame.getTotalLength(),count=Math.max(12,Math.min(100,Math.round(length/spacing)));
-   for(let i=0;i<count;i++){const p=frame.getPointAtLength(length*i/count),group=svg('g'),socket=svg('circle',{cx:p.x,cy:p.y,r:5.9,fill:'#100e11',stroke:'#9b886b','stroke-width':.65}),lamp=svg('circle',{cx:p.x,cy:p.y,r:3.7,class:'bw-lamp'}),core=svg('circle',{cx:p.x-.65,cy:p.y-.85,r:1.05,class:'bw-lamp-core'});lamp.style.setProperty('--delay',((effect==='alternate'?i%2/2:i/count)*-cycle)+'ms');group.append(socket,lamp,core);bulbs.append(group)}
+   for(let i=0;i<count;i++){const p=frame.getPointAtLength(length*i/count),group=svg('g'),socket=svg('circle',{cx:p.x,cy:p.y,r:show?7.4:5.9,fill:'#100e11',stroke:'#9b886b','stroke-width':.65}),lamp=svg('circle',{cx:p.x,cy:p.y,r:show?5.2:3.7,class:'bw-lamp'}),core=svg('circle',{cx:p.x-.65,cy:p.y-.85,r:show?1.45:1.05,class:'bw-lamp-core'});lamp.style.setProperty('--delay',((effect==='alternate'?i%2/2:i/count)*-cycle)+'ms');group.append(socket,lamp,core);bulbs.append(group)}
   }}
   element.dataset.effect=effect;element.dataset.paused=String(o.paused===true);element.dataset.type=['theatrical','broadcast','modern'].includes(o.type)?o.type:'theatrical';element.style.setProperty('--lamp',LIGHTS[color]);element.style.setProperty('--glow',String(glow));element.style.setProperty('--cycle',cycle+'ms');element.style.setProperty('--ink',a[4]);title.textContent=String(o.title??'');subtitle.textContent=String(o.subtitle??'');
  }

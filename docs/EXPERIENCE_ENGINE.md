@@ -19,3 +19,5 @@ Each component ships with original source, reusable tokens, configurable props, 
 See [Inclusive multisensory design contract](ACCESSIBILITY.md) and [Sonic identity](SONIC_IDENTITY.md). Accessibility is a release gate, not a theme or a certification.
 
 **The interface should feel engineered, not decorated.** The approved gold button and restrained audio monitor establish mechanical and instrumentation benchmarks.
+
+Marquees are the intentional theatrical exception to visual restraint. Give stage presentation richer light and physical presence; keep functional controls and operator instrumentation disciplined. Never trade accessibility for spectacle.

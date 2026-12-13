@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8 candidate
+- Adaptive 4–8 room-code entry with one extra slot until maximum, paste, contraction and explicit submission contract.
+- Showtime marquee option with larger lamps and richer depth, preserving slow motion and reduced-motion support.
+
 ## 1.7 candidate
 - Configurable marquee profiles, border materials and slow decorative illumination.
 - Standalone studio, reusable vector component, tokens, docs and browser test script.

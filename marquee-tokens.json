@@ -127,6 +127,11 @@
     "effect": "steady",
     "spacing": 24,
     "brightness": 0.75,
-    "cycleMs": 8200
-  }
+    "cycleMs": 8200,
+    "presence": "restrained"
+  },
+  "presence": [
+    "restrained",
+    "showtime"
+  ]
 }

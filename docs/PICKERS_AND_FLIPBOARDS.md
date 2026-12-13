@@ -24,3 +24,9 @@ status.update({reversed:true});
 ```
 
 Load web/materials.css and web/flipboards.css. Split-flap has independently masked upper/lower glyphs, stationary housing, center hinge, old top folding down and new lower half following; only changed characters animate. Full-card rotates around its vertical axis. Existing answer panel remains horizontal-axis whole plate flip. Reduced-motion bypasses split-flap and disables CSS full-card transition. Rapid updates cancel previous animation and settle to latest caller value; no authoritative clock, score, or code logic inside. Accessible image label changes without a live announcement each second. Time and counters should use stable widths and server-authoritative values where relevant. Do not apply text-dependent animation to passwords or unconfirmed answers. The new effect is inspired by TuneTheRoom's lock-screen interaction, not an extraction or verification of that app's code; TuneTheRoom is unchanged. Native parity, browser and real assistive-technology tests remain release gates.
+
+## Adaptive room-code entry
+
+`createGameCode({adaptive:true,minLength:4,maxLength:8,placeholder:'none',onChange:(value,eligible)=>{ /* enable explicit Join when eligible */ }})`
+
+Starts at four cards; when the current row fills, reveals one additional empty card up to eight. Deletion contracts the row; paste expands it directly. Fixed-length mode is preserved. A 4–8-character value is only length-eligible, never verified as an existing room. Do not auto-submit on the fourth character; provide explicit Join or Enter handling and server-side validation. Placeholder cards are not input values. Touch, keyboard and screen-reader testing remain required.

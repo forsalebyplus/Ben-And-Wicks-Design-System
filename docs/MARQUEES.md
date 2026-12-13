@@ -22,3 +22,7 @@ All decorative SVG is aria-hidden; text is exposed once. Motion can be paused by
 
 ## Browser checks
 Run `python tools/test_marquee.py` with Playwright Chromium. Verify profile and border changes, off state, pause, text and reduced-motion. Test actual rendering on tvOS, Android, iOS and web before production. GitHub Pages hosting is not verified.
+
+## Showtime presence
+
+`presence:'showtime'` increases frame depth, bulb diameter, glass highlights and diffuse halo. The default remains restrained; the studio selects Showtime to demonstrate the theatrical exception. The marquee may be more expressive than mechanical controls and operator instrumentation. Emphasis comes from physical scale, warm light and contrast, not fast flashing. Existing slow animation limits, explicit off/pause and reduced-motion support remain.
