@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const src=await readFile(new URL('../web/advanced-forms.js',import.meta.url),'utf8');
+const {searchOptions,isLocalDate,validateRange,normalizeHex,reorderItems}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+assert.equal(isLocalDate('2024-02-29'),true);assert.equal(isLocalDate('2026-02-29'),false);
+assert.equal(validateRange('2026-12-20','2026-12-13'),'End date must be on or after start date.');
+assert.equal(validateRange('2026-12-13','2026-12-20'), '');
+assert.equal(normalizeHex('#abc123'),'#ABC123');assert.equal(normalizeHex('#abc'),null);
+const items=[{id:'a',label:'Atlas'},{id:'b',label:'Nova'}];assert.equal(searchOptions(items,'nov')[0].id,'b');assert.equal(reorderItems(items,'a',1)[0].id,'b');assert.equal(items[0].id,'a');
+console.log('PASS: date, range, color, search, ordering contracts');

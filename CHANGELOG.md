@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.18 candidate
+- Seven advanced form components with standalone interactive studio and integration examples.
+- Pure date/color/search/order checks and browser test script. Native and device validation pending.
+
 ## 1.17 candidate
 - Six data presentation components: score, player card, leaderboard, stat, sortable table and bar chart.
 - Working data studio with simulated rank updates, empty/reset states, appearance options and six copyable integration examples.
