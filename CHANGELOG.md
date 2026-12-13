@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.20 candidate
+- Consolidated core token registry with distinct legacy material families and opt-in semantic defaults.
+- Layered theme resolver, user preference precedence, TypeScript contracts, JSON schema, generated token module and scoped bridges.
+- Theme Lab uses actual existing components; import/export and production policy inspection. No change to approved button or game artwork.
+- 19 studios indexed; pure core checks passed; browser, native and remaining component migration pending.
+
 ## 1.19 candidate
 - Central Design Studio indexing all 18 existing standalone galleries.
 - Live embedded demos, search, collection filter, viewport preview, source inspector, copy, deep links and readiness inventory.

@@ -1,9 +1,10 @@
 # Studio inventory
 
-Start with [the centralized Design Studio](../studio.html). See [Studio guide](STUDIO.md). All 18 original galleries remain available independently.
+Start with [the centralized Design Studio](../studio.html). See [Studio guide](STUDIO.md). All original galleries remain available independently.
 
 | Studio | Standalone | Reusable source | Documentation |
 |---|---|---|---|
+| Core theme lab | [core.html](../core.html) | web/core.js, web/core.css, core/tokens.json | CORE.md |
 | Mechanical controls | [index.html](../index.html) | web/button.css, web/button.js | INTEGRATION.md |
 | Buzzers / answer panels | [mechanical.html](../mechanical.html) | web/mechanical.css, web/mechanical.js | MECHANICAL_STUDIO.md, INSTRUMENTS.md |
 | LED instruments | [instruments.html](../instruments.html) | web/led.css, web/led.js | INSTRUMENTS.md |

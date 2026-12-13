@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ben&Wicks theme layer",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "appearance": {
+      "type": "string",
+      "enum": [
+        "mechanical",
+        "lowProfile",
+        "minimal"
+      ]
+    },
+    "bezel": {
+      "type": "string",
+      "enum": [
+        "gold",
+        "rose",
+        "chrome",
+        "bronze",
+        "nickel"
+      ]
+    },
+    "buttonFace": {
+      "type": "string",
+      "enum": [
+        "gold",
+        "emerald",
+        "ruby",
+        "sapphire",
+        "violet"
+      ]
+    },
+    "plate": {
+      "type": "string",
+      "enum": [
+        "burgundy",
+        "gold",
+        "ruby",
+        "emerald",
+        "sapphire",
+        "violet",
+        "graphite",
+        "white",
+        "black"
+      ]
+    },
+    "led": {
+      "type": "string",
+      "enum": [
+        "amber",
+        "ruby",
+        "emerald",
+        "sapphire",
+        "ice",
+        "violet"
+      ]
+    },
+    "surface": {
+      "type": "string",
+      "enum": [
+        "smoked",
+        "porcelain"
+      ]
+    },
+    "typography": {
+      "type": "string",
+      "enum": [
+        "classic",
+        "theatrical",
+        "broadcast",
+        "modern"
+      ]
+    },
+    "production": {
+      "type": "string",
+      "enum": [
+        "utility",
+        "polished",
+        "broadcast",
+        "showtime"
+      ]
+    },
+    "glow": {
+      "type": "boolean"
+    },
+    "motion": {
+      "type": "boolean"
+    },
+    "sound": {
+      "type": "boolean"
+    },
+    "haptics": {
+      "type": "boolean"
+    },
+    "lighting": {
+      "type": "boolean"
+    }
+  }
+}

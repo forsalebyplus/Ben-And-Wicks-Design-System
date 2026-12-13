@@ -14,7 +14,7 @@ try:
   errors=[]
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_port}/studio.html')
-  expect(page.locator('#title')).to_have_text('Mechanical controls')
+  expect(page.locator('#title')).to_have_text('Core theme lab')
   page.locator('#search').fill('fader')
   page.locator('[data-studio=production]').click()
   expect(page.locator('#title')).to_have_text('Production console')
@@ -23,7 +23,7 @@ try:
   expect(page.locator('iframe')).to_have_count(0)
   expect(page.locator('#code')).not_to_be_empty()
   page.get_by_role('button',name='Readiness').click()
-  expect(page.locator('#auditrows tr')).to_have_count(18)
+  expect(page.locator('#auditrows tr')).to_have_count(19)
   assert not errors,errors
   b.close()
 finally:

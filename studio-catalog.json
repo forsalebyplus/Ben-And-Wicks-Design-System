@@ -1,5 +1,35 @@
 [
   {
+    "id": "core",
+    "title": "Core theme lab",
+    "group": "Foundations",
+    "preview": "core.html",
+    "components": [
+      "Theme configuration",
+      "Material tokens",
+      "Appearance",
+      "Typography roles",
+      "Production profiles",
+      "JSON import/export",
+      "User preferences"
+    ],
+    "status": "opt-in core bridges; prior galleries unchanged",
+    "files": [
+      "core/tokens.json",
+      "core/theme.schema.json",
+      "web/core.js",
+      "web/core.d.ts",
+      "web/core.css",
+      "web/core-tokens.js",
+      "docs/CORE.md",
+      "tools/generate_core.mjs",
+      "tools/test_core.mjs",
+      "tools/test_core.py"
+    ],
+    "native": "Shared contract only; native rendering pending",
+    "browser": "Pure core checks passed; browser/device validation pending"
+  },
+  {
     "id": "button",
     "title": "Mechanical controls",
     "group": "Controls",

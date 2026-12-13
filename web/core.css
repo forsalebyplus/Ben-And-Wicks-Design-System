@@ -1,0 +1,9 @@
+/* Opt-in adapters: load AFTER existing component CSS. Approved button.css is unchanged. */
+.bw-core.bw-core-data{--bw-rim:var(--bw-core-rim);--bw-accent:var(--bw-core-accent);--bw-surface:var(--bw-core-panel);--bw-ink:var(--bw-core-ink);--bw-muted:var(--bw-core-muted);--bw-depth:var(--bw-core-border);--bw-shadow:var(--bw-core-shadow)}
+.bw-core.bw-core-form{--rim:var(--bw-core-rim);--accent:var(--bw-core-accent);--surface:var(--bw-core-panel);--well:var(--bw-core-well);--well-ink:var(--bw-core-well-ink);--ink:var(--bw-core-ink);--muted:var(--bw-core-muted);--edge:var(--bw-core-border);--shadow:var(--bw-core-shadow);font-family:var(--bw-font-utility);color-scheme:var(--bw-core-scheme)}
+.bw-core.bw-core-form .bw-af-input{min-height:var(--bw-core-touch);border-radius:var(--bw-core-radius)}
+.bw-core.bw-core-form .bw-af-note[data-state=error]{color:var(--bw-core-error)}
+.bw-core.bw-core-form .bw-af-note[data-state=success]{color:var(--bw-core-success)}
+.bw-core.bw-core-form :is(button,input,select):focus-visible,.bw-core.bw-core-data :is(button,input,select):focus-visible{outline-color:var(--bw-core-focus)}
+.bw-core[data-bw-core-motion=false] .bw-control:before,.bw-core[data-bw-core-motion=false] .bw-cap:before,.bw-core[data-bw-core-motion=false] .bw-spin{animation:none}
+.bw-core[data-bw-core-motion=false] .bw-cap,.bw-core[data-bw-core-motion=false] .bw-knob,.bw-core[data-bw-core-motion=false] .bw-bar-fill{transition:none}

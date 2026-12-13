@@ -1,6 +1,6 @@
 # Ben&Wicks Design System
 
-**Mechanical UI • v1.19 candidate (approved button v1.0.0 preserved)**
+**Mechanical UI • v1.20 candidate (approved button v1.0.0 preserved)**
 
 A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind The Room is the first consumer. The signature gold control is modeled after a physical illuminated casino button: a fixed metallic bezel, recessed housing, independently moving cap, and slow, feathered light.
 
@@ -8,9 +8,13 @@ A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind 
 
 **Digital entertainment. Physical craftsmanship.** · [Design philosophy](docs/EXPERIENCE_ENGINE.md)
 
+## Ben&Wicks Core (v1.20 candidate)
+
+[Core Theme Lab](core.html) · [Core specification](docs/CORE.md). Consolidated token registry, strict layered theme contract, generated token module, TypeScript declarations, JSON schema, theme import/export and opt-in adapters for existing controls, LED, data and advanced forms. Legacy visual masters preserved; native rendering and broader migrations pending.
+
 ## Central Design Studio (v1.19 candidate)
 
-**[Open the Design Studio](studio.html)** · [Developer guide](docs/STUDIO.md). Search 18 existing live studios, preview viewport widths, inspect source and examples, copy code and view readiness. Serve the checkout over HTTP. GitHub Pages deployment not verified. Collection-level catalog; individual-example and native release audit pending.
+**[Open the Design Studio](studio.html)** · [Developer guide](docs/STUDIO.md). Search existing live studios, preview viewport widths, inspect source and examples, copy code and view readiness. Serve the checkout over HTTP. GitHub Pages deployment not verified. Collection-level catalog; individual-example and native release audit pending.
 
 ## Advanced Forms (v1.18 candidate)
 

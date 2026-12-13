@@ -1,6 +1,6 @@
-# Ben&Wicks Design Studio — v1.19 candidate
+# Ben&Wicks Design Studio — v1.20 candidate
 
-The centralized developer workbench indexes all 18 existing standalone studios. It embeds their actual executable pages rather than recreating their appearance. Each studio continues to own its configuration, demo controls and behavior. The Studio exposes search by component name, group and source filename, responsive/phone/tablet/desktop preview widths, reset, standalone links, source and documentation inspection, copying, deep links (#studio=advanced), and readiness inventory.
+The centralized developer workbench indexes all 19 standalone studios. It embeds their actual executable pages rather than recreating their appearance. Each studio continues to own its configuration, demo controls and behavior. The Studio exposes search by component name, group and source filename, responsive/phone/tablet/desktop preview widths, reset, standalone links, source and documentation inspection, copying, deep links (#studio=advanced), and readiness inventory.
 
 ## Run locally
 
@@ -16,6 +16,6 @@ Open http://localhost:8000/studio.html. No npm install or bundler is required. T
 
 studio-catalog.json indexes existing checked-in assets; web/studio.js provides the pure filter and selection helpers. Catalog entries are collection-level, with topic names searchable, not a count of distinct production-ready components. The studio uses an embedded copy of the catalog/helpers to work without module fetch; keep copies in sync when updating. The current interface does not yet provide a dedicated configurable page for every individual component, unified token application across frames, an automatic source-to-props generator, drag-and-drop cue editor, or native runtime preview. Existing local material controls remain inside each studio. Some legacy pages have collection-level rather than individual integration examples. Audit these against the delivery contract before Claude handoff; do not label mock-only concepts implemented.
 
-The approved button visual baseline is unchanged. Native button code is an implementation candidate; other native components, full browser/AT/device validation, centralized tokens, and actual cross-modal coordination remain outstanding. No private MTR assets, app code, or audio packs are included. Public visibility does not establish a license.
+The approved button visual baseline is unchanged. Native button code is an implementation candidate; other native components, full browser/AT/device validation, remaining core token migrations, and actual cross-modal coordination remain outstanding. No private MTR assets, app code, or audio packs are included. Public visibility does not establish a license.
 
 Test: node tools/test_studio.mjs (catalog/filter contracts); python tools/test_studio.py (browser navigation, embedded demo, source fetch and audit). Browser script must run against a local HTTP server; it starts its own loopback server.
