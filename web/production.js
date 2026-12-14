@@ -32,7 +32,7 @@ export function createRotary(options={}){
  if(modern){s.append(arc);if(origin!=='min')s.append(tick)}
  s.append(vec('circle',{cx:60,cy:60,r:42,fill:'url(#'+id+')',stroke:'#a8a39b','stroke-width':.8}),vec('circle',{cx:60,cy:60,r:36,fill:'#111113',stroke:'#0b0b0d','stroke-width':2}));
  const cap=vec('g');cap.append(vec('circle',{cx:60,cy:60,r:33,fill:'#353437',stroke:'#77726e','stroke-width':1}));for(let i=0;i<36;i++)cap.append(vec('line',{x1:60,y1:28,x2:60,y2:33,stroke:'#6e6a66','stroke-width':1.5,transform:'rotate('+i*10+' 60 60)'}));cap.append(vec('circle',{cx:60,cy:60,r:27,fill:'#2c2b2e',stroke:'#4d4b4b','stroke-width':.8}),vec('line',{x1:60,y1:33,x2:60,y2:45,stroke:'#e3d2b0','stroke-width':3.5,'stroke-linecap':'round'}));s.append(cap);dial.append(s);
- let v=initial.value,rangePointer=null,drag=null,lastTap=null;const input=range({label,min,max,step,value:v,onInput:n=>setValue(n,true,!!rangePointer)});
+ let v=initial.value,rangePointer=null,drag=null,lastTap=null,lastTouchReset=-Infinity;const input=range({label,min,max,step,value:v,onInput:n=>setValue(n,true,!!rangePointer)});
  element.append(title,dial,input,read);
  element.dataset.origin=origin==='min'?'min':origin==='center'?'center':'numeric';element.dataset.originTrack=String(modern);element.dataset.detent=String(!!detent);
  function setValue(n,notify=false,snap=false){
@@ -42,20 +42,20 @@ export function createRotary(options={}){
   const spoken=formatAccessible?String(formatAccessible(v)):origin==='center'?(f==='C'?'Centre':/^([\d.]+) L$/.test(f)?f.replace(' L',' left'):/^([\d.]+) R$/.test(f)?f.replace(' R',' right'):f):f;
   input.setAttribute('aria-valuetext',spoken);
   cap.setAttribute('transform','rotate('+g.valueAngle+' 60 60)');
-  if(modern){element.style.setProperty('--rotary-fill-start',g.start*100+'%');element.style.setProperty('--rotary-fill-end',g.end*100+'%');element.style.setProperty('--rotary-origin-position',g.originFraction*100+'%');element.dataset.atOrigin=String(g.atOrigin);arc.setAttribute('d',rotaryArc(g.originAngle,g.valueAngle));arc.style.visibility=g.lit?'visible':'hidden'}
+  if(modern){element.style.setProperty('--rotary-fill-start',g.start*100+'%');element.style.setProperty('--rotary-fill-end',g.end*100+'%');element.style.setProperty('--rotary-origin-position',g.originFraction*100+'%');element.style.setProperty('--rotary-tick-offset',(6-12*g.originFraction)+'px');for(const [key,fraction] of [['start',g.start],['end',g.end]])element.style.setProperty('--rotary-paint-'+key,'calc('+fraction*100+'% + '+(7-14*fraction)+'px)');element.dataset.atOrigin=String(g.atOrigin);arc.setAttribute('d',rotaryArc(g.originAngle,g.valueAngle));arc.style.visibility=g.lit?'visible':'hidden'}
   if(notify)onChange(v)
  }
  function reset(){rangePointer=null;drag=null;setValue(initial.neutral,true)}
- function tap(e){if(!modern||e.pointerType!=='touch')return;const now=performance.now(),last=lastTap;lastTap={time:now,x:e.clientX,y:e.clientY,target:e.currentTarget};if(last&&last.target===e.currentTarget&&now-last.time<=320&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<=24){lastTap=null;reset()}}
+ function tap(e){if(!modern||e.pointerType!=='touch')return;const now=performance.now(),last=lastTap;lastTap={time:now,x:e.clientX,y:e.clientY,target:e.currentTarget};if(last&&last.target===e.currentTarget&&now-last.time<=320&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<=24){lastTap=null;lastTouchReset=now;reset()}}
  dial.onpointerdown=e=>{if(e.button!==0||e.isPrimary===false)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,value:v};dial.setPointerCapture?.(e.pointerId);input.focus({preventScroll:true});e.preventDefault()};
  dial.onpointermove=e=>{if(drag?.id===e.pointerId)setValue(drag.value+(drag.y-e.clientY)*(max-min)/150,true,true)};
  dial.onpointerup=e=>{const d=drag;drag=null;if(d?.id===e.pointerId&&Math.hypot(d.x-e.clientX,d.y-e.clientY)<=6)tap(e)};
- dial.onpointercancel=dial.onlostpointercapture=()=>{drag=null;lastTap=null};
+ dial.onpointercancel=()=>{drag=null;lastTap=null};dial.onlostpointercapture=()=>{drag=null};
  input.addEventListener('pointerdown',e=>{if(e.button===0&&e.isPrimary!==false)rangePointer={id:e.pointerId,x:e.clientX,y:e.clientY}});
  input.addEventListener('pointerup',e=>{const p=rangePointer;rangePointer=null;if(p?.id===e.pointerId&&Math.hypot(p.x-e.clientX,p.y-e.clientY)<=6)tap(e)});
  input.addEventListener('pointercancel',()=>{rangePointer=null;lastTap=null});input.addEventListener('lostpointercapture',()=>{rangePointer=null});input.addEventListener('blur',()=>{rangePointer=null});
  input.addEventListener('keydown',e=>{rangePointer=null;if(modern&&e.key==='Delete'){e.preventDefault();reset()}});
- if(modern){dial.addEventListener('dblclick',e=>{e.preventDefault();if(e.pointerType!=='touch')reset()});input.addEventListener('dblclick',e=>{e.preventDefault();if(e.pointerType!=='touch')reset()})}
+ if(modern){dial.addEventListener('dblclick',e=>{e.preventDefault();if(e.pointerType!=='touch'&&performance.now()-lastTouchReset>400)reset()});input.addEventListener('dblclick',e=>{e.preventDefault();if(e.pointerType!=='touch'&&performance.now()-lastTouchReset>400)reset()})}
  setValue(v);return{element,input,setValue,getValue:()=>v}
 }
 export function createPeakColumn(){const element=elem('div','bw-meter-column');element.setAttribute('aria-hidden','true');const cells=Array.from({length:20},(_,i)=>{const e=elem('span','bw-segment');e.dataset.zone=i>=18?'hot':i>=15?'warn':'normal';element.append(e);return e});function update(db){db=clamp(db,-120,0,-120);cells.forEach((e,i)=>e.dataset.lit=String(db>=-60+i*60/19))}update(-120);return{element,update}}

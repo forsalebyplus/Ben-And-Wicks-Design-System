@@ -57,6 +57,11 @@ with sync_playwright() as p:
  assert page.locator('#status').inner_text()=='Simulating'
  page.locator('#play').click()
  assert page.locator('#status').inner_text()=='Simulation paused'
+ # Verify legacy API and default visual path with the embedded canonical factory.
+ assert page.evaluate("()=>{const c=createRotary();return c.element.dataset.originTrack==='false'&&!c.element.querySelector('.bw-rotary-arc')&&typeof c.setValue==='function'&&c.getValue()===0}")
+ # Simulate two touch pointer releases with capture loss between them.
+ page.evaluate("()=>{panDemo.setValue(40);const d=panDemo.element.querySelector('.bw-dial');d.setPointerCapture=()=>{};for(let i=0;i<2;i++){for(const type of ['pointerdown','pointerup','lostpointercapture'])d.dispatchEvent(new PointerEvent(type,{pointerId:i+1,pointerType:'touch',isPrimary:true,button:0,clientX:30,clientY:30,bubbles:true}))}}")
+ assert near.input_value()=='0'
  assert not errors,errors
  b.close()
  print('PASS: production control states and simulation')

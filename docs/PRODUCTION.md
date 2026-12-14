@@ -36,3 +36,5 @@ Detent defaults on only for origin 'center', window ±2 units, configurable with
 Theme via inherited --console-accent or --rotary-fill-color, --rotary-center-tick, --rotary-detent-color, --rotary-track-empty on existing .bw-console or rotary element. Detent width is an interaction option, not CSS. Forced colors falls back to native range rendering. Native candidates include a stepped BWFader but no rotary counterpart yet; port the same geometry, detent, reset, accessibility contract and platform input behavior in future native rotary work. No native compilation/device validation implied. Lab shows actual level and pan side-by-side; signed mixer pans opt in to center.
 
 Run node tools/test_rotary.mjs and python tools/test_production.py. Pure geometry/interaction tests and browser coverage are separate; real touch and AT/device validation pending.
+
+Touch reset retains the first tap across normal pointer-capture release; a synthetic double-tap regression case is provided. Fill paint accounts for native thumb inset; logical percentages remain exposed for geometry checks. Real-device touch and cross-browser visual validation remain pending.
