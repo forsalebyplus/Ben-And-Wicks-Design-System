@@ -1,7 +1,7 @@
 {
-  "version": "1.26.0-rc.1-checkpoint",
+  "version": "1.27.0-selection-candidate",
   "status": "blocked-for-production",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "scope": "Public design-system source; no private game changes",
   "verified": [
     {
@@ -18,6 +18,11 @@
       "gate": "Completion primitives",
       "status": "passed-limited",
       "evidence": "Syntax, directional focus, cue movement/export, asset lease/eviction, opt-in haptic adapter checks"
+    },
+    {
+      "gate": "Selection visual/state contract",
+      "status": "passed-limited",
+      "evidence": "Pure resolver and transition checks; browser/native tests pending"
     }
   ],
   "blocked": [
@@ -52,6 +57,10 @@
     {
       "gate": "Hosting/licensing",
       "reason": "GitHub Pages not verified; license and asset/font rights must be approved."
+    },
+    {
+      "gate": "Form system completion",
+      "reason": "Selection controls added; other common form controls and form orchestration still outstanding."
     }
   ]
 }

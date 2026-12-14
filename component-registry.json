@@ -1126,5 +1126,134 @@
     "props": null,
     "native": null,
     "mode": "collection"
+  },
+  {
+    "id": "checkbox",
+    "title": "Checkbox",
+    "source": "web/selection.js",
+    "factory": "createCheckbox",
+    "css": [
+      "web/selection.css"
+    ],
+    "preview": "selection.html",
+    "doc": "docs/SELECTION.md",
+    "props": {
+      "label": "Captions",
+      "checked": true,
+      "indicator": "check",
+      "bezel": "gold"
+    },
+    "native": "BWCheckbox",
+    "mode": "isolated-candidate"
+  },
+  {
+    "id": "radio",
+    "title": "Radio button",
+    "source": "web/selection.js",
+    "factory": "createRadio",
+    "css": [
+      "web/selection.css"
+    ],
+    "preview": "selection.html",
+    "doc": "docs/SELECTION.md",
+    "props": {
+      "label": "Competitive",
+      "checked": true,
+      "indicator": "ring"
+    },
+    "native": "BWRadio",
+    "mode": "isolated-candidate"
+  },
+  {
+    "id": "switch",
+    "title": "Switch",
+    "source": "web/selection.js",
+    "factory": "createSwitch",
+    "css": [
+      "web/selection.css"
+    ],
+    "preview": "selection.html",
+    "doc": "docs/SELECTION.md",
+    "props": {
+      "label": "Sound",
+      "checked": true,
+      "selectedFaceColor": "#73DDA4"
+    },
+    "native": "BWSwitch",
+    "mode": "isolated-candidate"
+  },
+  {
+    "id": "checkbox-group",
+    "title": "Checkbox group",
+    "source": "web/selection.js",
+    "factory": "createCheckboxGroup",
+    "css": [
+      "web/selection.css"
+    ],
+    "preview": "selection.html",
+    "doc": "docs/SELECTION.md",
+    "props": {
+      "label": "Preferences",
+      "items": [
+        {
+          "id": "sound",
+          "label": "Sound"
+        },
+        {
+          "id": "captions",
+          "label": "Captions"
+        }
+      ],
+      "value": [
+        "captions"
+      ]
+    },
+    "native": "BWCheckboxGroup",
+    "mode": "isolated-candidate"
+  },
+  {
+    "id": "radio-group",
+    "title": "Radio group",
+    "source": "web/selection.js",
+    "factory": "createRadioGroup",
+    "css": [
+      "web/selection.css"
+    ],
+    "preview": "selection.html",
+    "doc": "docs/SELECTION.md",
+    "props": {
+      "label": "Difficulty",
+      "items": [
+        {
+          "id": "casual",
+          "label": "Casual"
+        },
+        {
+          "id": "expert",
+          "label": "Expert"
+        }
+      ],
+      "value": "casual"
+    },
+    "native": "BWRadioGroup",
+    "mode": "isolated-candidate"
+  },
+  {
+    "id": "choice-fieldset",
+    "title": "Choice fieldset",
+    "source": "web/selection.js",
+    "factory": "createChoiceFieldset",
+    "css": [
+      "web/selection.css"
+    ],
+    "preview": "selection.html",
+    "doc": "docs/SELECTION.md",
+    "props": {
+      "label": "Options",
+      "description": "Choose your preferences",
+      "error": "Choose one"
+    },
+    "native": "BWChoiceFieldset",
+    "mode": "isolated-candidate"
   }
 ]

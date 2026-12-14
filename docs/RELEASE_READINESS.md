@@ -21,3 +21,6 @@ Pure checks executed in the connector's JS runtime: exact source parsing for new
 - Obtain owner visual/behavioral sign-off. Pin immutable commit/tag only after gate review. No production integration or release declaration until approval.
 
 RC verification: approved button CSS blob 240e9c594e090ee162bafe2d5260d0a95d274695 and JS blob d8460a513d5c7ed7855796b11bd78b7788fc5dad are unchanged. The reference catalog contains 63 entries, 43 isolated candidate examples, 20 collection-level references. This is not a count of validated components. All indexed file paths were checked against the repository tree.
+
+## v1.27 selection candidate
+Six new first-class form APIs, 24 studio entries, 69 references, 49 isolated candidates. Existing approved button unchanged. New selection controls require browser and native device validation. Broader form completion remains open; see SELECTION.md.

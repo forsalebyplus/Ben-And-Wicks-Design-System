@@ -1,6 +1,6 @@
 # Ben&Wicks Design Studio — v1.26 RC checkpoint
 
-The centralized developer workbench indexes all 23 indexed workbench entries. It embeds their actual executable pages rather than recreating their appearance. Each studio continues to own its configuration, demo controls and behavior. The Studio exposes search by component name, group and source filename, responsive/phone/tablet/desktop preview widths, reset, standalone links, source and documentation inspection, copying, deep links (#studio=advanced), and readiness inventory.
+The centralized developer workbench indexes all 24 indexed workbench entries. It embeds their actual executable pages rather than recreating their appearance. Each studio continues to own its configuration, demo controls and behavior. The Studio exposes search by component name, group and source filename, responsive/phone/tablet/desktop preview widths, reset, standalone links, source and documentation inspection, copying, deep links (#studio=advanced), and readiness inventory.
 
 ## Run locally
 
@@ -21,3 +21,5 @@ The approved button visual baseline is unchanged. Native button code is an imple
 Test: node tools/test_studio.mjs (catalog/filter contracts); python tools/test_studio.py (browser navigation, embedded demo, source fetch and audit). Browser script must run against a local HTTP server; it starts its own loopback server.
 
 The individual component workbench copies complete executable HTML for isolated examples (place in checkout root), including the actual module imports and sample callbacks. Collection-only entries link their full demo and initialization documentation.
+
+Selection controls (v1.27 candidate) adds six individual API entries and the dedicated selection studio. Broader form audit remains open.

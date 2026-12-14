@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.27 selection candidate
+- Dedicated checkbox, radio, switch, checkbox group, radio group, choice fieldset with custom indicator and material controls.
+- Native source candidates and demo route, individual reference entries, documentation and tests.
+- Browser/native validation and broader form audit pending.
+
 ## 1.26.0-rc.1 checkpoint (blocked for production)
 - RC readiness manifest, test runner, CLAUDE.md, implementation brief and migration guide.
 - v1.25: component reference browser, isolated examples for selected factories, expanded studio catalog.

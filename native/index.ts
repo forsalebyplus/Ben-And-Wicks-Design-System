@@ -3,3 +3,5 @@ export type {NativeTheme,ThemeLayer,Preferences,Appearance,Bezel,Face,Led,Produc
 export * from './Components';
 export * from './Experience';
 // MechanicalButton is intentionally imported directly after generating its image assets.
+
+export * from './Selection';

@@ -13,6 +13,7 @@ Start with [the centralized Design Studio](../studio.html). See [Studio guide](S
 | Buzzers / answer panels | [mechanical.html](../mechanical.html) | web/mechanical.css, web/mechanical.js | MECHANICAL_STUDIO.md, INSTRUMENTS.md |
 | LED instruments | [instruments.html](../instruments.html) | web/led.css, web/led.js | INSTRUMENTS.md |
 | Typography | [typography.html](../typography.html) | web/typography.css | TYPOGRAPHY.md |
+| Selection controls | [selection.html](../selection.html) | web/selection.js, web/selection.css | SELECTION.md |
 | Form controls | [forms.html](../forms.html) | web/forms.css | ACCESSIBILITY.md |
 | Extended forms | [pickers.html](../pickers.html) | web/materials.css, web/pickers.css, web/pickers.js | PICKERS_AND_FLIPBOARDS.md |
 | Flipboards | [flipboards.html](../flipboards.html) | web/materials.css, web/flipboards.css, web/flipboards.js | PICKERS_AND_FLIPBOARDS.md |

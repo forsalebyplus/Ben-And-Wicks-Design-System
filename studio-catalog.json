@@ -538,5 +538,34 @@
     ],
     "native": "Candidate source only",
     "browser": "Reference browser validation pending"
+  },
+  {
+    "id": "selection",
+    "title": "Selection controls",
+    "group": "Forms",
+    "preview": "selection.html",
+    "components": [
+      "Checkbox",
+      "Radio button",
+      "Switch",
+      "Checkbox group",
+      "Radio group",
+      "Choice fieldset",
+      "Custom indicators",
+      "Mixed state",
+      "Validation"
+    ],
+    "status": "First-class configurable native HTML input candidates",
+    "files": [
+      "web/selection.js",
+      "web/selection.css",
+      "docs/SELECTION.md",
+      "native/Selection.tsx",
+      "native/NativeSelectionDemo.tsx",
+      "tools/test_selection.mjs",
+      "tools/test_selection.py"
+    ],
+    "native": "Native candidates; device validation pending",
+    "browser": "Pure state/visual checks; browser suite pending"
   }
 ]
