@@ -27,7 +27,7 @@
     {
       "gate": "Rotary origin geometry",
       "status": "passed-limited",
-      "evidence": "Pure geometry/detent checks on actual source; browser/device verification pending"
+      "evidence": "Pure geometry/detent checks and synthetic DOM event wiring passed; real browser/device verification pending"
     }
   ],
   "blocked": [

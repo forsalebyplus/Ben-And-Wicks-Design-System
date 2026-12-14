@@ -27,3 +27,5 @@ Six new first-class form APIs, 24 studio entries, 69 references, 49 isolated can
 
 ## v1.27.1 rotary origin candidate
 Center-origin mixer pan, explicit origin arc/track, detent and reset implemented. Pure geometry tests passed in isolated JS; full browser, touch and native validation still pending. Existing button files unchanged.
+
+Synthetic DOM checks of the new rotary passed: exact signed values and spoken labels, Delete, pointer snap, mouse/touch reset, duplicate suppression, mixer center origins and legacy appearance path. This is not browser or device testing.

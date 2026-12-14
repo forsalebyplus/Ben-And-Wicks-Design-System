@@ -39,7 +39,7 @@ export function createRotary(options={}){
   let g=rotaryGeometry({...config,value:n,snap});
   input.value=String(g.value);v=Number(input.value);if(v!==g.value)g=rotaryGeometry({...config,value:v});
   const f=String(format(v));read.textContent=f;
-  const spoken=formatAccessible?String(formatAccessible(v)):origin==='center'?(f==='C'?'Centre':/^([\d.]+) L$/.test(f)?f.replace(' L',' left'):/^([\d.]+) R$/.test(f)?f.replace(' R',' right'):f):f;
+  const spoken=formatAccessible?String(formatAccessible(v)):(f==='C'?'Centre':/^([\d.]+) L$/.test(f)?f.replace(' L',' left'):/^([\d.]+) R$/.test(f)?f.replace(' R',' right'):f);
   input.setAttribute('aria-valuetext',spoken);
   cap.setAttribute('transform','rotate('+g.valueAngle+' 60 60)');
   if(modern){element.style.setProperty('--rotary-fill-start',g.start*100+'%');element.style.setProperty('--rotary-fill-end',g.end*100+'%');element.style.setProperty('--rotary-origin-position',g.originFraction*100+'%');element.style.setProperty('--rotary-tick-offset',(6-12*g.originFraction)+'px');for(const [key,fraction] of [['start',g.start],['end',g.end]])element.style.setProperty('--rotary-paint-'+key,'calc('+fraction*100+'% + '+(7-14*fraction)+'px)');element.dataset.atOrigin=String(g.atOrigin);arc.setAttribute('d',rotaryArc(g.originAngle,g.valueAngle));arc.style.visibility=g.lit?'visible':'hidden'}
