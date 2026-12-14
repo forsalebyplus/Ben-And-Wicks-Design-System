@@ -412,17 +412,21 @@
       "Peak meter",
       "VU",
       "Mixer",
-      "Mute/solo"
+      "Mute/solo",
+      "Center-origin pan",
+      "Rotary detent",
+      "Origin reset"
     ],
     "status": "synthetic signal only",
     "files": [
       "web/production.js",
       "web/production.css",
       "docs/PRODUCTION.md",
-      "tools/test_production.py"
+      "tools/test_production.py",
+      "tools/test_rotary.mjs"
     ],
     "native": "Native implementation pending",
-    "browser": "Full browser/device validation not established"
+    "browser": "Pure rotary geometry checks passed; browser/device tests pending"
   },
   {
     "id": "monitor",

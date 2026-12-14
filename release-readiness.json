@@ -1,5 +1,5 @@
 {
-  "version": "1.27.0-selection-candidate",
+  "version": "1.27.1-rotary-origin-candidate",
   "status": "blocked-for-production",
   "date": "2026-12-14",
   "scope": "Public design-system source; no private game changes",
@@ -23,6 +23,11 @@
       "gate": "Selection visual/state contract",
       "status": "passed-limited",
       "evidence": "Pure resolver and transition checks; browser/native tests pending"
+    },
+    {
+      "gate": "Rotary origin geometry",
+      "status": "passed-limited",
+      "evidence": "Pure geometry/detent checks on actual source; browser/device verification pending"
     }
   ],
   "blocked": [

@@ -24,3 +24,6 @@ RC verification: approved button CSS blob 240e9c594e090ee162bafe2d5260d0a95d2746
 
 ## v1.27 selection candidate
 Six new first-class form APIs, 24 studio entries, 69 references, 49 isolated candidates. Existing approved button unchanged. New selection controls require browser and native device validation. Broader form completion remains open; see SELECTION.md.
+
+## v1.27.1 rotary origin candidate
+Center-origin mixer pan, explicit origin arc/track, detent and reset implemented. Pure geometry tests passed in isolated JS; full browser, touch and native validation still pending. Existing button files unchanged.

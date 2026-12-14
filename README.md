@@ -1,12 +1,16 @@
 # Ben&Wicks Design System
 
-**Mechanical UI • v1.27 selection candidate (approved button v1.0.0 preserved)**
+**Mechanical UI • v1.27.1 rotary origin candidate (approved button v1.0.0 preserved)**
 
 A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind The Room is the first consumer. The signature gold control is modeled after a physical illuminated casino button: a fixed metallic bezel, recessed housing, independently moving cap, and slow, feathered light.
 
 ![Mechanical button material examples](reference/material-gallery.svg)
 
 **Digital entertainment. Physical craftsmanship.** · [Design philosophy](docs/EXPERIENCE_ENGINE.md)
+
+## Rotary origins (v1.27.1 candidate)
+
+[Production Console](production.html) · [API and tests](docs/PRODUCTION.md). Center-origin pan, matched arc/track, pointer detent and reset; existing callers retain legacy appearance. Browser/device validation pending.
 
 ## Selection Controls (v1.27 candidate)
 

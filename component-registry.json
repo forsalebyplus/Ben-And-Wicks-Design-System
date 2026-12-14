@@ -778,7 +778,10 @@
     "doc": "docs/PRODUCTION.md",
     "props": {
       "label": "Pan",
-      "value": 0
+      "value": 0,
+      "origin": "center",
+      "detent": true,
+      "detentWindow": 2
     },
     "native": null,
     "mode": "isolated-candidate"

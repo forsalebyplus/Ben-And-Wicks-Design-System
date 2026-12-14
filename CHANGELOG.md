@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.27.1 rotary origin candidate
+- Explicit minimum, center and numeric rotary origins with matched track and arc; mixer pans center-origin.
+- Pointer-only configurable detent, visible neutral tick, Delete and double-click/tap reset, spoken pan value; legacy omitted-origin appearance preserved.
+- Side-by-side level/pan lab, tests and native parity notes.
+
 ## 1.27 selection candidate
 - Dedicated checkbox, radio, switch, checkbox group, radio group, choice fieldset with custom indicator and material controls.
 - Native source candidates and demo route, individual reference entries, documentation and tests.

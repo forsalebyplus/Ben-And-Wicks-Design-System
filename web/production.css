@@ -52,3 +52,20 @@
 .bw-console .bw-fader[data-cap=solid] input::-moz-range-thumb{background:var(--fader-cap);border:2px solid var(--fader-cap-rim);border-radius:8px;box-shadow:inset 0 1px 2px #fff4,0 3px 5px #000a}
 .bw-console .bw-fader[data-cap=transparent] input::-webkit-slider-thumb{background:linear-gradient(180deg,#ffffff24 0%,#ffffff08 45%,#e7dac4 46%,#e7dac4 54%,#ffffff08 55%,#ffffff18 100%);border:1px solid #b4ab9d;box-shadow:0 2px 4px #0008}
 .bw-console .bw-fader[data-cap=transparent] input::-moz-range-thumb{background:linear-gradient(180deg,#ffffff24 0%,#ffffff08 45%,#e7dac4 46%,#e7dac4 54%,#ffffff08 55%,#ffffff18 100%);border:1px solid #b4ab9d;box-shadow:0 2px 4px #0008}
+
+/* Explicit origin-aware rotaries use a native range thumb and a custom, bidirectional track.
+   Omitted origin keeps the original native appearance. No added wrapper. */
+.bw-console .bw-rotary[data-origin-track=true]{--rotary-fill-start:0%;--rotary-fill-end:0%;--rotary-origin-position:0%;--rotary-track-empty:#171519}
+.bw-console .bw-rotary[data-origin-track=true] input{appearance:none;-webkit-appearance:none;height:28px;min-height:28px;background:transparent;cursor:ew-resize;direction:ltr;touch-action:pan-y}
+.bw-console .bw-rotary[data-origin-track=true] input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--rotary-track-empty) 0 var(--rotary-fill-start),var(--rotary-fill-color,var(--console-accent,#dfc18e)) var(--rotary-fill-start) var(--rotary-fill-end),var(--rotary-track-empty) var(--rotary-fill-end) 100%);box-shadow:inset 0 0 0 1px #73685880}
+.bw-console .bw-rotary[data-origin-track=true] input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--rotary-track-empty) 0 var(--rotary-fill-start),var(--rotary-fill-color,var(--console-accent,#dfc18e)) var(--rotary-fill-start) var(--rotary-fill-end),var(--rotary-track-empty) var(--rotary-fill-end) 100%);box-shadow:inset 0 0 0 1px #73685880}
+.bw-console .bw-rotary[data-origin-track=true] input::-moz-range-progress{background:transparent}
+.bw-console .bw-rotary[data-origin-track=true] input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:14px;height:14px;border:1px solid #d3c7b4;border-radius:50%;margin-top:-4px;background:#968774;box-shadow:0 1px 3px #0009}
+.bw-console .bw-rotary[data-origin-track=true] input::-moz-range-thumb{width:12px;height:12px;border:1px solid #d3c7b4;border-radius:50%;background:#968774;box-shadow:0 1px 3px #0009}
+.bw-console .bw-rotary[data-origin-track=true]:not([data-origin=min]) input{background:linear-gradient(var(--rotary-center-tick,var(--console-accent,#dfc18e)),var(--rotary-center-tick,var(--console-accent,#dfc18e))) no-repeat;background-size:2px 18px;background-position:var(--rotary-origin-position) center}
+.bw-console .bw-rotary-arc{stroke:var(--rotary-fill-color,var(--console-accent,#dfc18e))}
+.bw-console .bw-rotary-origin-tick{stroke:var(--rotary-center-tick,var(--console-accent,#dfc18e))}
+.bw-console .bw-rotary[data-origin-track=true][data-detent=true][data-at-origin=true] input::-webkit-slider-thumb{border-color:var(--rotary-detent-color,var(--rotary-center-tick,var(--console-accent,#dfc18e)))}
+.bw-console .bw-rotary[data-origin-track=true][data-detent=true][data-at-origin=true] input::-moz-range-thumb{border-color:var(--rotary-detent-color,var(--rotary-center-tick,var(--console-accent,#dfc18e)))}
+.bw-console .bw-rotary[data-origin-track=true] svg *, .bw-console .bw-rotary[data-origin-track=true] input{transition:none;animation:none}
+@media(forced-colors:active){.bw-console .bw-rotary[data-origin-track=true] input{appearance:auto;-webkit-appearance:auto;background:none;accent-color:Highlight}.bw-console .bw-rotary-arc,.bw-console .bw-rotary-origin-tick{stroke:Highlight}}

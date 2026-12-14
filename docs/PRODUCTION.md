@@ -18,3 +18,21 @@ Run `python tools/test_production.py` with Playwright Chromium. Test file suppli
 ## Fader cap options
 
 `createFader({capStyle:'metal'|'transparent'|'solid'})` and `fader.setCapStyle(style)` preserve gain and input semantics. `mixer.setCapStyle(style)` updates all strips including master. Solid button faces are selected through `data-cap-face=black|gold|white|ruby|sapphire|emerald` on the console scope; the transparent cap is translucent with a reference line. Existing metal treatment remains default. Browser-native range thumb styling varies by engine; verify actual WebKit/Chromium/Firefox rendering and accessibility before release.
+
+## Origin-aware rotary controls (v1.27.1 candidate)
+
+```js
+const pan=createRotary({label:'Pan',origin:'center',detent:true,detentWindow:2});
+const send=createRotary({label:'Send',min:0,max:100,value:45,origin:'min',format:v=>v+'%'});
+const trim=createRotary({label:'Trim',min:0,max:100,value:50,origin:50,detent:true});
+mount.append(pan.element,send.element,trim.element);
+pan.setValue(-1); // exact programmatic value, no detent
+```
+
+Omitting origin retains legacy native minimum-to-thumb range appearance and unlit knob scale, including original API shape `{element,input,setValue,getValue}` (there was no update method). Explicit origin 'min' opts into the matching illuminated arc/track from the minimum. 'center' is zero, requires a signed range, and maps zero to 12 o'clock even for asymmetric ranges. A numeric origin must lie in range and align with the native step grid; its tick follows the original linear angle. Invalid origins throw rather than silently change neutral. Track fill spans the numeric origin and value; equal values have zero fill. The thumb and origin tick remain visible at zero. Faders retain their existing minimum-oriented level semantics and styling.
+
+Detent defaults on only for origin 'center', window ±2 units, configurable with detent/detentWindow. Pointer drag and native range pointer input snap inside the inclusive window (excluding the actual range endpoints). Keyboard and setValue remain exact stepwise to permit ±1 and avoid trapping arrows at neutral. Native Arrow, Page Up/Down, Home and End behavior unchanged. Delete resets to origin; double-click or double-tap on the dial/range resets explicit-origin controls. Reset emits onChange; ordinary setValue(n) remains silent, setValue(n,true) notifies. All updates including snap/reset are immediate with no animation, including reduced motion. Screen reader value text for default pan expands C to Centre, n L/R to n left/right; optional formatAccessible(v) overrides it. Visual format unchanged. Custom formats fall back to their displayed text.
+
+Theme via inherited --console-accent or --rotary-fill-color, --rotary-center-tick, --rotary-detent-color, --rotary-track-empty on existing .bw-console or rotary element. Detent width is an interaction option, not CSS. Forced colors falls back to native range rendering. Native candidates include a stepped BWFader but no rotary counterpart yet; port the same geometry, detent, reset, accessibility contract and platform input behavior in future native rotary work. No native compilation/device validation implied. Lab shows actual level and pan side-by-side; signed mixer pans opt in to center.
+
+Run node tools/test_rotary.mjs and python tools/test_production.py. Pure geometry/interaction tests and browser coverage are separate; real touch and AT/device validation pending.
