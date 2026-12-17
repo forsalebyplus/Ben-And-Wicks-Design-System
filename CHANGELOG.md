@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.29 skeleton motion & neutral faces candidate — 2026-12-17
+- Added Shimmer and Still to the canonical loading skeleton; legacy Pulse remains default. In-place updates, Core/OS/explicit motion override, hidden/offscreen pause, teardown and stable live status.
+- Added porcelain white and piano black mechanical faces with full material tokens, shared geometry/behavior, all five bezels, independent focus/disabled treatments, refreshed lab, core/native mapping and gallery. The prior CSS is an exact prefix; button JS is unchanged.
+- Synchronized registry/catalog, docs, migration and synthetic/real-browser test scripts. Real-browser and native/device validation remain open.
+
 ## v1.28 date pickers candidate — 2026-12-16
 - Added the approved mechanical single-date and date-range family in web/dates.js and web/dates.css, with independent material, surface, shape, size and color options, selection/range semantics, bounds, disabled dates, keyboard and reduced-motion support.
 - Added Date Picker Studio, API registry entries, examples, and pure/synthetic DOM/Chromium acceptance tests. New components do not change the legacy inline calendar, existing native-field range, time picker or canonical button.

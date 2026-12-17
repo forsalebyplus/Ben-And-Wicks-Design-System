@@ -23,7 +23,7 @@ try:
   expect(page.locator('iframe')).to_have_count(0)
   expect(page.locator('#code')).not_to_be_empty()
   page.get_by_role('button',name='Readiness').click()
-  expect(page.locator('#auditrows tr')).to_have_count(24)
+  expect(page.locator('#auditrows tr')).to_have_count(25)
   assert not errors,errors
   b.close()
 finally:

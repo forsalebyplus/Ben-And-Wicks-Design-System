@@ -1,4 +1,4 @@
-// Opt-in, native HTML semantics; no game state or global listeners.
+// Opt-in, native HTML semantics; no game state. Loading visibility listeners are disposed per instance.
 let seq=0;
 const el=(tag,cls='',text='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
 const btn=(text,fn)=>{const b=el('button','',text);b.type='button';b.onclick=fn;return b};
@@ -24,10 +24,48 @@ export function createContextActions({label='Actions',items=[]}={}){
  for(const item of items){const b=btn(item.label,()=>{element.open=false;summary.focus();item.onSelect?.()});b.disabled=!!item.disabled;element.append(b)}
  element.onkeydown=e=>{if(e.key==='Escape'){element.open=false;summary.focus()}};return{element}
 }
-export function createLoadingState({label='Loading',lines=3}={}){
- const element=el('div','bw-loading'),status=el('p','',label);status.setAttribute('role','status');element.append(status);
- for(let i=0;i<Math.max(1,Math.min(8,Math.trunc(lines)||3));i++){const line=el('div','bw-skeleton');line.setAttribute('aria-hidden','true');line.style.width=(100-i%3*13)+'%';element.append(line)}
- return{element,setLoading(v){element.hidden=!v;element.setAttribute('aria-busy',String(!!v))}}
+export const SKELETON_ANIMATIONS=Object.freeze(['shimmer','pulse','still']);
+export function createLoadingState(options={}){
+ const element=el('div','bw-loading'),status=el('p','','');status.setAttribute('role','status');element.append(status);
+ let o={label:'Loading',lines:3,animation:'pulse',motion:true,loading:true},rows=[],disposed=false,watching=false,observer=null;
+ const visibility=()=>{element.dataset.documentHidden=String(!!document.hidden)};
+ function stopWatching(){
+  if(watching){document.removeEventListener('visibilitychange',visibility);watching=false}
+  if(observer){observer.disconnect();observer=null}
+  element.dataset.documentHidden='false';element.dataset.offscreen='false';
+ }
+ function syncWatching(){
+  if(disposed||!o.loading||!o.motion||o.animation==='still'){stopWatching();return}
+  if(watching)return;
+  watching=true;visibility();document.addEventListener('visibilitychange',visibility);
+  if(typeof IntersectionObserver==='function'){
+   const current=new IntersectionObserver(entries=>{
+    if(disposed||!watching||observer!==current)return;
+    const entry=entries.find(e=>e.target===element);
+    if(entry)element.dataset.offscreen=String(!entry.isIntersecting);
+   });
+   observer=current;observer.observe(element);
+  }
+ }
+ function update(next={}){
+  if(disposed)return;
+  const p={...o,...next};
+  if(!SKELETON_ANIMATIONS.includes(p.animation))throw RangeError('Unknown skeleton animation: '+p.animation);
+  if(typeof p.motion!=='boolean')throw TypeError('Skeleton motion must be boolean');
+  p.loading=!!p.loading;p.label=String(p.label);p.lines=Math.max(1,Math.min(8,Math.trunc(p.lines)||3));o=p;
+  // Do not rewrite the live status when only animation/visibility changes.
+  if(status.textContent!==o.label)status.textContent=o.label;
+  while(rows.length>o.lines)rows.pop().remove();
+  while(rows.length<o.lines){const i=rows.length,line=el('div','bw-skeleton');line.setAttribute('aria-hidden','true');line.style.width=(100-i%3*13)+'%';rows.push(line);element.append(line)}
+  element.dataset.animation=o.animation;element.dataset.motion=String(o.motion);
+  element.hidden=!o.loading;if(element.getAttribute('aria-busy')!==String(o.loading))element.setAttribute('aria-busy',String(o.loading));
+  syncWatching();
+ }
+ function destroy(){
+  if(disposed)return;disposed=true;stopWatching();element.dataset.disposed='true';
+ }
+ update(options);
+ return{element,update,setLoading(v){update({loading:!!v})},destroy,dispose:destroy};
 }
 export function createHorizontalFader({label='Level',min=-60,max=6,step=1,value=-12,capStyle='solid',onChange=()=>{}}={}){
  if(!Number.isFinite(min)||!Number.isFinite(max)||max<=min||!Number.isFinite(step)||step<=0)throw Error('Invalid fader range');

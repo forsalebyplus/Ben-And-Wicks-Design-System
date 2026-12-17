@@ -35,3 +35,6 @@ Use safe-area provider in the consuming app, platform audio session APIs, device
 ## Date controls (v1.28)
 
 The new mechanical single and range date pickers are web candidates in web/dates.js. No native date control previously existed in this library; a native mechanical counterpart is not included. Retain target-platform date controls until native parity, locale, civil-date state, accessibility, keyboard/TV focus, and real-device tests are implemented and reviewed. See [Date pickers](DATE_PICKERS.md).
+
+### v1.29 neutral button and skeleton notes
+MechanicalButton now accepts white/black through its Face type, Core theme and static asset mapping, including cap, light, halo, and text treatments. Existing switch OFF label behavior remains; loading activity indicator uses the OFF ink. Generate all 33 PNG layers using tools/render_assets.py before importing. New PNGs, native build, device state/visual tests and assistive-technology tests have not been performed here. The web loading skeleton's animation/lifecycle API has no native counterpart yet; no parity claim.

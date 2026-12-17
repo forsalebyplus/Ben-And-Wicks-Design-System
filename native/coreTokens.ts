@@ -103,6 +103,26 @@ export const nativeTokens = {
         "#f2dcff",
         "#b64cf0",
         "#fff7e6"
+      ],
+      "white": [
+        "#ffffff",
+        "#f2f4f6",
+        "#c5cdd4",
+        "#eff2f4",
+        "#818b94",
+        "#fffefe",
+        "#e6efff",
+        "#14171b"
+      ],
+      "black": [
+        "#50565e",
+        "#292e35",
+        "#090a0d",
+        "#262b31",
+        "#020307",
+        "#c0d7f0",
+        "#8699b9",
+        "#f9f8f5"
       ]
     },
     "plate": {

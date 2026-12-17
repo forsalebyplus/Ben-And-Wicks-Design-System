@@ -1,12 +1,16 @@
 # Ben&Wicks Design System
 
-**Mechanical UI • v1.28 date pickers candidate (approved button v1.0.0 preserved)**
+**Mechanical UI • v1.29 skeleton motion & neutral faces candidate (approved button baseline preserved)**
 
 A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind The Room is the first consumer. The signature gold control is modeled after a physical illuminated casino button: a fixed metallic bezel, recessed housing, independently moving cap, and slow, feathered light.
 
 ![Mechanical button material examples](reference/material-gallery.svg)
 
 **Digital entertainment. Physical craftsmanship.** · [Design philosophy](docs/EXPERIENCE_ENGINE.md)
+
+## Skeleton motion & neutral faces (v1.29 candidate)
+
+[Component Completion Lab](completion.html) · [Skeleton API](docs/COMPLETION.md) · [Mechanical button lab](index.html) · [Material API](docs/INTEGRATION.md). Smooth Shimmer, original Pulse and Still, changeable in place with both Core and OS motion overrides. White and black enamel faces extend the original five with all five bezels. Existing defaults and geometry are unchanged; browser/native validation is pending. See the [migration note](docs/MIGRATION.md).
 
 ## Mechanical Date Picker Studio (v1.28 candidate)
 
@@ -168,8 +172,10 @@ Try these configurations:
 | Sapphire | Chrome | Switch | Room Invite |
 | Violet | Black nickel | Latch | Special Mode |
 | Gold | Bronze | Momentary | Start Game |
+| White | Nickel | Momentary | Continue |
+| Black | Chrome | Latch | Room Locked |
 
-Select any of five face colors and five bezel finishes independently, choose an interaction mode, toggle illumination, inspect disabled/loading/focus states, and copy the resulting props.
+Select any of seven face colors and five bezel finishes independently, choose an interaction mode, toggle illumination, inspect disabled/loading/focus states, and copy the resulting props.
 
 ## Quick start — web
 
@@ -228,7 +234,7 @@ Selection is controlled by application state. For asynchronous server changes, b
 
 | Property | Values |
 |---|---|
-| face | gold, emerald, ruby, sapphire, violet |
+| face | gold, emerald, ruby, sapphire, violet, white, black |
 | bezel | gold, rose, chrome, bronze, nickel |
 | mode | momentary, latch, switch |
 | selected | Boolean for latch/switch |
@@ -246,7 +252,7 @@ The bezel never depresses. Only the cap and its live label move. A latched cap s
 - [tokens.json](tokens.json) — material and motion tokens.
 - [native/MechanicalButton.tsx](native/MechanicalButton.tsx) — native integration candidate.
 - [native/materials.ts](native/materials.ts) — native asset mapping.
-- [tools/render_assets.py](tools/render_assets.py) — render 25 transparent PNG layers from the canonical CSS.
+- [tools/render_assets.py](tools/render_assets.py) — render 33 transparent PNG layers from the canonical CSS.
 - [tools/test_web.py](tools/test_web.py) — browser acceptance tests.
 - [docs/INTEGRATION.md](docs/INTEGRATION.md) — developer specification.
 - [CHANGELOG.md](CHANGELOG.md) — changes.

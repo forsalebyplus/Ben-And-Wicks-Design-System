@@ -3,7 +3,7 @@ const deepFreeze=o=>{if(o&&typeof o==='object'){for(const v of Object.values(o))
 export const TOKENS=deepFreeze({
   "version": "1.20-candidate",
   "provenance": {
-    "button": "tokens.json (v1.0.0; original CSS remains visual master)",
+    "button": "tokens.json (v1.1.0 additive neutral faces; original five faces and geometry retained; CSS visual master)",
     "plates": "instrument-tokens.json",
     "marquee": "marquee-tokens.json",
     "typography": "typography-tokens.json",
@@ -113,6 +113,26 @@ export const TOKENS=deepFreeze({
         "#f2dcff",
         "#b64cf0",
         "#fff7e6"
+      ],
+      "white": [
+        "#ffffff",
+        "#f2f4f6",
+        "#c5cdd4",
+        "#eff2f4",
+        "#818b94",
+        "#fffefe",
+        "#e6efff",
+        "#14171b"
+      ],
+      "black": [
+        "#50565e",
+        "#292e35",
+        "#090a0d",
+        "#262b31",
+        "#020307",
+        "#c0d7f0",
+        "#8699b9",
+        "#f9f8f5"
       ]
     },
     "plate": {

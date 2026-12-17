@@ -26,7 +26,7 @@ export function MechanicalButton(props:MechanicalButtonProps){
  <Image source={mat.cap} resizeMode="stretch" style={art}/><Animated.Image source={mat.pressed} resizeMode="stretch" style={[art,{opacity:travel}]}/>
  {mode==='switch'&&!selected&&<View style={{position:'absolute',left:10*sx,right:10*sx,top:9*sy,bottom:9*sy,borderRadius:16*sy,backgroundColor:'#3f291c'}}/>}
  <Animated.Image source={mat.light} resizeMode="stretch" style={[art,{opacity:blocked ? .08 : held ? .05 : latched ? .48 : moving ? light : .16}]}/>
- <View style={[styles.labelWrap,{paddingLeft:mode==='switch'&&!selected?56:22,paddingRight:mode==='switch'&&selected?56:22}]}>{loading?<ActivityIndicator color={mat.label}/>:<Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={.75} style={[styles.label,{fontSize:21*sy,color:mode==='switch'&&!selected?'#fff0cb':mat.label}]}>{label}</Text>}</View>
+ <View style={[styles.labelWrap,{paddingLeft:mode==='switch'&&!selected?56:22,paddingRight:mode==='switch'&&selected?56:22}]}>{loading?<ActivityIndicator color={mode==='switch'&&!selected?'#fff0cb':mat.label}/>:<Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={.75} style={[styles.label,{fontSize:21*sy,color:mode==='switch'&&!selected?'#fff0cb':mat.label}]}>{label}</Text>}</View>
  {mode==='switch'&&<Animated.View style={{position:'absolute',left:14*sx,top:14*sy,width:42*sy,height:42*sy,borderRadius:21*sy,backgroundColor:'#eac47b',borderColor:'#fff0ac',borderWidth:1,transform:[{translateX:knob.interpolate({inputRange:[0,1],outputRange:[0,Math.max(0,w-28*sx-42*sy)]})}]}}/>}
  </Animated.View></>}
  {focused&&!blocked&&<View style={[styles.focus,{borderRadius:25*sy}]}/>}

@@ -33,3 +33,8 @@ Synthetic DOM checks of the new rotary passed: exact signed values and spoken la
 ## v1.28 date pickers checkpoint
 
 The canonical mechanical date and date-range web candidates have been added, with the previous inline calendar, native-field range, time picker and approved button left intact. Pure civil-date checks and synthetic DOM event checks passed. Actual Chromium acceptance tests are provided, but local Chromium executable was unavailable. Native parity and real assistive-technology/device validation remain blocked. This is not an approved production release.
+
+
+## v1.29 skeleton & neutral faces
+
+The original approved CSS blob (240e9c594e090ee162bafe2d5260d0a95d274695) is now an exact prefix of the canonical CSS, with only additive white/black rules; JS blob d8460a513d5c7ed7855796b11bd78b7788fc5dad remains exact. Static material contrast and synthetic DOM checks cover the new faces across every bezel and original button mode, and the skeleton option, teardown, motion and status contracts. A real-browser matrix (100 state/face/bezel samples) and skeleton CSS acceptance script are provided, but Chromium was unavailable locally. Native assets have not been regenerated, native source has not been compiled, and device/AT testing remains outstanding. The candidate is not a production release.

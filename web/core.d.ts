@@ -1,7 +1,7 @@
 export type Appearance = 'mechanical'|'lowProfile'|'minimal';
 export type Bezel = 'gold'|'rose'|'chrome'|'bronze'|'nickel';
-export type ButtonFace = 'gold'|'emerald'|'ruby'|'sapphire'|'violet';
-export type Plate = ButtonFace|'burgundy'|'graphite'|'white'|'black';
+export type ButtonFace = 'gold'|'emerald'|'ruby'|'sapphire'|'violet'|'white'|'black';
+export type Plate = ButtonFace|'burgundy'|'graphite';
 export type LED = 'amber'|'ruby'|'emerald'|'sapphire'|'ice'|'violet';
 export type Typography = 'classic'|'theatrical'|'broadcast'|'modern';
 export type Production = 'utility'|'polished'|'broadcast'|'showtime';

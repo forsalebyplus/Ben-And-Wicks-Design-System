@@ -40,9 +40,11 @@
       "Switch",
       "Loading",
       "Disabled",
-      "Illumination"
+      "Illumination",
+      "White & black faces",
+      "Neutral material state matrix"
     ],
-    "status": "approved button visual baseline; native candidate",
+    "status": "approved original baseline; neutral faces additive candidate",
     "files": [
       "web/button.js",
       "web/button.css",
@@ -50,10 +52,12 @@
       "tokens.json",
       "native/MechanicalButton.tsx",
       "native/materials.ts",
-      "tools/test_web.py"
+      "tools/test_web.py",
+      "tools/test_button_palette.mjs",
+      "tools/test_button_neutrals.py"
     ],
     "native": "React Native candidate; not validated",
-    "browser": "Full browser/device validation not established"
+    "browser": "Synthetic state and static material checks passed; real-browser visuals pending"
   },
   {
     "id": "mechanical",
@@ -485,21 +489,24 @@
       "Fullscreen overlay",
       "Help disclosure",
       "Context actions",
-      "Skeleton",
+      "Skeleton: Shimmer / Pulse / Still",
       "Horizontal fader",
       "Expandable list",
       "Directional focus",
-      "Responsive grid"
+      "Responsive grid",
+      "Skeleton motion override"
     ],
     "status": "web candidates; platform focus validation pending",
     "files": [
       "web/completion.js",
       "web/completion.css",
       "docs/COMPLETION.md",
-      "tools/test_completion.mjs"
+      "tools/test_completion.mjs",
+      "tools/test_loading_skeleton.mjs",
+      "tools/test_loading_skeleton.py"
     ],
-    "native": "Partial native equivalents",
-    "browser": "Pure directional check passed; browser/device pending"
+    "native": "Partial native equivalents; skeleton not implemented",
+    "browser": "Pure and synthetic skeleton lifecycle checks passed; real-browser motion/visual tests pending"
   },
   {
     "id": "experience",

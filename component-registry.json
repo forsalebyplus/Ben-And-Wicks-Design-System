@@ -16,7 +16,30 @@
       "mode": "momentary"
     },
     "native": "MechanicalButton",
-    "mode": "isolated-candidate"
+    "mode": "isolated-candidate",
+    "options": {
+      "face": [
+        "gold",
+        "emerald",
+        "ruby",
+        "sapphire",
+        "violet",
+        "white",
+        "black"
+      ],
+      "bezel": [
+        "gold",
+        "rose",
+        "chrome",
+        "bronze",
+        "nickel"
+      ],
+      "mode": [
+        "momentary",
+        "latch",
+        "switch"
+      ]
+    }
   },
   {
     "id": "buzzer",
@@ -763,10 +786,23 @@
     "doc": "docs/COMPLETION.md",
     "props": {
       "label": "Loading",
-      "lines": 3
+      "lines": 3,
+      "animation": "pulse",
+      "motion": true
     },
     "native": null,
-    "mode": "isolated-candidate"
+    "mode": "isolated-candidate",
+    "options": {
+      "animation": [
+        "shimmer",
+        "pulse",
+        "still"
+      ],
+      "motion": [
+        true,
+        false
+      ]
+    }
   },
   {
     "id": "hfader",

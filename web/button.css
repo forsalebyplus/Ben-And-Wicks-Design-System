@@ -35,3 +35,11 @@
 .bw-control[data-bezel=chrome]{--b0:#ffffff;--b1:#9aabb9;--b2:#3a424a;--b3:#c5d0d9;--b4:#f0f6fc;--b5:#616e79;--b6:#d4dfe9;--b7:#232a31;}
 .bw-control[data-bezel=bronze]{--b0:#ebc28c;--b1:#966339;--b2:#46301b;--b3:#bd8a52;--b4:#e0ae76;--b5:#654225;--b6:#c89a66;--b7:#2e1c10;}
 .bw-control[data-bezel=nickel]{--b0:#aeb7c4;--b1:#535c69;--b2:#181b22;--b3:#717a88;--b4:#aeb8c4;--b5:#323843;--b6:#88929e;--b7:#111319;}
+
+/* Additive neutral face palette. The five V4 faces and all original geometry remain unchanged. */
+.bw-control[data-face=white]{--f0:#ffffff;--f1:#f2f4f6;--f2:#c5cdd4;--f3:#eff2f4;--f4:#818b94;--f4light:#ffffff;--light:#fffefee6;--halo:#e6efff;--halo2:#dcecff55;--label:#14171b;}
+.bw-control[data-face=black]{--f0:#50565e;--f1:#292e35;--f2:#090a0d;--f3:#262b31;--f4:#020307;--f4light:#9aa4b0;--light:#c0d7f05c;--halo:#8699b9;--halo2:#687c9f42;--label:#f9f8f5;}
+/* Keep neutral text legible in the inactive presentation, while suppressing all glow. */
+.bw-control:is([data-face=white],[data-face=black]):disabled:not([aria-busy=true]){opacity:.76}
+/* Two-tone focus edge stays readable against dark and light page surfaces without moving the bezel. */
+.bw-control:is([data-face=white],[data-face=black]):is(:focus-visible,[data-preview=focused]):not(:disabled)::after{content:'';position:absolute;inset:-8px;border:1px solid #17191e;border-radius:33px;pointer-events:none}
