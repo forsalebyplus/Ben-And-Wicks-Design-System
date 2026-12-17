@@ -1,0 +1,680 @@
+{
+  "repository": "forsalebyplus/Ben-And-Wicks-Design-System",
+  "sourceCommit": "0020a52681908b12e05af4b6460f8e06916c4bfc",
+  "version": "1.28-date-pickers-candidate",
+  "note": "All non-dotfile blobs in sourceCommit, including the prior rotary manifest. This manifest is added by a manifest-only commit; import that final commit. The manifest cannot include its own Git blob hash.",
+  "fileCount": 165,
+  "approvedButton": {
+    "web/button.css": "240e9c594e090ee162bafe2d5260d0a95d274695",
+    "web/button.js": "d8460a513d5c7ed7855796b11bd78b7788fc5dad"
+  },
+  "checks": {
+    "dateMath": "passed: node tools/test_date_pickers.mjs",
+    "dateEvents": "passed: node tools/test_date_picker_events.mjs (synthetic DOM)",
+    "legacyAdvancedForms": "passed: node tools/test_advanced_forms.mjs",
+    "browser": "test supplied; unable to launch local Chromium because executable missing",
+    "native": "native date counterpart not implemented; no native/device validation"
+  },
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "gitBlob": "92196ba5e9cdf778e40cdf6b6ffcdbb23f23a5d8"
+    },
+    {
+      "path": "CLAUDE.md",
+      "gitBlob": "eee1137b069b41b1987835cc7b24842cc8e6b4d8"
+    },
+    {
+      "path": "README.md",
+      "gitBlob": "feb7f7d721a02bebee2291021c3fd434f52e592a"
+    },
+    {
+      "path": "advanced-forms.html",
+      "gitBlob": "691b58f652c472a169642fe326549014379f063d"
+    },
+    {
+      "path": "audio-monitor.html",
+      "gitBlob": "59146839f8bda778d0f3641454f17ef80acb0040"
+    },
+    {
+      "path": "completion.html",
+      "gitBlob": "3c104ebb0d65e18fce4e18cd5ea83c2aead6eb3a"
+    },
+    {
+      "path": "component-reference.html",
+      "gitBlob": "7d1840b906650f9459133214749822cec59ea6c9"
+    },
+    {
+      "path": "component-registry.json",
+      "gitBlob": "0489dc63b254dbf79b293e8da1197ebf96b10b6f"
+    },
+    {
+      "path": "core.html",
+      "gitBlob": "03b7f131a7ad39f61ccfa8d8923b7baa17a20de9"
+    },
+    {
+      "path": "core/theme.schema.json",
+      "gitBlob": "2d0f15aa0824785cfd1926a1f0fefebac45ff3bb"
+    },
+    {
+      "path": "core/tokens.json",
+      "gitBlob": "d0bf9019d71ee0d935817d27721079d6234fb42d"
+    },
+    {
+      "path": "cue-director.html",
+      "gitBlob": "5e5a7e89289d0536819391f1140cad4aaefd7784"
+    },
+    {
+      "path": "data.html",
+      "gitBlob": "0101f88f145a656a1e31e61416f4c329c373ad2e"
+    },
+    {
+      "path": "date-pickers.html",
+      "gitBlob": "eaccdda3f97d027f980a8a073c24fa73276572a3"
+    },
+    {
+      "path": "docs/ACCESSIBILITY.md",
+      "gitBlob": "fddc80515180683f819f67905b147dd9116cd97d"
+    },
+    {
+      "path": "docs/ADVANCED_FORMS.md",
+      "gitBlob": "90d282a01b08897dc91418eb1639e4c2f77afddf"
+    },
+    {
+      "path": "docs/AUDIO_MONITOR.md",
+      "gitBlob": "60e2e8b11f2e96d8d25e7ce89df9d66d1da09610"
+    },
+    {
+      "path": "docs/CLAUDE_HANDOFF.md",
+      "gitBlob": "512edf2c7df9ecb232ab74c1a86639ee8f334c58"
+    },
+    {
+      "path": "docs/COMPLETION.md",
+      "gitBlob": "778b9a59634c3a76d7985bd561c517418c17a4f0"
+    },
+    {
+      "path": "docs/CORE.md",
+      "gitBlob": "f18e11c0e49180eb55f7518dd48132e1ce379b3a"
+    },
+    {
+      "path": "docs/CUE_DIRECTOR.md",
+      "gitBlob": "9108741a64e0e5434fdbada168f2616c18e2dca4"
+    },
+    {
+      "path": "docs/DATA_PRESENTATION.md",
+      "gitBlob": "b23a86844f10c45ab278c3a14aa2d1539c635248"
+    },
+    {
+      "path": "docs/DATE_PICKERS.md",
+      "gitBlob": "6712eb9944f5b01e798836ac92de34debdd5c8ad"
+    },
+    {
+      "path": "docs/EXPERIENCE_ENGINE.md",
+      "gitBlob": "c7bcaaf63311b7a19c4c2599ed220bb9f6b917b8"
+    },
+    {
+      "path": "docs/GAME_IDENTITY.md",
+      "gitBlob": "f95e8d735bd65d4a458220418e90b090363fcec7"
+    },
+    {
+      "path": "docs/INSTRUMENTS.md",
+      "gitBlob": "749bde670fb1229e6d0bb4e323156d4bf487dbfc"
+    },
+    {
+      "path": "docs/INTEGRATION.md",
+      "gitBlob": "df336f87cb6125c9876c94515843e4a5fc5d82b4"
+    },
+    {
+      "path": "docs/MARQUEES.md",
+      "gitBlob": "e7709e0dd0d57b3b95208bd337a53742c095cf95"
+    },
+    {
+      "path": "docs/MECHANICAL_STUDIO.md",
+      "gitBlob": "ac123702a68db4ddf319dde94692e55b8f772d89"
+    },
+    {
+      "path": "docs/MIGRATION.md",
+      "gitBlob": "a87f162998d0f0341f69b7acb0bac16ab7e852a1"
+    },
+    {
+      "path": "docs/NATIVE.md",
+      "gitBlob": "004a1b5174fd30bcf459a227f89a94dc0f50141c"
+    },
+    {
+      "path": "docs/NAVIGATION.md",
+      "gitBlob": "7f7869625d258992298f158c4fac79ccb3f9fbfd"
+    },
+    {
+      "path": "docs/PICKERS_AND_FLIPBOARDS.md",
+      "gitBlob": "c14f63fed7686f5755c3d8e35b3064a8eb77d1da"
+    },
+    {
+      "path": "docs/PRODUCTION.md",
+      "gitBlob": "4a98e8de57176e8cc7fdb576f25e7ec84afa067f"
+    },
+    {
+      "path": "docs/RELEASE_READINESS.md",
+      "gitBlob": "8995765e5670ea8daba12b0a8cb2f3077ff34181"
+    },
+    {
+      "path": "docs/SCENES.md",
+      "gitBlob": "bfab0d812e868caaa4ffab5fe7a814e64805c1a5"
+    },
+    {
+      "path": "docs/SCREEN_PRODUCTION.md",
+      "gitBlob": "390630f13e96a5c170bfb7dc08301c7d58b2bdbb"
+    },
+    {
+      "path": "docs/SELECTION.md",
+      "gitBlob": "c4f54c6dcff521cac6533a7411b522f29bb8ae46"
+    },
+    {
+      "path": "docs/SONIC_ENGINE.md",
+      "gitBlob": "4f14ae5d7bd42402403e099ea550c7478ced967c"
+    },
+    {
+      "path": "docs/SONIC_IDENTITY.md",
+      "gitBlob": "447a969969f9574e71d3e1919418879f92c8f957"
+    },
+    {
+      "path": "docs/STUDIO.md",
+      "gitBlob": "4efb994ace9132c1ce9c61dae689b204f16c58a3"
+    },
+    {
+      "path": "docs/STUDIOS.md",
+      "gitBlob": "c390ce8a139b5d9bfdff0a9f69a705f20438adcb"
+    },
+    {
+      "path": "docs/TYPOGRAPHY.md",
+      "gitBlob": "8af42d29272ca52b16106b52faec1050e9a0e911"
+    },
+    {
+      "path": "docs/WALLET.md",
+      "gitBlob": "436a5c2c4fcbe207a9abd8c74597d3aac381830e"
+    },
+    {
+      "path": "experience.html",
+      "gitBlob": "876f67e3b4f81c26882fb6fa86bdd110050fce66"
+    },
+    {
+      "path": "flipboards.html",
+      "gitBlob": "acd40d4ee18c02c74192db6e5eefc4d575788edc"
+    },
+    {
+      "path": "forms.html",
+      "gitBlob": "329cd6d113ba80a0137082db96d29a57db32227b"
+    },
+    {
+      "path": "index.html",
+      "gitBlob": "6166114f8b2fb216c3672a3157110b7bef0cfe8e"
+    },
+    {
+      "path": "instrument-tokens.json",
+      "gitBlob": "e102d9c6df82a96a66ea26bf15422126a1ed482e"
+    },
+    {
+      "path": "instruments.html",
+      "gitBlob": "ac539e5050fc3302a9b354265a5c3831946b4065"
+    },
+    {
+      "path": "manifests/rotary-origin.json",
+      "gitBlob": "4fa24401dab605103d97663875c995caf9d7e2b0"
+    },
+    {
+      "path": "marquee-tokens.json",
+      "gitBlob": "07fd51965247f0020b111c6768cd9902270b7832"
+    },
+    {
+      "path": "marquees.html",
+      "gitBlob": "c26b65cbeffcceca39795eb73d7fcc8e42ccf7a9"
+    },
+    {
+      "path": "mechanical.html",
+      "gitBlob": "53d596f6f93edc8c21aea968cf073b97ca0c8084"
+    },
+    {
+      "path": "native/Components.tsx",
+      "gitBlob": "b1620d1b12acfa69b7e265c219d4afeda25097ec"
+    },
+    {
+      "path": "native/Experience.tsx",
+      "gitBlob": "b24da71b2c1a49b8fe12ee13b6d502d1ecad7582"
+    },
+    {
+      "path": "native/MechanicalButton.tsx",
+      "gitBlob": "d5dfe48757babe991c9c07c90ffc56566e30e2ad"
+    },
+    {
+      "path": "native/NativeDemo.tsx",
+      "gitBlob": "5ac53b2d17a85ec3d932502b54665fa93619976e"
+    },
+    {
+      "path": "native/NativeSelectionDemo.tsx",
+      "gitBlob": "2e347ae9baff0403dd55ba14e9f41fbb626ecb94"
+    },
+    {
+      "path": "native/Selection.tsx",
+      "gitBlob": "863bdd32c51217d8eaaf1dcbfd76cd5a9a5fa4df"
+    },
+    {
+      "path": "native/Theme.tsx",
+      "gitBlob": "aa3da244d8397976c41a156ec14bf2a7f79f0e0e"
+    },
+    {
+      "path": "native/coreTokens.ts",
+      "gitBlob": "e431fd25f636d47887f68dbb63082aaed89ef994"
+    },
+    {
+      "path": "native/index.ts",
+      "gitBlob": "54f778c75299f1b6e0d0f4f3954f44b578e718c3"
+    },
+    {
+      "path": "native/materials.ts",
+      "gitBlob": "1890686e1049a12bb67116ad64f17460ac031b47"
+    },
+    {
+      "path": "navigation.html",
+      "gitBlob": "eeb80c739cb5df09a246f842fa86741db9f5781b"
+    },
+    {
+      "path": "pickers.html",
+      "gitBlob": "04fc27f9c518ab4dd87c818b67e5cde882099551"
+    },
+    {
+      "path": "production-profiles.json",
+      "gitBlob": "bfafbc0305988014a25ef58501e0c238fd74e3c2"
+    },
+    {
+      "path": "production.html",
+      "gitBlob": "01e384df3da0073873025df31bc69078ba6a9e84"
+    },
+    {
+      "path": "reference/material-gallery.svg",
+      "gitBlob": "e1c09b9cc1fa1876af55ec4008149f1d473854a1"
+    },
+    {
+      "path": "release-readiness.json",
+      "gitBlob": "f9809c1be236da0e62b30b3efe7682fee2ee69c0"
+    },
+    {
+      "path": "scene-tokens.json",
+      "gitBlob": "aa5a4af02a78137124ef309d0715fbc450ad2089"
+    },
+    {
+      "path": "scenes.html",
+      "gitBlob": "0d941dc54d84e036315757f2612cbb22c75f84aa"
+    },
+    {
+      "path": "screen-production.html",
+      "gitBlob": "c72270819e36aee149d35b662f6eb1ec64575a6e"
+    },
+    {
+      "path": "selection.html",
+      "gitBlob": "58fb5535b025a07ab006603c65eadff7f7ecbd41"
+    },
+    {
+      "path": "sensory-cues.json",
+      "gitBlob": "a0f98809dbd5f2b0ed113559cec2e62f4c6813b8"
+    },
+    {
+      "path": "sequencer.html",
+      "gitBlob": "b445054b43d8a948f45fc0bb080091529a189540"
+    },
+    {
+      "path": "sonic.html",
+      "gitBlob": "c8ea4f26c18c4f98975861779f92590f53c4140c"
+    },
+    {
+      "path": "studio-catalog.json",
+      "gitBlob": "a0e27f988a7ce59fb9aa6ae293be5a67a34c3f28"
+    },
+    {
+      "path": "studio.html",
+      "gitBlob": "5823948c9bf1295fb2b0784859fc582bb0244a21"
+    },
+    {
+      "path": "tokens.json",
+      "gitBlob": "6c1ca3491797ec0be4bdaac7b511def2bbb47cab"
+    },
+    {
+      "path": "tools/generate_core.mjs",
+      "gitBlob": "f70b6afd34333323a34d5c25349ec20e3dbc6e03"
+    },
+    {
+      "path": "tools/generate_native_tokens.mjs",
+      "gitBlob": "377736b172ac355a37703266abaa5cc8c6f1960b"
+    },
+    {
+      "path": "tools/render_assets.py",
+      "gitBlob": "264087b19f104a9f0416c0af7d880dcdd0554985"
+    },
+    {
+      "path": "tools/run_rc.py",
+      "gitBlob": "082246b2e5d6550299c65c967511b6b88ad343b6"
+    },
+    {
+      "path": "tools/test_advanced_forms.mjs",
+      "gitBlob": "0dba046d8413a7ce94d3cda99690944d1b6f9766"
+    },
+    {
+      "path": "tools/test_advanced_forms.py",
+      "gitBlob": "7ad18d818c5d46e6b4162df5094a02ed82ab425c"
+    },
+    {
+      "path": "tools/test_completion.mjs",
+      "gitBlob": "2cdce48991c7d0e3b093aa5ebe3d949bad722c51"
+    },
+    {
+      "path": "tools/test_completion_browser.py",
+      "gitBlob": "e28382fa069389a1b2632bbcba2e8386aa61318e"
+    },
+    {
+      "path": "tools/test_core.mjs",
+      "gitBlob": "2d8cbe39245f3f826e6d691a74e03bbfb0ad51d1"
+    },
+    {
+      "path": "tools/test_core.py",
+      "gitBlob": "2e604f5873a0aafa4e09af54f7fd0c9147581452"
+    },
+    {
+      "path": "tools/test_cue_director.mjs",
+      "gitBlob": "2636988871ad73b3719780015ed2112a0601be6a"
+    },
+    {
+      "path": "tools/test_data.py",
+      "gitBlob": "7e4f9cfa689603af08737e4f18346051ae8c4c6e"
+    },
+    {
+      "path": "tools/test_date_picker_events.mjs",
+      "gitBlob": "c9262375d5af536f562522da5ce550f9791c25fa"
+    },
+    {
+      "path": "tools/test_date_pickers.mjs",
+      "gitBlob": "b180e445d14cfe61bb44aa0b3df827bf71e34382"
+    },
+    {
+      "path": "tools/test_date_pickers.py",
+      "gitBlob": "21b0449bec8d7833794c2686e27bf0f82e99dbc3"
+    },
+    {
+      "path": "tools/test_instruments.py",
+      "gitBlob": "2d95d9b44c0c73f496007aa5b24784a1c05c39b8"
+    },
+    {
+      "path": "tools/test_marquee.py",
+      "gitBlob": "d88ae0ca678a3a4f854d10374e24e1a62dd7a1bd"
+    },
+    {
+      "path": "tools/test_mechanical.py",
+      "gitBlob": "9109d99017b718e483c621461dbbd56f2dd7646a"
+    },
+    {
+      "path": "tools/test_navigation.py",
+      "gitBlob": "95086da7bb602fd128d3626452c464599b9a2d3a"
+    },
+    {
+      "path": "tools/test_production.py",
+      "gitBlob": "65106b9754ff1c290dbdf7ed5aed90bd5163bd1f"
+    },
+    {
+      "path": "tools/test_registry.mjs",
+      "gitBlob": "9c2571b628c2343fcbb32118af4ae9c39e748004"
+    },
+    {
+      "path": "tools/test_rotary.mjs",
+      "gitBlob": "7af72073e62c73a1f9ded7a78964dd533a749bfb"
+    },
+    {
+      "path": "tools/test_rotary_events.mjs",
+      "gitBlob": "9fc25228df021fb5751b874bcc3f685136ff0237"
+    },
+    {
+      "path": "tools/test_scene.py",
+      "gitBlob": "0e40f8e3bb9b320889e63b99b18f2f91b5d73e01"
+    },
+    {
+      "path": "tools/test_screen_production.py",
+      "gitBlob": "8e5a26a84567894c5de3ecb3d59de9023755be5a"
+    },
+    {
+      "path": "tools/test_selection.mjs",
+      "gitBlob": "760688a27080c75ce7e419fda7c933f704511164"
+    },
+    {
+      "path": "tools/test_selection.py",
+      "gitBlob": "5640ce15ed389ae7beb2fad098f3c754cef41d8a"
+    },
+    {
+      "path": "tools/test_sonic.py",
+      "gitBlob": "a139fb9fb22557694071933adf7a6c977c5c634c"
+    },
+    {
+      "path": "tools/test_studio.mjs",
+      "gitBlob": "2266ff9be0560d2b75a70a21196ad8d112423117"
+    },
+    {
+      "path": "tools/test_studio.py",
+      "gitBlob": "40cea757f63df38570cfcf8fa5b805cad732738f"
+    },
+    {
+      "path": "tools/test_wallet.py",
+      "gitBlob": "726796d5d33e3ff9d1c850209b23f5d62e28b415"
+    },
+    {
+      "path": "tools/test_web.py",
+      "gitBlob": "6998a6c703f32d25a47fdc7a369c5b4e147930b0"
+    },
+    {
+      "path": "typography-fonts.json",
+      "gitBlob": "729bf62eeba685162fa6a70560edc2dd9a367484"
+    },
+    {
+      "path": "typography-tokens.json",
+      "gitBlob": "519f0a26ebbdc9dc36df51d599a1f17b77465c82"
+    },
+    {
+      "path": "typography.html",
+      "gitBlob": "ee76435f61c141a05db3e1e2f7f6eb65644055b9"
+    },
+    {
+      "path": "wallet.html",
+      "gitBlob": "fa62d9afda21012cca0900203292d340d1f6c863"
+    },
+    {
+      "path": "web/advanced-forms.css",
+      "gitBlob": "0780d4cdf68871cc3fe49e51701e91837e0eeca1"
+    },
+    {
+      "path": "web/advanced-forms.js",
+      "gitBlob": "8475d34ab5152a208122b3299b1dd0cc4770899e"
+    },
+    {
+      "path": "web/audio-monitor.css",
+      "gitBlob": "2e21ac8e9fde322e0c6852c386b71fb220049a9c"
+    },
+    {
+      "path": "web/audio-monitor.js",
+      "gitBlob": "2fe80db95c026ac89f91f266dd19fec6eb9fa604"
+    },
+    {
+      "path": "web/button.css",
+      "gitBlob": "240e9c594e090ee162bafe2d5260d0a95d274695"
+    },
+    {
+      "path": "web/button.js",
+      "gitBlob": "d8460a513d5c7ed7855796b11bd78b7788fc5dad"
+    },
+    {
+      "path": "web/completion.css",
+      "gitBlob": "2aa5edfb4304131fb1f0ea587e2758a958f3202a"
+    },
+    {
+      "path": "web/completion.js",
+      "gitBlob": "61ed6a5d85e494432bfa7765ca77045ac80367f0"
+    },
+    {
+      "path": "web/core-tokens.js",
+      "gitBlob": "b406038ad37f84a219891218144d747111f2f2a6"
+    },
+    {
+      "path": "web/core.css",
+      "gitBlob": "be79399869c1a9ca5ad040f566fbca1bc0d52376"
+    },
+    {
+      "path": "web/core.d.ts",
+      "gitBlob": "30744f336977ba4ac008b9cd58beb0a18bc240f6"
+    },
+    {
+      "path": "web/core.js",
+      "gitBlob": "22a6c8830df09cc8dbe9a70c2b9795b617c92623"
+    },
+    {
+      "path": "web/cue-director.css",
+      "gitBlob": "57374805d3fa59e5233c8ae6335319b2e333b2bc"
+    },
+    {
+      "path": "web/cue-director.js",
+      "gitBlob": "fb5c73681c605a2bb47c1ab4089e0e49ac254755"
+    },
+    {
+      "path": "web/data.css",
+      "gitBlob": "d974ccebb00202432f16be853799153cdf1aa0a5"
+    },
+    {
+      "path": "web/data.js",
+      "gitBlob": "fb14e23bbd1ed98e16a278a937d9e6386eb4f9ff"
+    },
+    {
+      "path": "web/dates.css",
+      "gitBlob": "98e0f215b52cf07e911bbc8c4c5b374fb995b513"
+    },
+    {
+      "path": "web/dates.js",
+      "gitBlob": "06a9211da57d1e6f865948694747f053c0038f95"
+    },
+    {
+      "path": "web/experience.js",
+      "gitBlob": "38cbf6eb8c99003770d8f3152268513828114ea1"
+    },
+    {
+      "path": "web/flipboards.css",
+      "gitBlob": "72049b522fefb4f09d4099675b6840fc29d71e5d"
+    },
+    {
+      "path": "web/flipboards.js",
+      "gitBlob": "5507ecab6adafaa1c9aed487ac8fd5e5395450a4"
+    },
+    {
+      "path": "web/forms.css",
+      "gitBlob": "8634f9345db73b596dc05ec9ba6f4c12a589faf2"
+    },
+    {
+      "path": "web/led.css",
+      "gitBlob": "9e731549ef9cc9110faca15992b6f21659ff272a"
+    },
+    {
+      "path": "web/led.js",
+      "gitBlob": "96098bc8c9606ac5e07e44647e9895770a371881"
+    },
+    {
+      "path": "web/marquee.css",
+      "gitBlob": "f28a852e15de337327bac94d88cc4c1d820900cb"
+    },
+    {
+      "path": "web/marquee.js",
+      "gitBlob": "81aa0c7cd1395e46ff5599879bb22d730a803b64"
+    },
+    {
+      "path": "web/materials.css",
+      "gitBlob": "1627d3181c9cec27ce20b445b2f89690a8c9f7e5"
+    },
+    {
+      "path": "web/mechanical.css",
+      "gitBlob": "54f763574658e085b913c642e065bf9e26429a0b"
+    },
+    {
+      "path": "web/mechanical.js",
+      "gitBlob": "deb1a0cc8da06de2a25ab14714b8816ccd21a4fc"
+    },
+    {
+      "path": "web/navigation.css",
+      "gitBlob": "5f90331a2156c0b268ffe029d469ab76b413ef73"
+    },
+    {
+      "path": "web/navigation.js",
+      "gitBlob": "7f66fd63a6e1f6e08302b6c633d8306ea39c92a9"
+    },
+    {
+      "path": "web/pickers.css",
+      "gitBlob": "21a20c73fa8bf9ac6c7d1f6fafb7602847ec1f1c"
+    },
+    {
+      "path": "web/pickers.js",
+      "gitBlob": "991229d12e67e83fdbc1f285fe6e1691b32c67b3"
+    },
+    {
+      "path": "web/production.css",
+      "gitBlob": "f3031512e8b4a4dae63bfcdbd9f3b230ee6958dd"
+    },
+    {
+      "path": "web/production.js",
+      "gitBlob": "f8f691dec355d0349d27685bea9ec22193f8f3b5"
+    },
+    {
+      "path": "web/scene.css",
+      "gitBlob": "0f679e98a2a77a8c079bb7e6ab7a07e40b32990d"
+    },
+    {
+      "path": "web/scene.js",
+      "gitBlob": "745071ea837da46ca2be02cd3340ed36dd8ac134"
+    },
+    {
+      "path": "web/screen-production.css",
+      "gitBlob": "783bb0443714bf50e064aa3fa393b2ce0c419108"
+    },
+    {
+      "path": "web/screen-production.js",
+      "gitBlob": "9e616612af7ca269dfbece1f875c80b7071692fc"
+    },
+    {
+      "path": "web/selection.css",
+      "gitBlob": "16928d45863970f317db070bef4140d3191021b4"
+    },
+    {
+      "path": "web/selection.js",
+      "gitBlob": "413a6b373cf8285fb1a3689f4cc198ff136435d6"
+    },
+    {
+      "path": "web/sequencer.js",
+      "gitBlob": "8a44e5dfada5c534b80796ebc667cb80bfb448d8"
+    },
+    {
+      "path": "web/sonic.css",
+      "gitBlob": "a7cf6b03e3f0077e6ccc32a86344636a57ccbeb8"
+    },
+    {
+      "path": "web/sonic.js",
+      "gitBlob": "e34059473837fb86ef8a6e1cc98aa34456bdeddf"
+    },
+    {
+      "path": "web/studio.css",
+      "gitBlob": "7ce7ebcdc967e4cd5925a50b5e894c6fc8ac6218"
+    },
+    {
+      "path": "web/studio.js",
+      "gitBlob": "69d62d35ad688ee14bba7de3299f9c9a58b3b28a"
+    },
+    {
+      "path": "web/typography.css",
+      "gitBlob": "9a703ef238feb6bed0b568e064fb7279645c91b4"
+    },
+    {
+      "path": "web/wallet.css",
+      "gitBlob": "e5cff30f57a5f370711ff0199201e1a1c2fe7953"
+    },
+    {
+      "path": "web/wallet.js",
+      "gitBlob": "03a0c8c3007013ad75f499e3cd8f4c59ee90de47"
+    }
+  ]
+}
