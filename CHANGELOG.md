@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.28 date pickers candidate — 2026-12-16
+- Added the approved mechanical single-date and date-range family in web/dates.js and web/dates.css, with independent material, surface, shape, size and color options, selection/range semantics, bounds, disabled dates, keyboard and reduced-motion support.
+- Added Date Picker Studio, API registry entries, examples, and pure/synthetic DOM/Chromium acceptance tests. New components do not change the legacy inline calendar, existing native-field range, time picker or canonical button.
+- Pure and synthetic event tests passed. Actual Chromium binary unavailable locally, so browser suite, native counterpart and device/AT validation remain open.
+
 ## 1.27.1 rotary origin candidate
 - Explicit minimum, center and numeric rotary origins with matched track and arc; mixer pans center-origin.
 - Pointer-only configurable detent, visible neutral tick, Delete and double-click/tap reset, spoken pan value; legacy omitted-origin appearance preserved.

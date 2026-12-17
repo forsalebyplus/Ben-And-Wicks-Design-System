@@ -29,3 +29,7 @@ Six new first-class form APIs, 24 studio entries, 69 references, 49 isolated can
 Center-origin mixer pan, explicit origin arc/track, detent and reset implemented. Pure geometry tests passed in isolated JS; full browser, touch and native validation still pending. Existing button files unchanged.
 
 Synthetic DOM checks of the new rotary passed: exact signed values and spoken labels, Delete, pointer snap, mouse/touch reset, duplicate suppression, mixer center origins and legacy appearance path. This is not browser or device testing.
+
+## v1.28 date pickers checkpoint
+
+The canonical mechanical date and date-range web candidates have been added, with the previous inline calendar, native-field range, time picker and approved button left intact. Pure civil-date checks and synthetic DOM event checks passed. Actual Chromium acceptance tests are provided, but local Chromium executable was unavailable. Native parity and real assistive-technology/device validation remain blocked. This is not an approved production release.

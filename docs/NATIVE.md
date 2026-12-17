@@ -31,3 +31,7 @@ h.dispose();
 ```
 
 Use safe-area provider in the consuming app, platform audio session APIs, device testing and tvOS focus/remote behavior. Native LED and fader are simplified implementations, not pixel-identical web counterparts. Native marquee, flipboard, buzzers, answer panels, advanced date/color/upload/search, full audio/mixer/lighting, drag editing, full native screen-deck choreography and rich chart/table parity remain open. Native device, accessibility, performance, TypeScript and package compatibility validation are required before production. No unsupported claim of Expo/tvOS certification.
+
+## Date controls (v1.28)
+
+The new mechanical single and range date pickers are web candidates in web/dates.js. No native date control previously existed in this library; a native mechanical counterpart is not included. Retain target-platform date controls until native parity, locale, civil-date state, accessibility, keyboard/TV focus, and real-device tests are implemented and reviewed. See [Date pickers](DATE_PICKERS.md).

@@ -1,7 +1,7 @@
 {
-  "version": "1.27.1-rotary-origin-candidate",
+  "version": "1.28-date-pickers-candidate",
   "status": "blocked-for-production",
-  "date": "2026-12-14",
+  "date": "2026-12-16",
   "scope": "Public design-system source; no private game changes",
   "verified": [
     {
@@ -28,6 +28,11 @@
       "gate": "Rotary origin geometry",
       "status": "passed-limited",
       "evidence": "Pure geometry/detent checks and synthetic DOM event wiring passed; real browser/device verification pending"
+    },
+    {
+      "gate": "Mechanical date family",
+      "status": "passed-limited",
+      "evidence": "Pure date arithmetic/validation and synthetic DOM event suite executed successfully. Actual Chromium acceptance suite supplied; local Chromium executable unavailable. Native and AT pending."
     }
   ],
   "blocked": [

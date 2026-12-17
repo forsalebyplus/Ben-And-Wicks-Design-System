@@ -153,8 +153,49 @@
     "mode": "isolated-candidate"
   },
   {
+    "id": "date-picker",
+    "title": "Date picker",
+    "source": "web/dates.js",
+    "factory": "createDatePicker",
+    "css": [
+      "web/materials.css",
+      "web/dates.css"
+    ],
+    "preview": "date-pickers.html",
+    "doc": "docs/DATE_PICKERS.md",
+    "props": {
+      "value": "2026-12-19",
+      "label": "Event date",
+      "today": "2026-12-16",
+      "defaultOpen": true
+    },
+    "native": null,
+    "mode": "isolated-candidate"
+  },
+  {
+    "id": "date-range-picker",
+    "title": "Mechanical date range",
+    "source": "web/dates.js",
+    "factory": "createDateRangePicker",
+    "css": [
+      "web/materials.css",
+      "web/dates.css"
+    ],
+    "preview": "date-pickers.html",
+    "doc": "docs/DATE_PICKERS.md",
+    "props": {
+      "start": "2026-12-18",
+      "end": "2026-12-23",
+      "label": "Event dates",
+      "today": "2026-12-16",
+      "defaultOpen": true
+    },
+    "native": null,
+    "mode": "isolated-candidate"
+  },
+  {
     "id": "calendar",
-    "title": "Calendar",
+    "title": "Calendar (legacy inline)",
     "source": "web/pickers.js",
     "factory": "createCalendar",
     "css": [
@@ -307,7 +348,7 @@
   },
   {
     "id": "range",
-    "title": "Date range",
+    "title": "Date range (legacy native fields)",
     "source": "web/advanced-forms.js",
     "factory": "createDateRange",
     "css": [

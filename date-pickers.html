@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ben&amp;Wicks Date Picker Studio</title>
+<link rel="stylesheet" href="web/materials.css"><link rel="stylesheet" href="web/pickers.css"><link rel="stylesheet" href="web/dates.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#382628,#181319 62%,#100f12);color:#ede1d1;font:14px/1.55 system-ui,sans-serif;color-scheme:dark}main{max-width:1100px;margin:auto;padding:24px}
+h1,h2,h3{font-family:Georgia,serif;color:#ffe3b0;margin:0 0 10px}h1{font-size:clamp(26px,4.5vw,42px)}h2{font-size:24px}h3{font-size:18px}a{color:#e8c78d}nav{margin:0 0 20px;display:flex;gap:14px;flex-wrap:wrap}.note{color:#bdb1a1;font-size:13px}section{border:1px solid #80684e85;border-radius:15px;background:#1f191ddd;padding:20px;margin:16px 0;min-width:0}.showcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}.sample{min-width:0}.sample .bw-date-picker{max-width:none}.settings,.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}.settings label{display:grid;gap:5px;color:#d6c4a8}.settings :is(select,input,button),.lab-action{font:inherit;color:#fff0d2;background:#221c20;border:1px solid #988060;border-radius:7px;padding:8px;min-height:44px;max-width:100%;width:100%}.settings input[type=color]{padding:4px}.settings .toggle{display:flex;align-items:center;gap:8px;min-height:44px}.settings .toggle input{width:19px;min-height:19px;accent-color:#dfb46e}details{margin:14px 0}summary{cursor:pointer;color:#edcf99;font-weight:650;padding:6px 0}pre{background:#100e12;border:1px solid #725c45;padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;color:#f3dfbf;font-size:12px}.lab-action{width:auto;cursor:pointer}.swatches{display:flex;gap:10px;flex-wrap:wrap}.swatches button{width:auto;flex:1}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#bdb1a1}.legend span{display:flex;gap:6px;align-items:center}.key{width:13px;height:13px;display:inline-block;border-radius:3px}.key.selected{background:linear-gradient(#ffe8a2,#bb7d13)}.key.today{border:1px solid #d0a76d}.key.range{background:#725329a6}.states .bw-date-picker{max-width:none}.readout{font-family:ui-monospace,monospace;color:#e5bd73;overflow-wrap:anywhere}.time-wrap{max-width:420px}footer{padding:14px 0;color:#bdb1a1;font-size:12px}.lab-action:focus-visible,summary:focus-visible,.settings :is(select,input):focus-visible{outline:2px solid #ffe4ad;outline-offset:3px}
+@media(max-width:700px){main{padding:12px}section{padding:12px}.showcase{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style></head><body><main><h1>Date Picker Studio</h1>
+<nav><a href="studio.html">Design Studio</a><a href="pickers.html">Extended forms</a><a href="advanced-forms.html">Advanced forms</a><a href="docs/DATE_PICKERS.md">Specification</a></nav>
+<section><div class="showcase">
+ <div class="sample"><h2>Single date</h2><div id="single"></div></div>
+ <div class="sample"><h2>Date range</h2><div id="range"></div></div>
+ </div><div class="legend"><span><i class="key selected"></i>Selected</span><span><i class="key today"></i>Today</span><span><i class="key range"></i>Within range</span></div>
+ <p id="event" role="status" class="readout">Pick a date or apply a range.</p><p class="note">Sample calendar uses December 16, 2026 as today. The production defaults use the actual local date.</p>
+ <div class="swatches"><button class="lab-action" id="open-both">Open both calendars</button><button class="lab-action" id="reset-example">Reset example dates</button></div>
+</section>
+<section><h2>Customize</h2><div class="settings" id="materials"></div>
+<details open><summary>Independent colors</summary><div class="settings" id="colors"></div><button class="lab-action" id="reset-colors">Use material colors</button></details>
+<details open><summary>Date behavior</summary><div class="settings" id="behavior"></div><p class="note">Minimum and maximum are inclusive. Blocked dates cannot be selected or crossed by a range. Required mode hides Clear. Range selection commits only on Apply.</p></details>
+</section>
+<section><h2>Control states</h2><div class="states" id="states"></div></section>
+<section><h2>Related time picker</h2><div id="time" class="time-wrap bw-material" data-bezel="gold" data-face="gold"></div><p class="note">The existing time picker remains unchanged. Shared bezel and face selections apply here as well.</p></section>
+<section><h2>Integration</h2><p class="note">Use the canonical modules; no screenshot reconstruction. The sample reflects your current settings.</p><pre id="sample"></pre><button class="lab-action" id="copy">Copy code</button></section>
+<footer>Web candidate · Native compilation, physical-device and assistive technology validation remain open.</footer>
+<script type="module">
+import {createDatePicker,createDateRangePicker,DATE_PICKER_OPTIONS} from './web/dates.js';
+import {createTimePicker} from './web/pickers.js';
+const $=id=>document.getElementById(id),log=v=>$('event').textContent=JSON.stringify(v);
+let style={appearance:'mechanical',bezel:'gold',face:'gold',surface:'smoked',size:'regular',selectionShape:'rounded',presentation:'disclosure',glow:true,motion:true},behavior={locale:'en-US',weekStart:0,showOutsideDays:true,clearable:true,required:false,min:'1900-01-01',max:'2100-12-31',disabledDates:[]};
+const fixture={today:'2026-12-16',defaultOpen:true,dismissOnOutside:false};
+const single=createDatePicker({...style,...behavior,...fixture,label:'Event date',value:'2026-12-19',onChange:log}),range=createDateRangePicker({...style,...behavior,...fixture,label:'Event dates',start:'2026-12-18',end:'2026-12-23',onChange:log});
+$('single').append(single.element);$('range').append(range.element);
+const states=[];
+for(const [label,props] of [['Empty',{}],['Disabled',{value:'2026-12-19',disabled:true}],['Read only',{value:'2026-12-19',readOnly:true}],['Required',{required:true}],['Loading',{value:'2026-12-19',loading:true}],['Selected',{value:'2026-12-19'}]]){
+ const c=createDatePicker({...style,...fixture,defaultOpen:false,label,...props});states.push(c);$('states').append(c.element)
+}
+const time=createTimePicker({value:'19:30',onChange:log});$('time').append(time.element);
+function sample(){
+ const props=JSON.stringify({...style,...behavior},null,2);
+ $('sample').textContent="import { createDatePicker, createDateRangePicker } from './web/dates.js';\n// Load web/materials.css and web/dates.css.\nconst options = "+props+";\nconst date = createDatePicker({ ...options, label: 'Event date', value: '2026-12-19', onChange: console.log });\nconst range = createDateRangePicker({ ...options, label: 'Event dates', start: '2026-12-18', end: '2026-12-23', onChange: console.log });\nmount.append(date.element, range.element);";
+}
+function apply(){
+ try{for(const c of [single,range])c.update({...style,...behavior});for(const c of states)c.update({...style,presentation:'disclosure'});$('time').dataset.bezel=style.bezel;$('time').dataset.face=style.face;sample()}catch(e){log(e.message)}
+}
+function select(host,key,label,items,value,onChange){
+ const l=document.createElement('label'),s=document.createElement('select');l.textContent=label;s.id='opt-'+key;
+ for(const item of items){const o=document.createElement('option');o.value=typeof item==='object'?item.value:item;o.textContent=typeof item==='object'?item.label:item;s.append(o)}
+ s.value=String(value);s.onchange=()=>{onChange(s.value);apply()};l.append(s);$(host).append(l)
+}
+function toggle(host,key,label,value,onChange){const l=document.createElement('label'),i=document.createElement('input');l.className='toggle';i.type='checkbox';i.id='opt-'+key;i.checked=value;i.onchange=()=>{onChange(i.checked);apply()};l.append(i,document.createTextNode(label));$(host).append(l)}
+for(const [k,values] of Object.entries(DATE_PICKER_OPTIONS))select('materials',k,({appearance:'Appearance',bezel:'Metal bezel',face:'Selected face',surface:'Field surface',size:'Size',selectionShape:'Selection shape',presentation:'Presentation'})[k],values,style[k],v=>style[k]=v);
+toggle('materials','glow','Selection illumination',true,v=>style.glow=v);toggle('materials','motion','Mechanical press motion',true,v=>style.motion=v);
+const colors={selectedFaceColor:['Selected fill','#e6b453'],selectedInk:['Selected text','#351805'],rangeColor:['Range fill','#735529'],rangeInk:['Range text','#ffebcb'],todayColor:['Today marker','#d0a76d'],fieldColor:['Field background','#161316'],fieldInk:['Field text','#fce4b5'],focusColor:['Focus outline','#ffe4ad'],glowColor:['Glow','#e7b056']};
+for(const [k,[label,color]] of Object.entries(colors)){const l=document.createElement('label'),i=document.createElement('input');i.type='color';i.id='opt-'+k;i.value=color;l.textContent=label;i.oninput=()=>{style[k]=i.value;apply()};l.append(i);$('colors').append(l)}
+$('reset-colors').onclick=()=>{for(const [k,[,v]] of Object.entries(colors)){delete style[k];$('opt-'+k).value=v}apply()};
+select('behavior','locale','Locale',[{value:'en-US',label:'English (US)'},{value:'en-GB',label:'English (UK)'},{value:'es-US',label:'Español'},{value:'fr-FR',label:'Français'},{value:'de-DE',label:'Deutsch'}],behavior.locale,v=>behavior.locale=v);
+select('behavior','weekStart','First day of week',[{value:'0',label:'Sunday'},{value:'1',label:'Monday'},{value:'6',label:'Saturday'}],behavior.weekStart,v=>behavior.weekStart=Number(v));
+for(const [k,label] of [['showOutsideDays','Show adjacent-month dates'],['clearable','Allow clearing'],['required','Required']])toggle('behavior',k,label,behavior[k],v=>behavior[k]=v);
+toggle('behavior','blocked','Block Dec 20 and 25',false,v=>behavior.disabledDates=v?['2026-12-20','2026-12-25']:[]);
+for(const [key,label] of [['min','Minimum date'],['max','Maximum date']]){const l=document.createElement('label'),i=document.createElement('input');i.type='date';i.id='opt-'+key;i.value=behavior[key];i.onchange=()=>{behavior[key]=i.value;apply()};l.textContent=label;l.append(i);$('behavior').append(l)}
+$('open-both').onclick=()=>{single.open();range.open()};
+$('reset-example').onclick=()=>{single.setValue('2026-12-19');range.setValue({start:'2026-12-18',end:'2026-12-23'});single.open();range.open();log('Example dates reset')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('sample').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select and copy manually'}};
+sample();
+window.bwDateStudio={single,range,states};
+</script></main></body></html>

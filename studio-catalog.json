@@ -144,18 +144,45 @@
     "browser": "Full browser/device validation not established"
   },
   {
+    "id": "date-pickers",
+    "title": "Date & date range pickers",
+    "group": "Forms",
+    "preview": "date-pickers.html",
+    "components": [
+      "Date picker",
+      "Mechanical date range",
+      "Calendar navigation",
+      "Range selection",
+      "Material and appearance",
+      "Date constraints",
+      "Control states"
+    ],
+    "status": "v1.28 canonical web candidate; legacy calendar and native range preserved",
+    "files": [
+      "web/dates.js",
+      "web/dates.css",
+      "web/materials.css",
+      "docs/DATE_PICKERS.md",
+      "tools/test_date_pickers.mjs",
+      "tools/test_date_picker_events.mjs",
+      "tools/test_date_pickers.py"
+    ],
+    "native": "Native counterpart not implemented; compilation/device validation pending",
+    "browser": "Pure and synthetic event checks passed; actual browser suite supplied, Chromium unavailable locally"
+  },
+  {
     "id": "pickers",
     "title": "Extended forms",
     "group": "Forms",
     "preview": "pickers.html",
     "components": [
-      "Calendar",
+      "Calendar (legacy inline)",
       "Time picker",
       "File drop",
       "Photo selector",
       "Room code"
     ],
-    "status": "web candidate",
+    "status": "Legacy calendar preserved; preferred date picker in Date Picker Studio",
     "files": [
       "web/pickers.js",
       "web/pickers.css",
@@ -218,13 +245,13 @@
     "components": [
       "Autocomplete",
       "Multiselect",
-      "Date range",
+      "Date range (legacy native fields)",
       "Color selector",
       "Reorder list",
       "Async validation",
       "Transfer status"
     ],
-    "status": "pure contract checks passed; browser pending",
+    "status": "Legacy native date range preserved; preferred mechanical range in Date Picker Studio",
     "files": [
       "web/advanced-forms.js",
       "web/advanced-forms.css",

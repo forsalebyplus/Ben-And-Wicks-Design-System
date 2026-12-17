@@ -1,0 +1,75 @@
+/* Mechanical date family; load after materials.css. A fixed bezel surrounds a recessed well. */
+.bw-date-picker.bw-material{
+ --date-field-bg:linear-gradient(#0c0b0d,#211a1c);--date-field-ink:#fce4b5;--date-well-bg:linear-gradient(145deg,#2b2427,#161316 65%);
+ --date-text:#ebdccc;--date-muted:#b8a997;--date-outline:#76604b;--date-button-bg:linear-gradient(#393032,#221c20);--date-button-ink:#f3dfbf;
+ --date-today-color:#d0a76d;--date-range-color:#725329a6;--date-range-ink:#ffebcb;--date-glow-color:#e7b05670;--date-focus:#ffe4ad;
+ --date-selected-face:var(--face);--date-selected-ink:var(--ink);--date-selected-border:#e7c185;--date-day-height:44px;--date-radius:8px;
+ display:grid;gap:8px;width:100%;min-width:0;max-width:32rem;color:var(--date-text);font-variant-numeric:tabular-nums;isolation:isolate
+}
+.bw-date-picker[data-surface=black]{--date-field-bg:linear-gradient(#050506,#111116);--date-well-bg:linear-gradient(145deg,#222229,#09090d);--date-button-bg:linear-gradient(#31313a,#18181d)}
+.bw-date-picker[data-surface=porcelain],.bw-date-picker[data-surface=ivory]{
+ --date-field-bg:linear-gradient(#f1f2f3,#fff);--date-well-bg:linear-gradient(145deg,#fff,#e7e8eb);--date-field-ink:#202127;
+ --date-text:#24232a;--date-muted:#625d58;--date-button-bg:linear-gradient(#fff,#e2e3e5);--date-button-ink:#29241c;
+ --date-today-color:#79521b;--date-range-color:#ead4a2;--date-range-ink:#362710;--date-outline:#9f8c6f;--date-focus:#75480c
+}
+.bw-date-picker[data-surface=ivory]{--date-field-bg:linear-gradient(#f3e9d8,#fff7e9);--date-well-bg:linear-gradient(145deg,#fff7e9,#eadcc1);--date-button-bg:linear-gradient(#fff8e8,#e4d5b8)}
+.bw-date-picker[data-size=compact]{--date-day-height:40px}
+.bw-date-picker[data-size=large]{--date-day-height:50px;--date-radius:10px}
+.bw-date-picker[data-selection-shape=circle]{--date-radius:100%}
+.bw-date-picker[data-selection-shape=square]{--date-radius:2px}
+.bw-date-picker [hidden]{display:none!important}
+.bw-date-picker .bw-date-label{font-size:14px;font-weight:650;line-height:1.35;color:var(--date-text)}
+.bw-date-picker.bw-material .bw-date-field{display:block;position:relative;padding:3px;border:0;background:var(--metal);border-radius:11px;box-shadow:0 5px 9px #0007;text-align:left;width:100%;min-height:0;color:var(--date-field-ink)}
+.bw-date-picker .bw-date-screen{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--date-field-bg);border-radius:8px;box-shadow:inset 0 3px 7px #0007;min-height:49px;padding:10px 13px;color:var(--date-field-ink);font-size:15px;font-weight:650;overflow-wrap:anywhere}
+.bw-date-picker .bw-date-value{min-width:0}
+.bw-date-picker .bw-date-icon{width:21px;height:20px;flex:none;border:1.5px solid currentColor;border-radius:4px;position:relative;background:linear-gradient(to bottom,transparent 5px,currentColor 5px,currentColor 6px,transparent 6px)}
+.bw-date-picker .bw-date-icon::before,.bw-date-picker .bw-date-icon::after{content:"";position:absolute;width:2px;height:6px;background:currentColor;top:-4px;border-radius:1px}
+.bw-date-picker .bw-date-icon::before{left:4px}.bw-date-picker .bw-date-icon::after{right:4px}
+.bw-date-picker .bw-date-bezel{background:var(--metal);padding:3px;border-radius:15px;box-shadow:0 8px 18px #0007;min-width:0}
+.bw-date-picker .bw-date-well{background:var(--date-well-bg);border-radius:12px;padding:12px;box-shadow:inset 0 3px 9px #0008;min-width:0}
+.bw-date-picker .bw-date-toolbar{display:grid;grid-template-columns:36px minmax(0,1.35fr) minmax(0,1fr) 36px;align-items:center;gap:6px;margin-bottom:12px}
+.bw-date-picker.bw-material :is(.bw-date-nav,.bw-date-month,.bw-date-year,.bw-date-quiet){
+ min-width:0;min-height:44px;padding:5px 7px;background:var(--date-button-bg);color:var(--date-button-ink);border:1px solid var(--date-outline);border-radius:7px;box-shadow:inset 0 1px #ffffff20,0 2px 3px #0004;font-size:13px;font-weight:650
+}
+.bw-date-picker.bw-material .bw-date-nav{font-size:24px;line-height:1;padding:0}
+.bw-date-picker :is(.bw-date-month,.bw-date-year){width:100%;color-scheme:dark}
+.bw-date-picker:is([data-surface=porcelain],[data-surface=ivory]) :is(.bw-date-month,.bw-date-year){color-scheme:light}
+.bw-date-picker .bw-date-week,.bw-date-picker .bw-date-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;min-width:0}
+.bw-date-picker .bw-date-week{margin-bottom:4px;color:var(--date-muted);font-size:11px;font-weight:650;overflow-wrap:anywhere}
+.bw-date-picker.bw-material .bw-date-day{position:relative;min-width:0;min-height:var(--date-day-height);width:100%;padding:0;margin:2px 0;border:1px solid transparent;border-radius:var(--date-radius);background:transparent;color:var(--date-text);font-size:14px;font-weight:550;transition:filter 100ms,transform 100ms;box-shadow:none}
+.bw-date-picker.bw-material .bw-date-day[data-outside=true]{color:var(--date-muted);opacity:.68}
+.bw-date-picker.bw-material .bw-date-day[data-in-range=true]{background:var(--date-range-color);color:var(--date-range-ink);border-radius:0;border-top:1px solid var(--date-outline);border-bottom:1px solid var(--date-outline);opacity:1}
+.bw-date-picker.bw-material .bw-date-day[data-today=true]:not([aria-pressed=true]){border:1px solid var(--date-today-color)}
+.bw-date-picker .bw-date-day[data-today=true]::after{content:"";position:absolute;bottom:3px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:var(--date-today-color)}
+.bw-date-picker.bw-material .bw-date-day[aria-pressed=true],.bw-date-picker.bw-material .bw-date-apply{
+ background:var(--date-selected-face);color:var(--date-selected-ink);border:1px solid var(--date-selected-border);font-weight:800;box-shadow:inset 0 1px 1px #fff6c766,inset 0 -2px 3px #0004,0 1px 6px var(--date-glow-color);opacity:1
+}
+.bw-date-picker.bw-material .bw-date-day[data-endpoint=start]{border-start-end-radius:0;border-end-end-radius:0}
+.bw-date-picker.bw-material .bw-date-day[data-endpoint=end]{border-start-start-radius:0;border-end-start-radius:0}
+.bw-date-picker .bw-date-day[aria-pressed=true][data-today=true]::after{background:currentColor}
+.bw-date-picker .bw-date-day:enabled:hover{filter:brightness(1.18);border-color:var(--date-today-color)}
+.bw-date-picker .bw-date-day:enabled:active,.bw-date-picker .bw-date-apply:enabled:active{transform:translateY(1px);filter:brightness(.88)}
+.bw-date-picker.bw-material .bw-date-day:disabled{opacity:.38;cursor:default;text-decoration:line-through}
+.bw-date-picker[data-disabled=true] .bw-date-day:disabled,.bw-date-picker[data-read-only=true] .bw-date-day:disabled{ text-decoration:none }
+.bw-date-picker.bw-material .bw-date-day[aria-pressed=true]:disabled{opacity:.7}
+.bw-date-picker[data-glow=false] .bw-date-day[aria-pressed=true],.bw-date-picker[data-glow=false] .bw-date-apply{box-shadow:inset 0 1px 1px #ffffff66,inset 0 -2px 3px #0004}
+.bw-date-picker .bw-date-footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px solid var(--date-outline);margin-top:10px;padding-top:11px}
+.bw-date-picker.bw-material .bw-date-apply{margin-inline-start:auto;border-radius:8px;min-height:44px;padding:6px 10px;font-size:13px}
+.bw-date-picker .bw-date-status{min-height:1.35em;font-size:12px;color:var(--date-muted);margin:0;text-align:center;overflow-wrap:anywhere}
+.bw-date-picker[data-invalid=true] .bw-date-field{outline:2px solid #db8b9b;outline-offset:1px}
+.bw-date-picker[data-disabled=true]{opacity:.62}
+.bw-date-picker.bw-material :is(button,select):focus-visible{outline:2px solid var(--date-focus);outline-offset:2px;z-index:1}
+.bw-date-picker[data-appearance=lowProfile] :is(.bw-date-field,.bw-date-bezel){padding:1px;box-shadow:0 2px 5px #0005;border-radius:9px}
+.bw-date-picker[data-appearance=minimal] :is(.bw-date-field,.bw-date-bezel){padding:1px;background:var(--date-outline);box-shadow:none;border-radius:9px}
+.bw-date-picker:is([data-appearance=lowProfile],[data-appearance=minimal]) .bw-date-well{border-radius:8px;box-shadow:none}
+.bw-date-picker[data-appearance=minimal] :is(.bw-date-screen,.bw-date-day,.bw-date-apply,.bw-date-nav,.bw-date-quiet,.bw-date-month,.bw-date-year){box-shadow:none!important}
+.bw-date-picker[data-motion=false] *{animation:none!important;transition:none!important}
+.bw-date-picker[data-motion=false] :is(.bw-date-day,.bw-date-apply):active{transform:none}
+@media(prefers-reduced-motion:reduce){.bw-date-picker *{animation:none!important;transition:none!important}.bw-date-picker :is(.bw-date-day,.bw-date-apply):active{transform:none}}
+@media(forced-colors:active){
+ .bw-date-picker :is(.bw-date-field,.bw-date-bezel,.bw-date-well){background:Canvas;color:CanvasText;border:1px solid ButtonText}
+ .bw-date-picker.bw-material .bw-date-day[aria-pressed=true]{background:Highlight;color:HighlightText;border:2px solid Highlight}
+ .bw-date-picker.bw-material .bw-date-day[data-in-range=true]{border:1px dashed Highlight}
+ .bw-date-picker.bw-material .bw-date-day[data-today=true]{outline:1px solid ButtonText}
+}
+@media(max-width:370px){.bw-date-picker .bw-date-well{padding:8px}.bw-date-picker .bw-date-toolbar{gap:4px;grid-template-columns:32px minmax(0,1.2fr) minmax(0,1fr) 32px}}

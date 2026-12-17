@@ -1,5 +1,7 @@
 # Extended form and flipboard studios — v1.6 candidate
 
+**Preferred date control:** See [Mechanical date picker family](DATE_PICKERS.md). The original inline calendar and time picker remain available unchanged.
+
 The interface should feel engineered, not decorated. These new components share the existing five bezel and nine face treatments via web/materials.css (apply bw-material scope and data-bezel/data-face). No system date/time picker styling is used. File browsing still invokes the operating system by design, as a safe alternative to drag/drop.
 
 ```js

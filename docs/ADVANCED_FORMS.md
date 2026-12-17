@@ -1,5 +1,7 @@
 # Advanced forms — v1.18 candidate
 
+**Preferred custom range:** Use [Mechanical date range picker](DATE_PICKERS.md) for the approved tactile appearance. The native-field range below remains available for compatibility.
+
 Seven independent web components. Load web/advanced-forms.css and wrap in .bw-advanced. Scope data-appearance=mechanical|lowProfile|minimal, data-bezel=gold|chrome|nickel|bronze|rose and data-surface=smoked|porcelain. Native date/color inputs deliberately retain OS picker behavior; these are not replacements for the earlier custom single-date calendar. No game identity or network logic. Import components from web/advanced-forms.js.
 
 ## autocomplete

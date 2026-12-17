@@ -1,12 +1,16 @@
 # Ben&Wicks Design System
 
-**Mechanical UI • v1.27.1 rotary origin candidate (approved button v1.0.0 preserved)**
+**Mechanical UI • v1.28 date pickers candidate (approved button v1.0.0 preserved)**
 
 A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind The Room is the first consumer. The signature gold control is modeled after a physical illuminated casino button: a fixed metallic bezel, recessed housing, independently moving cap, and slow, feathered light.
 
 ![Mechanical button material examples](reference/material-gallery.svg)
 
 **Digital entertainment. Physical craftsmanship.** · [Design philosophy](docs/EXPERIENCE_ENGINE.md)
+
+## Mechanical Date Picker Studio (v1.28 candidate)
+
+[Date & Date Range Studio](date-pickers.html) · [API, customization and tests](docs/DATE_PICKERS.md). Matched single-date and range controls with tactile navigation, five bevel materials, nine independent selected faces, four field surfaces, independent color overrides, disclosure/inline presentation, accessibility and local ISO date validation. Existing calendar, native-field range, time picker and approved button source are preserved. Pure and synthetic event checks passed; actual Chromium and native validation remain pending.
 
 ## Rotary origins (v1.27.1 candidate)
 
