@@ -1,0 +1,1 @@
+Create fonts/ beside App.tsx. Obtain Barlow-Bold.ttf, Barlow-ExtraBold.ttf, Barlow-Medium.ttf, BarlowSemiCondensed-Bold.ttf from the Google Fonts upstream locations specified in typography-fonts.json. Pin upstream commit/checksums, keep corresponding OFL.txt and original copyright notice. No font assets are redistributed here. Validate names/aliases before prebuild.
