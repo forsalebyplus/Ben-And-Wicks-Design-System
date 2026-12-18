@@ -1,0 +1,2 @@
+const isTV=process.env.EXPO_TV==='1';
+module.exports={expo:{name:'Ben&Wicks Native Review',slug:'benandwicks-native-review',version:'1.0.0',orientation:isTV?'landscape':'default',ios:{bundleIdentifier:'us.benwick.designreview'+(isTV?'.tv':'')},plugins:[['@react-native-tvos/config-tv',{isTV}],['expo-font',{fonts:['./fonts/Barlow-Bold.ttf','./fonts/Barlow-ExtraBold.ttf','./fonts/Barlow-Medium.ttf','./fonts/BarlowSemiCondensed-Bold.ttf']}]]}};
