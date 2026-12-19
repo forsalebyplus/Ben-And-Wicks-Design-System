@@ -14,6 +14,8 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={'width':1240,'height':920},device_scale_factor=1,reduced_motion='reduce')
     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     def mount(extra=''):
+        # Fresh document/global realm prevents repeated script declarations during captures.
+        page.goto('about:blank')
         page.set_content(f'''<style>{css}
         *{{box-sizing:border-box}}body{{margin:0;background:#180f16;color:#f9e9d9;font:15px system-ui;padding:30px}}.matrix{{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 12px;align-items:center}}.matrix .bw-control{{max-width:none;--bw-button-height:var(--sample-height)}}.header{{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#dfb78a;text-align:center}}.state{{grid-column:1/-1;color:#eabf93;font-weight:700;margin-top:4px}}h1{{margin:0 0 10px;font-size:26px}}p{{margin:0 0 24px;color:#c5ae9d}}{extra}</style><div id="mount"></div><script>{js}
         const $=id=>document.getElementById(id);
