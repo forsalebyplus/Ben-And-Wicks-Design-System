@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.30.0-rc.2 mechanical button shapes candidate — 2026-12-19
+- QA-only follow-up to rc.1: corrected screenshot harness document reset, 980 actual Chromium matrix samples passed, and committed both real screenshot comparisons. Default remains unchanged.
+
+## v1.30.0-rc.1 mechanical button shapes candidate — 2026-12-19
+- Opt-in bubble radius at 26% of the rendered height, scoped web CSS opt-in, factory option/data attribute and matching native package option. Default pill unchanged.
+- Layers, focus and glow share one outer radius. Existing colors and momentary/latch behavior retained. No LED, split-flap, or answer-panel changes.
+- Shared core token, synchronized labs, registry, docs, automated state/size matrix and native model tests. Browser visual and native device review gates remain open.
+
 ## v1.29 skeleton motion & neutral faces candidate — 2026-12-17
 - Added Shimmer and Still to the canonical loading skeleton; legacy Pulse remains default. In-place updates, Core/OS/explicit motion override, hidden/offscreen pause, teardown and stable live status.
 - Added porcelain white and piano black mechanical faces with full material tokens, shared geometry/behavior, all five bezels, independent focus/disabled treatments, refreshed lab, core/native mapping and gallery. The prior CSS is an exact prefix; button JS is unchanged.

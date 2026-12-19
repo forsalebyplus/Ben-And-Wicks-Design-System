@@ -37,3 +37,31 @@ button.update({face:'black', bezel:'chrome'});
 ```
 
 Open the "White & black material review" in index.html, and select each state to compare both faces across five bezels. `node tools/test_button_palette.mjs` checks baseline integrity, token/material stops and actual factory state transitions; `BUTTON_QA_DIR=/tmp/bw-neutral-audit python tools/test_button_neutrals.py` runs the real-browser 100-sample matrix and captures screenshots (requires installed Playwright Chromium). Native face types and asset mapping are updated, but regenerate 33 PNG layers and compile/device-test before adopting either new face on native. No native visual parity is asserted.
+
+## Mechanical button shape (v1.30)
+
+```js
+const button = createButton({label:'Ready', shape:'bubble', face:'violet', bezel:'nickel'});
+button.update({shape:'pill'});      // explicitly keep legacy shape
+button.update({shape:undefined});   // inherit game scope again
+// button.destroy() when permanently removing a factory-created button.
+```
+
+```css
+.group-therapy {
+  --bw-button-bubble: 1;  /* 0 = pill (default), 1 = bubble */
+  --bw-button-height: 56px;
+}
+```
+
+- `createButton` sets `data-shape="pill"` or `data-shape="bubble"` for explicit options. Omitted/invalid shape leaves the attribute absent so it inherits the scope; without a scope it is pill. Explicit shape always wins.
+- The single resolved radius `--bw-button-radius` is used by the bezel, halo, well (minus 7px), cap (minus 9px), and neutral focus edge (plus 8px). Inner radii clamp to zero. The knob and loading spinner remain circular independent controls.
+- Bubble uses **0.26 × actual border-box height**, not width; the generated ratio comes from `core/tokens.json → geometry.button.shape`. 56px → 14.56px; 70px → 18.2px; 100px → 26px. The legacy source actually used 25/18/16px (33px neutral focus edge), not a 50% pill at every height. Pill preserves these exact values on web, including when height was externally overridden.
+- Use `--bw-button-height` for CSS-only markup (minimum 48px) and responsive sizing; the factory additionally measures real height via ResizeObserver, including explicit CSS height overrides. For a manually authored button, use the height token instead of overriding height directly. Dispose permanently removed factory buttons using `destroy()`.
+- All seven faces, all five bezels, existing momentary/latch/switch mechanics, labels, disabled/loading, keyboard focus and reduced-motion behavior are preserved. Rounded glow follows the bezel. No changes to LED, flipboard or answer panel.
+
+The canonical vector native package exposes the same option via both JSX and `createButton` with measured logical height. Generate tokens with `node tools/generate_core.mjs`, `node tools/generate_native_tokens.mjs`, `npm run generate:native`; all `--check` paths enforce the source-of-truth contract.
+
+Review: `BUTTON_SHAPE_QA_DIR=reference/button-shapes python tools/test_button_shapes.py` runs the real-browser matrix and captures 56/100px comparisons of gold/gold, violet/nickel, white/chrome across rest, pressed, disabled, latch-selected, focused and loading states. Native device visuals/remote behavior still require Apple simulator and hardware sign-off.
+
+Verified Chromium snapshots: [56px](../reference/button-shapes/button-shapes-56.png) · [100px](../reference/button-shapes/button-shapes-100.png). [Successful QA run](https://github.com/forsalebyplus/Ben-And-Wicks-Design-System/actions/runs/50503468451). At heights greater than 96.15px the computed bubble radius can exceed the legacy fixed 25px web pill; this is intentional adherence to the requested ratio and exact backward compatibility.

@@ -1,0 +1,31 @@
+name: Mechanical button shape QA
+on:
+  pull_request:
+    paths:
+      - 'web/button.*'
+      - 'core/tokens.json'
+      - 'packages/native/**'
+      - 'tools/test_button_shapes.py'
+      - '.github/workflows/button-shape-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/test_button_shapes.py
+        env:
+          BUTTON_SHAPE_QA_DIR: reference/button-shapes
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mechanical-button-shapes
+          path: reference/button-shapes/*.png
+          if-no-files-found: warn

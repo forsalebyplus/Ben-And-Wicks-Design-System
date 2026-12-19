@@ -39,11 +39,17 @@ export function answerModel(o:AnswerOptions={}){
  const answer=revealed?String(o.answer??''):'',points=revealed?String(o.points??''):'';
  return {rank,revealed,answer,points,motion:o.motion!==false,bezel:bezelOf(o.bezel),concealedFace:faceOf(o.concealedFace,'burgundy'),revealedFace:faceOf(o.revealedFace,'gold'),ariaLabel:revealed?'Answer '+rank+': '+answer+', '+points+' points':'Answer '+rank+', concealed'};
 }
-export interface ButtonOptions {label?:string;face?:ButtonFace;bezel?:Bezel;glow?:boolean;mode?:'momentary'|'latch';selected?:boolean;disabled?:boolean;loading?:boolean;motion?:boolean;onPress?:()=>void;onChange?:(selected:boolean)=>void}
+export type ButtonShape='pill'|'bubble';
+/** Match the canonical shape token; keep legacy native pill scaling unchanged. */
+export function buttonRadii(shape:ButtonShape,height:number){
+ const g=T.button,k=height/g.height,outer=shape==='bubble'?height*g.bubbleRadiusRatio:g.radius*k;
+ return {outer,well:Math.max(0,outer-g.wellInset*k),cap:Math.max(0,outer-g.capInset[0]*k),focus:outer+g.focusOffset*k};
+}
+export interface ButtonOptions {shape?:ButtonShape;label?:string;face?:ButtonFace;bezel?:Bezel;glow?:boolean;mode?:'momentary'|'latch';selected?:boolean;disabled?:boolean;loading?:boolean;motion?:boolean;onPress?:()=>void;onChange?:(selected:boolean)=>void}
 export function buttonModel(o:ButtonOptions={},pressed=false,focused=false){
  const mode=o.mode==='latch'?'latch':'momentary',selected=mode==='latch'&&o.selected===true,loading=o.loading===true,disabled=o.disabled===true||loading,face=buttonFaceOf(o.face);
  // Web specificity: steady selected/focus indication wins over glow=false and disabled.
  const halo=selected?T.button.latchHalo:focused&&!disabled?0.65:!disabled&&o.glow===true?0.18:0;
- return {mode,selected,loading,disabled,face,bezel:bezelOf(o.bezel),label:o.label??'Join the Room',pressed:selected||(!disabled&&pressed),halo,glow:o.glow===true,animateGlow:o.glow===true&&!selected&&!focused&&!disabled&&o.motion!==false,opacity:o.disabled&&!loading?(face==='white'||face==='black'?T.button.neutralDisabledOpacity:T.button.disabledOpacity):1,ariaLabel:o.label??'Join the Room'};
+ return {shape:o.shape==='bubble'?'bubble' as const:'pill' as const,mode,selected,loading,disabled,face,bezel:bezelOf(o.bezel),label:o.label??'Join the Room',pressed:selected||(!disabled&&pressed),halo,glow:o.glow===true,animateGlow:o.glow===true&&!selected&&!focused&&!disabled&&o.motion!==false,opacity:o.disabled&&!loading?(face==='white'||face==='black'?T.button.neutralDisabledOpacity:T.button.disabledOpacity):1,ariaLabel:o.label??'Join the Room'};
 }
 export function activateButton(o:ButtonOptions){const b=buttonModel(o);if(b.disabled)return false;if(b.mode==='momentary')o.onPress?.();else o.onChange?.(!b.selected);return true;}

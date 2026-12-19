@@ -1,12 +1,16 @@
 # Ben&Wicks Design System
 
-**Mechanical UI • v1.29 skeleton motion & neutral faces candidate (approved button baseline preserved)**
+**Mechanical UI • v1.30 mechanical button shapes candidate (approved default preserved)**
 
 A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind The Room is the first consumer. The signature gold control is modeled after a physical illuminated casino button: a fixed metallic bezel, recessed housing, independently moving cap, and slow, feathered light.
 
 ![Mechanical button material examples](reference/material-gallery.svg)
 
 **Digital entertainment. Physical craftsmanship.** · [Design philosophy](docs/EXPERIENCE_ENGINE.md)
+
+## Mechanical button shapes (v1.30 candidate)
+
+The mechanical button adds an opt-in `shape: 'bubble'` for Group Therapy. Omitted shape preserves the exact existing pill look. See [shape API and scope](docs/INTEGRATION.md#mechanical-button-shape-v130), [native package](packages/native/README.md), and the [button lab](index.html). No LED, split-flap, or answer-panel geometry changes.
 
 ## Skeleton motion & neutral faces (v1.29 candidate)
 
@@ -198,11 +202,13 @@ Select any of seven face colors and five bezel finishes independently, choose an
 </script>
 ```
 
+Opt in per control: `createButton({label:'Ready', shape:'bubble'})`. Or set `--bw-button-bubble: 1` on a game container to shape all controls that omit the option. Explicit `shape:'pill'` overrides that scope; use `update({shape:undefined})` to restore inheritance. Set `--bw-button-height:56px` for a CSS-sized 56px button (14.56px bubble radius). The rendered height also follows direct CSS size overrides through ResizeObserver.
+
 Serve module-based examples over HTTP, e.g. `python -m http.server 8000`. The standalone lab can be opened directly from disk.
 
 ## Quick start — React Native / Expo
 
-Generate the transparent native artwork first (see below), then copy the entire `native/` directory into the shared UI library.
+For the new vector native package use `@benandwicks/native` (see [native package API](packages/native/README.md)); it supports `<MechanicalButton shape="bubble" label="Ready" style={{height:56}} />`. The old asset-based `native/` prototype below remains unchanged and is not the shape-enabled native package. Generate transparent artwork before using that legacy prototype.
 
 ```tsx
 import { MechanicalButton } from './native/MechanicalButton';
@@ -236,6 +242,7 @@ Selection is controlled by application state. For asynchronous server changes, b
 |---|---|
 | face | gold, emerald, ruby, sapphire, violet, white, black |
 | bezel | gold, rose, chrome, bronze, nickel |
+| shape | pill (default), bubble (opt-in, radius = 26% of measured height) |
 | mode | momentary, latch, switch |
 | selected | Boolean for latch/switch |
 | glow | Boolean; default true |
