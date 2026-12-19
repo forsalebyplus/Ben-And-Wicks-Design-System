@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.30.0-rc.2 mechanical button shapes candidate — 2026-12-19
+- QA-only follow-up to rc.1: corrected screenshot harness document reset, 980 actual Chromium matrix samples passed, and committed both real screenshot comparisons. Default remains unchanged.
+
 ## v1.30.0-rc.1 mechanical button shapes candidate — 2026-12-19
 - Opt-in bubble radius at 26% of the rendered height, scoped web CSS opt-in, factory option/data attribute and matching native package option. Default pill unchanged.
 - Layers, focus and glow share one outer radius. Existing colors and momentary/latch behavior retained. No LED, split-flap, or answer-panel changes.

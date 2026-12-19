@@ -1,4 +1,4 @@
-# Ben&Wicks Native — v1.30.0-rc.1
+# Ben&Wicks Native — v1.30.0-rc.2
 React Native vector implementation, based on the canonical **web commit [de679be77c23030ecd370be2a0245c9d56d68897](https://github.com/forsalebyplus/Ben-And-Wicks-Design-System/tree/de679be77c23030ecd370be2a0245c9d56d68897)**. No WebView, DOM, raster atlas, native bridge authored here, game assets, or dependency on older experimental `native/`. Intended for Expo SDK 58, React Native 0.88 via react-native-tvos and React 19.3, iOS/iPadOS/tvOS. Candidate until Apple simulator/device review.
 
 ## Install

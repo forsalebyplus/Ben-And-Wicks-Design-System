@@ -43,6 +43,11 @@
       "gate": "Neutral mechanical button faces",
       "status": "passed-limited",
       "evidence": "Seven-face consistency, immutable baseline, static material contrast calculations, 10 face/bezel synthetic interaction checks. Real-browser screenshot matrix and native device validation pending."
+    },
+    {
+      "gate": "Mechanical button shape",
+      "status": "passed-limited",
+      "evidence": "GitHub Actions run 50503468451: 980 actual Chromium material/state/shape samples across 56 and 100 px, plus responsive, scope, keyboard focus, press, and latch checks; two actual screenshots captured and reviewed. Native generator, model, TypeScript passed. Apple device/AT pending."
     }
   ],
   "blocked": [
@@ -52,7 +57,7 @@
     },
     {
       "gate": "Browser regression suite",
-      "reason": "Playwright acceptance scripts and shape screenshot CI supplied; Chromium unavailable locally and downloads blocked. Review real browser results and screenshot matrix."
+      "reason": "Full browser regression suite remains open; targeted shape QA passed on GitHub Actions run 50503468451 (980 samples and interactive checks)."
     },
     {
       "gate": "Native compilation and devices",

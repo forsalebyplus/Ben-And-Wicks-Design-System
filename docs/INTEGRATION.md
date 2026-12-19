@@ -63,3 +63,5 @@ button.update({shape:undefined});   // inherit game scope again
 The canonical vector native package exposes the same option via both JSX and `createButton` with measured logical height. Generate tokens with `node tools/generate_core.mjs`, `node tools/generate_native_tokens.mjs`, `npm run generate:native`; all `--check` paths enforce the source-of-truth contract.
 
 Review: `BUTTON_SHAPE_QA_DIR=reference/button-shapes python tools/test_button_shapes.py` runs the real-browser matrix and captures 56/100px comparisons of gold/gold, violet/nickel, white/chrome across rest, pressed, disabled, latch-selected, focused and loading states. Native device visuals/remote behavior still require Apple simulator and hardware sign-off.
+
+Verified Chromium snapshots: [56px](../reference/button-shapes/button-shapes-56.png) · [100px](../reference/button-shapes/button-shapes-100.png). [Successful QA run](https://github.com/forsalebyplus/Ben-And-Wicks-Design-System/actions/runs/50503468451). At heights greater than 96.15px the computed bubble radius can exceed the legacy fixed 25px web pill; this is intentional adherence to the requested ratio and exact backward compatibility.
