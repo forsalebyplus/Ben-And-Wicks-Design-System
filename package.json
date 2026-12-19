@@ -1,6 +1,6 @@
 {
   "name": "@benandwicks/native",
-  "version": "1.29.0-native.1",
+  "version": "1.30.0-rc.1",
   "description": "Canonical Ben&Wicks vector controls for React Native iOS and tvOS (web v1.29 parity candidate)",
   "main": "./packages/native/src/index.tsx",
   "react-native": "./packages/native/src/index.tsx",

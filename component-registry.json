@@ -13,7 +13,8 @@
       "label": "Join the Room",
       "face": "gold",
       "bezel": "gold",
-      "mode": "momentary"
+      "mode": "momentary",
+      "shape": "pill"
     },
     "native": "MechanicalButton",
     "mode": "isolated-candidate",
@@ -34,6 +35,7 @@
         "bronze",
         "nickel"
       ],
+      "shape": ["pill", "bubble"],
       "mode": [
         "momentary",
         "latch",

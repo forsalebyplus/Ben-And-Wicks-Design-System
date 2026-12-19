@@ -19,3 +19,6 @@ skeleton.update({animation:choice, motion:theme.motion});
 Use the resolved boolean Core motion preference, or inherit the scoped Core motion attribute. On unmount call `skeleton.destroy()` before removing its element. Do not recreate on mere preference changes. No local CSS keyframes or geometry overrides are needed.
 
 Add `white` and `black` to button selectors and pass the existing `face` option (or Core `buttonFace`); do not override cap gradients. Use the original five bezel IDs. For native, regenerate the transparent layers with `python tools/render_assets.py`, then compile and visually verify in the consuming app. The native skeleton is not implemented. Review/pin the canonical candidate and run real browser, accessibility, and native tests before publishing the experience site.
+
+## v1.30 mechanical button shape
+No migration required. Existing web and vector-native buttons preserve their previous default radii and behavior. Set `shape:'bubble'` per control or `--bw-button-bubble:1` on a web game scope for the speech-bubble geometry; explicit pill overrides scope. The new native option is in `@benandwicks/native`, not the older image-based prototype. See [shape API](INTEGRATION.md#mechanical-button-shape-v130).

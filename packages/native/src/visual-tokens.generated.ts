@@ -1,4 +1,4 @@
-// AUTO-GENERATED from immutable web CSS + canonical token JSON. Run node packages/native/generate-tokens.mjs.
+// AUTO-GENERATED from canonical web CSS + canonical token JSON. Run node packages/native/generate-tokens.mjs.
 export const visualTokens = {
   "sourceCommit": "de679be77c23030ecd370be2a0245c9d56d68897",
   "bezels": {
@@ -856,6 +856,7 @@ export const visualTokens = {
   },
   "button": {
     "radius": 25,
+    "bubbleRadiusRatio": 0.26,
     "wellInset": 7,
     "wellRadius": 18,
     "capInset": [

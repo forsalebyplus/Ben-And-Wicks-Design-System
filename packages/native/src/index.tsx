@@ -5,7 +5,7 @@ import {AnswerPanel,type AnswerPanelProps} from './AnswerPanel';
 import {MechanicalButton,type MechanicalButtonProps} from './MechanicalButton';
 export {LedDisplay,Flipboard,AnswerPanel,MechanicalButton};
 export type {LedDisplayProps,FlipboardProps,AnswerPanelProps,MechanicalButtonProps};
-export type {Bezel,LedColor,PlateFace,ButtonFace} from './model';
+export type {Bezel,LedColor,PlateFace,ButtonFace,ButtonShape} from './model';
 export {visualTokens} from './visual-tokens.generated';
 // Declarative factory equivalents: return a React element, never a DOM node or imperative mutable handle.
 // Invoke inside render; subsequent calls reconcile the same component by React type/key.

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {ledModel,flipModel,answerModel,buttonModel,activateButton} from '../src/model.ts';
+import {ledModel,flipModel,answerModel,buttonModel,activateButton,buttonRadii} from '../src/model.ts';
 import {visualTokens as T} from '../src/visual-tokens.generated.ts';
 test('LED timer punctuation, padding, segments and vector positions',()=>{
  const a=ledModel({value:'1:18',cells:3,label:'TIME',color:'ice',bezel:'nickel'});
@@ -36,4 +36,28 @@ test('button palette, mode, focus, disabled/loading and selected halo compatibil
  assert(activateButton({mode:'latch',selected:true,onChange:v=>changes.push(v)}));assert.deepEqual(changes,[false]);
  assert.equal(buttonModel({mode:'latch',selected:true}).pressed,true);assert.equal(buttonModel({mode:'momentary',selected:true}).selected,false);
  assert.equal(buttonModel({glow:true,motion:false}).animateGlow,false);
+});
+
+test('button shape is opt-in; measured height derives concentric native layer radii',()=>{
+ assert.equal(buttonModel().shape,'pill');
+ assert.equal(buttonModel({shape:'bubble'}).shape,'bubble');
+ assert.equal(buttonModel({shape:'invalid'}).shape,'pill');
+ for(const h of [48,56,70,112,180]){
+  const k=h/T.button.height,b=buttonRadii('bubble',h),p=buttonRadii('pill',h);
+  assert.equal(b.outer,h*T.button.bubbleRadiusRatio);
+  assert.equal(b.well,b.outer-T.button.wellInset*k);
+  assert.equal(b.cap,b.outer-T.button.capInset[0]*k);
+  assert.equal(b.focus,b.outer+T.button.focusOffset*k);
+  assert.equal(p.outer,T.button.radius*k);
+  assert(Math.abs(p.well-T.button.wellRadius*k)<1e-9);
+  assert(Math.abs(p.cap-T.button.capRadius*k)<1e-9);
+  for(const face of Object.keys(T.caps))for(const bezel of Object.keys(T.bezels)){
+   const options={shape:'bubble',face,bezel};
+   assert.equal(buttonModel(options,true).pressed,true);
+   assert.equal(buttonModel({...options,disabled:true},true).pressed,false);
+   assert.equal(buttonModel({...options,loading:true},true).disabled,true);
+   assert.equal(buttonModel({...options,mode:'latch',selected:true}).pressed,true);
+   assert.equal(buttonModel(options,false,true).halo,.65);
+  }
+ }
 });

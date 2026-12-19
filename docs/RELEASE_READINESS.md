@@ -38,3 +38,6 @@ The canonical mechanical date and date-range web candidates have been added, wit
 ## v1.29 skeleton & neutral faces
 
 The original approved CSS blob (240e9c594e090ee162bafe2d5260d0a95d274695) is now an exact prefix of the canonical CSS, with only additive white/black rules; JS blob d8460a513d5c7ed7855796b11bd78b7788fc5dad remains exact. Static material contrast and synthetic DOM checks cover the new faces across every bezel and original button mode, and the skeleton option, teardown, motion and status contracts. A real-browser matrix (100 state/face/bezel samples) and skeleton CSS acceptance script are provided, but Chromium was unavailable locally. Native assets have not been regenerated, native source has not been compiled, and device/AT testing remains outstanding. The candidate is not a production release.
+
+## v1.30.0-rc.1 mechanical button shape
+The original master radii are preserved when no shape is requested; the exact historical blob check now normalizes only the intentional shape wiring. All other canonical button CSS and JS are checked against the previous snapshot. Pure RC, native model and native TypeScript checks pass. The Chromium matrix is supplied and CI is configured; local Chromium is missing and the download was blocked. Native Apple device/AT validation remains pending. This can be tagged as an evaluation prerelease only.

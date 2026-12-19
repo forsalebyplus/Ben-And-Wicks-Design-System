@@ -7,8 +7,22 @@ const tokens=JSON.parse(tokenText),core=JSON.parse(coreText),schema=JSON.parse(s
 const faces=['gold','emerald','ruby','sapphire','violet','white','black'],bezels=['gold','rose','chrome','bronze','nickel'];
 const gitBlob=s=>createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
 const marker='\n/* Additive neutral face palette.';
-assert(css.includes(marker));assert.equal(gitBlob(css.split(marker)[0]),'240e9c594e090ee162bafe2d5260d0a95d274695','all original CSS must remain byte-for-byte');
-assert.equal(gitBlob(js),'d8460a513d5c7ed7855796b11bd78b7788fc5dad','approved button interaction source must remain byte-for-byte');
+// Normalize only the intentional geometry edits; keep the pre-existing material/state
+// and event implementation byte-for-byte against the approved baseline.
+const legacyCss=css
+ .replace(/\n\/\* BEGIN generated button shape tokens \*\/[\s\S]*?\.bw-control\[data-shape=bubble\]\{--_bw-shape:1\}/,'')
+ .replace('height:var(--bw-button-height,70px);min-height:48px;border:0;border-radius:var(--bw-button-radius)','height:70px;min-height:48px;border:0;border-radius:25px')
+ .replace('inset:0;border-radius:inherit','inset:0;border-radius:25px')
+ .replace('inset:7px;border-radius:max(0px,calc(var(--bw-button-radius) - 7px))','inset:7px;border-radius:18px')
+ .replace('inset:9px 10px;border-radius:max(0px,calc(var(--bw-button-radius) - 9px))','inset:9px 10px;border-radius:16px')
+ .replace('border-radius:calc(var(--bw-button-radius) + 8px);pointer-events:none','border-radius:33px;pointer-events:none');
+assert(css.includes(marker));assert.equal(gitBlob(legacyCss.split(marker)[0]),'240e9c594e090ee162bafe2d5260d0a95d274695','all original non-shape CSS must remain byte-for-byte');
+assert.equal(gitBlob(legacyCss),'a1882f20219a298d42fabc0b44f0cfebabcff38c','neutral face/state rules must also remain unchanged');
+const legacyJs=js
+ .replace(/ \/\/ Actual rendered height[\s\S]*? observer\?\.observe\(b,\{box:'border-box'\}\);\n/,'')
+ .replace(/;\n if\(o\.shape==='pill'\|\|o\.shape==='bubble'\)b\.dataset\.shape=o\.shape;else delete b\.dataset\.shape;\n Object\.assign/,';Object.assign')
+ .replace('return {element:b,update,destroy(){observer?.disconnect();b.remove()}};','return {element:b,update};');
+assert.equal(gitBlob(legacyJs),'d8460a513d5c7ed7855796b11bd78b7788fc5dad','approved button interaction source must remain unchanged apart from shape wiring');
 assert.deepEqual(Object.keys(tokens.face),faces);assert.deepEqual(Object.keys(tokens.bezel),bezels);assert.deepEqual(core.materials.buttonFace,tokens.face);assert.deepEqual(schema.properties.buttonFace.enum,faces);
 assert(lab.includes(css));assert(typography.includes(css));assert(lab.includes(js.replace('export function createButton','function createButton')));assert(typography.includes(js.replace('export function createButton','function createButton')));
 const labFaces=[...lab.match(/const faces=\[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(m=>m[1]);assert.deepEqual(labFaces,faces);
@@ -47,7 +61,7 @@ const {createButton}=await import('data:text/javascript;base64,'+Buffer.from(js)
 for(const face of ['white','black'])for(const bezel of bezels){
  let presses=0,changes=[],button;
  button=createButton({face,bezel,label:'Action',onPress:()=>presses++,onChange:v=>{changes.push(v);button.update({selected:v})}});
- const e=button.element,cap=e.find('bw-cap'),well=e.find('bw-well');
+ const e=button.element;assert.equal(e.dataset.shape,undefined);button.update({shape:'bubble'});assert.equal(e.dataset.shape,'bubble');button.update({shape:'pill'});assert.equal(e.dataset.shape,'pill');button.update({shape:undefined});assert.equal(e.dataset.shape,undefined);const cap=e.find('bw-cap'),well=e.find('bw-well');
  assert.equal(e.dataset.face,face);assert.equal(e.dataset.bezel,bezel);assert.equal(e.getAttribute('aria-label'),'Action');
  e.click();assert.equal(presses,1);button.update({preview:'pressed'});assert.equal(e.dataset.preview,'pressed');button.update({preview:'focused'});assert.equal(e.dataset.preview,'focused');
  button.update({mode:'latch',selected:false,preview:''});assert.equal(e.getAttribute('aria-pressed'),'false');e.click();assert.equal(e.getAttribute('aria-pressed'),'true');e.click();assert.equal(e.getAttribute('aria-pressed'),'false');
@@ -55,4 +69,4 @@ for(const face of ['white','black'])for(const bezel of bezels){
  button.update({disabled:true});e.click();assert.equal(e.getAttribute('aria-checked'),'true');button.update({disabled:false,loading:true});e.click();assert.equal(e.getAttribute('aria-busy'),'true');assert.equal(e.disabled,true);assert.equal(e.find('bw-spin').getAttribute('aria-hidden'),'true');button.update({loading:false});assert.equal(e.find('bw-spin'),undefined);e.click();assert.equal(e.getAttribute('aria-checked'),'false');
  assert.deepEqual(changes,[true,false,true,false]);button.update({mode:'momentary'});assert.equal(e.find('bw-knob'),undefined);assert.equal(e.getAttribute('aria-checked'),null);assert.equal(e.find('bw-cap'),cap);assert.equal(e.find('bw-well'),well);e.click();assert.equal(presses,2)
 }
-console.log('PASS: seven-face token/schema/lab/native mapping parity, immutable original CSS/JS, ten neutral bezel combinations and momentary/latch/switch/disabled/loading semantics');
+console.log('PASS: seven-face token/schema/lab/native mapping parity, baseline CSS/JS outside shape wiring, ten neutral bezel combinations and momentary/latch/switch/disabled/loading semantics');

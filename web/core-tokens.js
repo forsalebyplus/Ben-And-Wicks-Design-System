@@ -380,7 +380,12 @@ export const TOKENS=deepFreeze({
     "button": {
       "width": 430,
       "height": 70,
-      "bleed": 48
+      "bleed": 48,
+      "shape": {
+        "default": "pill",
+        "pillRadius": 25,
+        "bubbleRadiusRatio": 0.26
+      }
     }
   },
   "appearance": {

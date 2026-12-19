@@ -28,5 +28,10 @@ export default function App(){
    <MechanicalButton label="Disabled" face="ruby" bezel="chrome" disabled style={{width:wide?undefined:'100%',flex:wide?1:undefined,height:btnHeight}}/>
    <MechanicalButton label="Loading" face="emerald" bezel="chrome" loading style={{width:wide?undefined:'100%',flex:wide?1:undefined,height:btnHeight}}/>
   </View>
+  <Text style={title}>Pill vs. bubble · measured shape</Text>
+  <View style={{flexDirection:'row',gap:10*unit}}>
+   <MechanicalButton label="Pill" face="violet" bezel="nickel" shape="pill" onPress={()=>{}} style={{flex:1,width:undefined,height:btnHeight}}/>
+   <MechanicalButton label="Bubble" face="violet" bezel="nickel" shape="bubble" onPress={()=>{}} style={{flex:1,width:undefined,height:btnHeight}}/>
+  </View>
  </ScrollView>
 }
