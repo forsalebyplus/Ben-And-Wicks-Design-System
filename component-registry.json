@@ -35,7 +35,10 @@
         "bronze",
         "nickel"
       ],
-      "shape": ["pill", "bubble"],
+      "shape": [
+        "pill",
+        "bubble"
+      ],
       "mode": [
         "momentary",
         "latch",
@@ -1336,6 +1339,27 @@
       "error": "Choose one"
     },
     "native": "BWChoiceFieldset",
+    "mode": "isolated-candidate"
+  },
+  {
+    "id": "slide-confirm",
+    "title": "Slide to confirm",
+    "source": "web/slide-confirm.js",
+    "factory": "createSlideConfirm",
+    "css": [
+      "web/button.css",
+      "web/slide-confirm.css"
+    ],
+    "preview": "slide-confirm.html",
+    "doc": "docs/SLIDE_CONFIRM.md",
+    "props": {
+      "label": "Choose prompt",
+      "confirmedLabel": "Confirmed",
+      "face": "violet",
+      "bezel": "nickel",
+      "shape": "bubble"
+    },
+    "native": "SlideConfirm",
     "mode": "isolated-candidate"
   }
 ]

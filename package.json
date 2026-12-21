@@ -1,15 +1,25 @@
 {
   "name": "@benandwicks/native",
-  "version": "1.30.0-rc.2",
-  "description": "Canonical Ben&Wicks vector controls for React Native iOS and tvOS (web v1.29 parity candidate)",
+  "version": "1.31.0-rc.1",
+  "description": "Canonical Ben&Wicks vector controls for React Native iOS and tvOS",
   "main": "./packages/native/src/index.tsx",
   "react-native": "./packages/native/src/index.tsx",
   "types": "./packages/native/src/index.tsx",
   "exports": {
-    ".": {"types":"./packages/native/src/index.tsx","react-native":"./packages/native/src/index.tsx","default":"./packages/native/src/index.tsx"},
-    "./model":"./packages/native/src/model.ts"
+    ".": {
+      "types": "./packages/native/src/index.tsx",
+      "react-native": "./packages/native/src/index.tsx",
+      "default": "./packages/native/src/index.tsx"
+    },
+    "./model": "./packages/native/src/model.ts"
   },
-  "files": ["packages/native/src", "packages/native/README.md", "packages/native/RELEASE_NOTES.md"],
+  "files": [
+    "packages/native/src",
+    "packages/native/README.md",
+    "packages/native/RELEASE_NOTES.md",
+    "web/slide-confirm-state.js",
+    "web/slide-confirm-state.d.ts"
+  ],
   "scripts": {
     "test": "node packages/native/generate-tokens.mjs --check && node --test packages/native/tests/*.test.mjs",
     "typecheck": "tsc -p packages/native/tsconfig.json --noEmit",
@@ -27,5 +37,8 @@
     "react-native-svg": "15.16.2",
     "typescript": "~6.0.3"
   },
-  "repository":{"type":"git","url":"git+https://github.com/forsalebyplus/Ben-And-Wicks-Design-System.git"}
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/forsalebyplus/Ben-And-Wicks-Design-System.git"
+  }
 }

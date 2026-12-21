@@ -1,0 +1,37 @@
+name: Slide confirm QA
+on:
+  pull_request:
+    paths:
+      - 'web/slide-confirm*'
+      - 'packages/native/**'
+      - 'component-registry.json'
+      - 'component-reference.html'
+      - 'tools/test_slide_confirm*'
+      - 'slide-confirm.html'
+      - '.github/workflows/slide-confirm-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-and-model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node tools/test_slide_confirm.mjs && node tools/test_registry.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/test_slide_confirm.py
+        env:
+          SLIDE_CONFIRM_QA_DIR: reference/slide-confirm
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: slide-confirm
+          path: reference/slide-confirm/*.png
+          if-no-files-found: warn

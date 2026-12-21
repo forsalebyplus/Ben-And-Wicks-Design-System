@@ -1,12 +1,16 @@
 # Ben&Wicks Design System
 
-**Mechanical UI • v1.30 mechanical button shapes candidate (approved default preserved)**
+**Mechanical UI • v1.31 slide-confirm candidate (approved default preserved)**
 
 A theatrical, tactile UI library for the Ben&Wicks entertainment platform. Mind The Room is the first consumer. The signature gold control is modeled after a physical illuminated casino button: a fixed metallic bezel, recessed housing, independently moving cap, and slow, feathered light.
 
 ![Mechanical button material examples](reference/material-gallery.svg)
 
 **Digital entertainment. Physical craftsmanship.** · [Design philosophy](docs/EXPERIENCE_ENGINE.md)
+
+## Slide to confirm (v1.31 candidate)
+
+Deliberate confirmation for shared iPads, phones, browsers and Apple TV. [Live lab](slide-confirm.html) · [API / integration guide](docs/SLIDE_CONFIRM.md) · [Native package](packages/native/README.md). Drag past 90%, use accessible double activation within three seconds, or hold Siri Remote Select for one second on tvOS. Existing mechanical button defaults are unchanged.
 
 ## Mechanical button shapes (v1.30 candidate)
 
