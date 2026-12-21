@@ -1,4 +1,4 @@
-# Ben&Wicks Native — v1.30.0-rc.2
+# Ben&Wicks Native — v1.31.0-rc.1
 React Native vector implementation, based on the canonical **web commit [de679be77c23030ecd370be2a0245c9d56d68897](https://github.com/forsalebyplus/Ben-And-Wicks-Design-System/tree/de679be77c23030ecd370be2a0245c9d56d68897)**. No WebView, DOM, raster atlas, native bridge authored here, game assets, or dependency on older experimental `native/`. Intended for Expo SDK 58, React Native 0.88 via react-native-tvos and React 19.3, iOS/iPadOS/tvOS. Candidate until Apple simulator/device review.
 
 ## Install
@@ -76,3 +76,7 @@ On a Mac with Xcode and installed iOS/tvOS runtimes select the desired simulator
 4. Fonts loaded by host and Apple text metrics differ from browser; fixed-weight approximation noted above; dynamic type controlled by native container, do device readability check.
 5. Web returns imperative DOM handles; native factories return React elements. Native latch accessibilityState.selected approximates web aria-pressed. Public selection callbacks remain controlled; no switch implementation, intentionally out of scope.
 6. The package is source candidate, not certified tvOS/iOS parity. Other existing native candidates are untouched.
+
+## Slide to confirm (v1.31)
+
+Import `SlideConfirm` and optional `SlideConfirmHandle`. See the [complete API and reset example](../../docs/SLIDE_CONFIRM.md). Native touch drag, accessibility double activation, TV hold, bubble shape and all materials. Actual Apple-device input verification remains a release gate.

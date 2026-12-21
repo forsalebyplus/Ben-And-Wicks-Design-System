@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.31.0-rc.1 slide confirm candidate — 2026-12-20
+- Add deliberate-confirm web and React Native control with shared state machine, existing button materials and shape token, accessible activation, Siri Remote hold, and reduced-motion behavior. Existing controls unchanged.
+- Add registry, live lab, integration guide and interaction tests. Apple-device validation remains a gate.
+
 ## v1.30.0-rc.2 mechanical button shapes candidate — 2026-12-19
 - QA-only follow-up to rc.1: corrected screenshot harness document reset, 980 actual Chromium matrix samples passed, and committed both real screenshot comparisons. Default remains unchanged.
 

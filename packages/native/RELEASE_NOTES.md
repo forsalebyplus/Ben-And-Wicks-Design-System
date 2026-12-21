@@ -1,3 +1,6 @@
+# v1.31.0-rc.1 — Slide to confirm
+**Candidate; existing default button shape and other components unchanged.** New web factory and native SlideConfirm export. Same mechanical palettes, 56/48 heights, 26% bubble token, measured travel and shared state machine; exactly-once latch, reset, accessible double activation and TV hold. See [integration guide](../../docs/SLIDE_CONFIRM.md). Native Apple device/remote/assistive input validation remains pending; do not treat this tag as production approval.
+
 # v1.30.0-rc.2 — mechanical button shapes
 **Prerelease candidate; default pill is unchanged.** Adds opt-in bubble (26% of actual height) to web and canonical vector React Native button with one shared core JSON ratio. Well/cap, halo and focus follow the outer radius. All existing materials and interaction modes remain available; no LED, split-flap or answer-panel edits. Web scope opt-in: `--bw-button-bubble:1`. See [README](README.md).
 

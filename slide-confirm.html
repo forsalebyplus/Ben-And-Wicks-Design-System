@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Slide to confirm — Ben&amp;Wicks</title>
+<link rel="stylesheet" href="web/button.css"><link rel="stylesheet" href="web/slide-confirm.css">
+<style>body{margin:0;background:#17131b;color:#f9f0e5;font:16px system-ui}main{max-width:920px;padding:36px 28px;margin:auto}h1{font-size:32px;margin:0 0 8px}p{color:#c5bdc9;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:28px}.examples{display:grid;gap:18px}.examples h2{font-size:16px;margin:0}.bubble{--bw-button-bubble:1}.small{--bw-button-height:48px}.reset{border:1px solid #887a99;background:#282330;color:#fff;border-radius:6px;padding:9px 14px;cursor:pointer;margin-top:24px}output{display:block;margin-top:8px;color:#ddd0ea}@media(max-width:600px){.grid{grid-template-columns:1fr}}</style></head>
+<body><main><h1>Slide to confirm</h1><p>Drag the thumb to confirm, or activate twice with a keyboard or assistive technology. Each control latches until reset.</p><div class="grid" id="examples"></div><button class="reset" id="reset">Reset examples</button><output id="log">No confirmations</output></main>
+<script type="module">
+import {createSlideConfirm} from './web/slide-confirm.js';
+const controls=[],log=document.querySelector('#log');let count=0;
+for(const shape of ['pill','bubble'])for(const height of [56,48]){
+ const group=document.createElement('section');group.className='examples '+shape+(height===48?' small':'');
+ const title=document.createElement('h2');title.textContent=shape+' · '+height+'px';group.append(title);
+ for(const [face,bezel,label,disabled,loading] of [['gold','nickel','Choose prompt',false,false],['violet','chrome','Lock in answer',false,false],['white','rose','Unavailable',true,false],['sapphire','bronze','Saving',false,true]]){
+  const c=createSlideConfirm({label,confirmedLabel:'Confirmed',face,bezel,disabled,loading,onConfirm(){log.textContent=++count+' confirmation(s)'}});controls.push(c);group.append(c.element);
+ }
+ document.querySelector('#examples').append(group);
+}
+document.querySelector('#reset').onclick=()=>{for(const c of controls)c.reset();count=0;log.textContent='No confirmations'};
+window.addEventListener('pagehide',()=>controls.forEach(c=>c.destroy()));
+</script></body></html>
