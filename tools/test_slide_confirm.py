@@ -64,6 +64,25 @@ try:
     # All 35 material combinations for both shapes/heights plus resize/cancel/update.
     report=page.evaluate("""async()=>{const {createSlideConfirm}=await import('/web/slide-confirm.js');const p=document.createElement('div');document.body.append(p);let calls=0,checks=0;for(const face of ['gold','emerald','ruby','sapphire','violet','white','black'])for(const bezel of ['gold','rose','chrome','bronze','nickel'])for(const shape of ['pill','bubble'])for(const h of [48,56]){const c=createSlideConfirm({face,bezel,shape,onConfirm:()=>calls++});c.element.style.height=h+'px';p.append(c.element);const t=c.element.querySelector('button'),w=t.querySelector('.bw-slide-well'),th=t.querySelector('.bw-slide-thumb');if(getComputedStyle(t).backgroundImage==='none'||getComputedStyle(w).backgroundImage==='none'||getComputedStyle(th).backgroundImage==='none')throw Error('material');c.update({disabled:true});t.click();if(!t.disabled||calls)throw Error('disabled');c.update({disabled:false,loading:true});if(!t.disabled||t.getAttribute('aria-busy')!=='true')throw Error('loading');c.update({loading:false});t.click();if(t.dataset.phase!=='armed')throw Error('arm');c.reset();if(t.dataset.phase!=='idle')throw Error('reset');c.destroy();checks++}p.remove();return checks}""")
     assert report==140
+    # Real touch input in Chromium (not a replacement for Safari/device QA).
+    touch=browser.new_context(has_touch=True,is_mobile=True,viewport={'width':820,'height':1000})
+    tp=touch.new_page();tp.goto(url+'/slide-confirm.html');tb=tp.get_by_role('button',name='Choose prompt').first
+    th=tb.locator('.bw-slide-thumb');th.wait_for();th.tap();assert tb.get_attribute('data-phase')=='idle'
+    box=th.bounding_box();tx=box['x']+box['width']/2;ty=box['y']+box['height']/2
+    distance=float(tb.evaluate("(e)=>parseFloat(e.style.getPropertyValue('--_bw-slide-travel'))"))
+    cdp=touch.new_cdp_session(tp)
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':tx,'y':ty}]})
+    for i in range(1,9):cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':tx+distance*.95*i/8,'y':ty}]})
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    assert tb.get_attribute('data-phase')=='confirmed' and tp.locator('#log').inner_text()=='1 confirmation(s)'
+    touch.close()
+    # Registry's real, editable factory preview.
+    reference=browser.new_page();reference.goto(url+'/component-reference.html#component=slide-confirm')
+    rb=reference.frame_locator('iframe').get_by_role('button',name='Choose prompt');rb.wait_for()
+    rb.press('Enter');rb.press('Enter');assert rb.get_attribute('data-phase')=='confirmed'
+    reference.frame_locator('iframe').get_by_role('button',name='Reset').click();assert rb.get_attribute('data-phase')=='idle'
+    reference.close()
+    first.evaluate('(e)=>{e.click();e.click()}')
     target=os.getenv('SLIDE_CONFIRM_QA_DIR')
     if target:
         Path(target).mkdir(parents=True,exist_ok=True)

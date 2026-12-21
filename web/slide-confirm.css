@@ -10,4 +10,4 @@
 .bw-slide-track[data-phase=idle] :is(.bw-slide-thumb,.bw-slide-fill){transition:transform 340ms cubic-bezier(.18,1.35,.45,1)}
 .bw-slide-track[data-phase=confirmed] .bw-slide-thumb,.bw-slide-track:disabled .bw-slide-thumb{cursor:default}
 .bw-slide-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.bw-slide-track :is(.bw-slide-thumb,.bw-slide-fill){transition:none}}
+@media(prefers-reduced-motion:reduce){.bw-slide-track[data-phase] :is(.bw-slide-thumb,.bw-slide-fill){transition:none}}
